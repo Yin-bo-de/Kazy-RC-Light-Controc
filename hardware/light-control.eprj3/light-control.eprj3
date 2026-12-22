@@ -1,0 +1,123 @@
+{
+  "name": "light-control",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-22 22:33:25",
+  "updated_at": "2026-12-22 22:33:25",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "RC 攀爬车灯控板（ESP32-C3 SuperMini）",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "fa965744ad6d6ccd",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "6ca6cca6bd4d2482": {
+        "uuid": "6ca6cca6bd4d2482",
+        "title": "light-control",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "d09bbdc74786ffca": {
+        "uuid": "d09bbdc74786ffca",
+        "name": "light-control-sch",
+        "board": "6ca6cca6bd4d2482",
+        "source": "",
+        "version": "1797950200737",
+        "updateTime": 1797950200737
+      }
+    },
+    "sheets": {
+      "f84893ee0ed3ac38": {
+        "uuid": "f84893ee0ed3ac38",
+        "title": "INPUT",
+        "schematic_uuid": "d09bbdc74786ffca",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797950196893",
+        "updateTime": 1797950196893
+      },
+      "33412d4deac22b44": {
+        "uuid": "33412d4deac22b44",
+        "title": "MCU",
+        "schematic_uuid": "d09bbdc74786ffca",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797950193323",
+        "updateTime": 1797950193323
+      },
+      "81733b516b0f4f01": {
+        "uuid": "81733b516b0f4f01",
+        "title": "OUTPUT",
+        "schematic_uuid": "d09bbdc74786ffca",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797950200737",
+        "updateTime": 1797950200737
+      },
+      "9382cf1c74c1d01b": {
+        "uuid": "9382cf1c74c1d01b",
+        "title": "POWER",
+        "schematic_uuid": "d09bbdc74786ffca",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797950183586",
+        "updateTime": 1797950183586
+      }
+    },
+    "pcbs": {
+      "fcd7eca6b4cabf6a": {
+        "uuid": "fcd7eca6b4cabf6a",
+        "title": "light-control-pcb",
+        "board": "6ca6cca6bd4d2482",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797951176693",
+        "updateTime": 1797951176693
+      }
+    },
+    "panels": {
+      "39b2b5c949c75f73": {
+        "uuid": "39b2b5c949c75f73",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "fa965744ad6d6ccd",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

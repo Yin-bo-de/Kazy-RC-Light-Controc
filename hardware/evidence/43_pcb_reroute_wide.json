@@ -1,0 +1,1 @@
+{"ok":true,"value":{"cleared":true,"deletedPours":[true],"routeErr":"错误：EPCB_AutoRoutingOptimization.ULTRA_FAST 仅支持作业模型，请改用 eda.pcb_Document.startAutoRouting 启动。","save":true,"lineCount":0,"viaCount":0,"widthSample":[]},"logs":[],"durationMs":834}

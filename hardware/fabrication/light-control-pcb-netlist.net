@@ -1,0 +1,7198 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+C1
+FOOTPRINT
+CAP-TH_BD6.3-P2.50-D0.5-FD
+PARTTYPE
+470UF16VE130GF
+DESCRIPTION
+容值:470uF;精度:±20%;精度:±20%;额定电压:16V;纹波电流:650mA@100KHz;等效串联电阻(ESR):120mΩ;
+Component Kind
+Standard
+Footprint
+CAP-TH_BD6.3-P2.50-D0.5-FD
+Designator
+C1
+LCSC Part Name
+470uF ±20% 16V
+Supplier Part
+C46867064
+Manufacturer
+Econd(米朗电子)
+Manufacturer Part
+470UF16VE130GF
+Supplier Footprint
+插件,D6.3xL13mm
+JLCPCB Part Class
+
+Datasheet
+https://item.szlcsc.com/datasheet/470UF16VE130GF/49031929.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_BD6.3-P2.50-D0.5-FD
+Value
+470uF
+Tolerance
+±20%
+Voltage Rating
+16V
+Ripple Current
+650mA@100KHz
+Equivalent Series Resistance(ESR)
+120mΩ
+Pin Spacing
+2.5mm
+Diameter
+6.3mm
+Height - Seated (Max)
+13mm
+Lifetime
+3000hrs@105℃
+Operating Temperature
+-40℃~+105℃
+Polarity type
+有极性
+Name
+470uF
+Description
+容值:470uF;精度:±20%;精度:±20%;额定电压:16V;纹波电流:650mA@100KHz;等效串联电阻(ESR):120mΩ;
+Unique ID
+gge5
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I6
+Device
+470UF16VE130GF
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+CAP-TH_BD5.0-P2.00-D0.6-FD
+PARTTYPE
+KNE2100UF10V149EC0013
+DESCRIPTION
+容值:100uF;精度:±20%;额定电压:10V;纹波电流:2.2A@100kHz;等效串联电阻(ESR):20mΩ@100kHz;
+Component Kind
+Standard
+Footprint
+CAP-TH_BD5.0-P2.00-D0.6-FD
+Designator
+C2
+LCSC Part Name
+100uF ±20% 10V
+Supplier Part
+C2944313
+Manufacturer
+KNSCHA(科尼盛)
+Manufacturer Part
+KNE2100UF10V149EC0013
+Supplier Footprint
+插件,D5xL8mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/KNE2100UF10V149EC0013/3330328.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_BD5.0-P2.00-D0.6-FD
+Value
+100uF
+Tolerance
+±20%
+Voltage Rating
+10V
+Ripple Current
+2.2A@100kHz
+Equivalent Series Resistance(ESR)
+20mΩ@100kHz
+Pin Spacing
+2mm
+Diameter
+5mm
+Height - Seated (Max)
+8mm
+Lifetime
+2000hrs@105℃
+Operating Temperature
+-55℃~+105℃
+Mounting Type
+插件
+Polarity type
+有极性
+Name
+100uF
+Description
+容值:100uF;精度:±20%;额定电压:10V;纹波电流:2.2A@100kHz;等效串联电阻(ESR):20mΩ@100kHz;
+Unique ID
+gge9
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I10
+Device
+KNE2100UF10V149EC0013
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C3
+FOOTPRINT
+CAP-TH_BD5.0-P2.00-D0.6-FD
+PARTTYPE
+KNE2100UF10V149EC0013
+DESCRIPTION
+容值:100uF;精度:±20%;额定电压:10V;纹波电流:2.2A@100kHz;等效串联电阻(ESR):20mΩ@100kHz;
+Component Kind
+Standard
+Footprint
+CAP-TH_BD5.0-P2.00-D0.6-FD
+Designator
+C3
+LCSC Part Name
+100uF ±20% 10V
+Supplier Part
+C2944313
+Manufacturer
+KNSCHA(科尼盛)
+Manufacturer Part
+KNE2100UF10V149EC0013
+Supplier Footprint
+插件,D5xL8mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/KNE2100UF10V149EC0013/3330328.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_BD5.0-P2.00-D0.6-FD
+Value
+100uF
+Tolerance
+±20%
+Voltage Rating
+10V
+Ripple Current
+2.2A@100kHz
+Equivalent Series Resistance(ESR)
+20mΩ@100kHz
+Pin Spacing
+2mm
+Diameter
+5mm
+Height - Seated (Max)
+8mm
+Lifetime
+2000hrs@105℃
+Operating Temperature
+-55℃~+105℃
+Mounting Type
+插件
+Polarity type
+有极性
+Name
+100uF
+Description
+容值:100uF;精度:±20%;额定电压:10V;纹波电流:2.2A@100kHz;等效串联电阻(ESR):20mΩ@100kHz;
+Unique ID
+gge11
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I12
+Device
+KNE2100UF10V149EC0013
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C4
+FOOTPRINT
+CAP-TH_BD5.0-P2.00-D0.6-FD
+PARTTYPE
+KNE2100UF10V149EC0013
+DESCRIPTION
+容值:100uF;精度:±20%;额定电压:10V;纹波电流:2.2A@100kHz;等效串联电阻(ESR):20mΩ@100kHz;
+Component Kind
+Standard
+Footprint
+CAP-TH_BD5.0-P2.00-D0.6-FD
+Designator
+C4
+LCSC Part Name
+100uF ±20% 10V
+Supplier Part
+C2944313
+Manufacturer
+KNSCHA(科尼盛)
+Manufacturer Part
+KNE2100UF10V149EC0013
+Supplier Footprint
+插件,D5xL8mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/KNE2100UF10V149EC0013/3330328.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_BD5.0-P2.00-D0.6-FD
+Value
+100uF
+Tolerance
+±20%
+Voltage Rating
+10V
+Ripple Current
+2.2A@100kHz
+Equivalent Series Resistance(ESR)
+20mΩ@100kHz
+Pin Spacing
+2mm
+Diameter
+5mm
+Height - Seated (Max)
+8mm
+Lifetime
+2000hrs@105℃
+Operating Temperature
+-55℃~+105℃
+Mounting Type
+插件
+Polarity type
+有极性
+Name
+100uF
+Description
+容值:100uF;精度:±20%;额定电压:10V;纹波电流:2.2A@100kHz;等效串联电阻(ESR):20mΩ@100kHz;
+Unique ID
+gge12
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I13
+Device
+KNE2100UF10V149EC0013
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C5
+FOOTPRINT
+CAP-TH_BD6.3-P2.50-D0.6-FD-1
+PARTTYPE
+100UF25VE110GF
+DESCRIPTION
+容值:100uF;精度:±20%;额定电压:25V;纹波电流:550mA@100KHz;等效串联电阻(ESR):170mΩ;
+Component Kind
+Standard
+Footprint
+CAP-TH_BD6.3-P2.50-D0.6-FD-1
+Designator
+C5
+LCSC Part Name
+100uF ±20% 25V
+Supplier Part
+C46867074
+Manufacturer
+Econd(米朗电子)
+Manufacturer Part
+100UF25VE110GF
+Supplier Footprint
+插件,D6.3xL11mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/100UF25VE110GF/49031939.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_BD6.3-P2.50-D0.6-FD-1
+Value
+100uF
+Tolerance
+±20%
+Voltage Rating
+25V
+Ripple Current
+550mA@100KHz
+Equivalent Series Resistance(ESR)
+170mΩ
+Pin Spacing
+2.5mm
+Diameter
+6.3mm
+Height - Seated (Max)
+11mm
+Lifetime
+3000hrs@105℃
+Operating Temperature
+-40℃~+105℃
+Polarity type
+有极性
+Name
+100uF
+Description
+容值:100uF;精度:±20%;额定电压:25V;纹波电流:550mA@100KHz;等效串联电阻(ESR):170mΩ;
+Unique ID
+gge15
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I16
+Device
+100UF25VE110GF
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C6
+FOOTPRINT
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+PARTTYPE
+CL0805X7R50V104KS
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+Designator
+C6
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C53084581
+Manufacturer
+TORCH(火炬)
+Manufacturer Part
+CL0805X7R50V104KS
+Supplier Footprint
+插件,P=5.08mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL0805X7R50V104KS/56049046.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_L4.9-W3.7-H2.5-P5.08
+Value
+100nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Pin Spacing
+5.08mm
+Name
+100nF
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+gge53
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I4
+Device
+CL0805X7R50V104KS
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C7
+FOOTPRINT
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+PARTTYPE
+CL0805X7R50V104KS
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+Designator
+C7
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C53084581
+Manufacturer
+TORCH(火炬)
+Manufacturer Part
+CL0805X7R50V104KS
+Supplier Footprint
+插件,P=5.08mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL0805X7R50V104KS/56049046.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_L4.9-W3.7-H2.5-P5.08
+Value
+100nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Pin Spacing
+5.08mm
+Name
+100nF
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+gge54
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I5
+Device
+CL0805X7R50V104KS
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C8
+FOOTPRINT
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+PARTTYPE
+CL0805X7R50V104KS
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+Designator
+C8
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C53084581
+Manufacturer
+TORCH(火炬)
+Manufacturer Part
+CL0805X7R50V104KS
+Supplier Footprint
+插件,P=5.08mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL0805X7R50V104KS/56049046.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_L4.9-W3.7-H2.5-P5.08
+Value
+100nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Pin Spacing
+5.08mm
+Name
+100nF
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+gge50
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I25
+Device
+CL0805X7R50V104KS
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C9
+FOOTPRINT
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+PARTTYPE
+CL0805X7R50V104KS
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+Designator
+C9
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C53084581
+Manufacturer
+TORCH(火炬)
+Manufacturer Part
+CL0805X7R50V104KS
+Supplier Footprint
+插件,P=5.08mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL0805X7R50V104KS/56049046.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_L4.9-W3.7-H2.5-P5.08
+Value
+100nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Pin Spacing
+5.08mm
+Name
+100nF
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+gge8
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I9
+Device
+CL0805X7R50V104KS
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C10
+FOOTPRINT
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+PARTTYPE
+CL0805X7R50V103KS
+DESCRIPTION
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+Designator
+C10
+LCSC Part Name
+10nF ±10% 50V
+Supplier Part
+C53084628
+Manufacturer
+TORCH(火炬)
+Manufacturer Part
+CL0805X7R50V103KS
+Supplier Footprint
+插件,P=5.08mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL0805X7R50V103KS/56049093.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_L4.9-W3.7-H2.5-P5.08
+Value
+10nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Pin Spacing
+5.08mm
+Name
+10nF
+Description
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+gge35
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I10
+Device
+CL0805X7R50V103KS
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C11
+FOOTPRINT
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+PARTTYPE
+CL0805X7R50V103KS
+DESCRIPTION
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+Designator
+C11
+LCSC Part Name
+10nF ±10% 50V
+Supplier Part
+C53084628
+Manufacturer
+TORCH(火炬)
+Manufacturer Part
+CL0805X7R50V103KS
+Supplier Footprint
+插件,P=5.08mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL0805X7R50V103KS/56049093.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_L4.9-W3.7-H2.5-P5.08
+Value
+10nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Pin Spacing
+5.08mm
+Name
+10nF
+Description
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+gge38
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I13
+Device
+CL0805X7R50V103KS
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C12
+FOOTPRINT
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+PARTTYPE
+CL0805X7R50V103KS
+DESCRIPTION
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+Designator
+C12
+LCSC Part Name
+10nF ±10% 50V
+Supplier Part
+C53084628
+Manufacturer
+TORCH(火炬)
+Manufacturer Part
+CL0805X7R50V103KS
+Supplier Footprint
+插件,P=5.08mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL0805X7R50V103KS/56049093.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_L4.9-W3.7-H2.5-P5.08
+Value
+10nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Pin Spacing
+5.08mm
+Name
+10nF
+Description
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+gge41
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I16
+Device
+CL0805X7R50V103KS
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C13
+FOOTPRINT
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+PARTTYPE
+CL0805X7R50V103KS
+DESCRIPTION
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+Designator
+C13
+LCSC Part Name
+10nF ±10% 50V
+Supplier Part
+C53084628
+Manufacturer
+TORCH(火炬)
+Manufacturer Part
+CL0805X7R50V103KS
+Supplier Footprint
+插件,P=5.08mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL0805X7R50V103KS/56049093.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_L4.9-W3.7-H2.5-P5.08
+Value
+10nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Pin Spacing
+5.08mm
+Name
+10nF
+Description
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+gge44
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I19
+Device
+CL0805X7R50V103KS
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C14
+FOOTPRINT
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+PARTTYPE
+CL0805X7R50V103KS
+DESCRIPTION
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+CAP-TH_L4.9-W3.7-P5.08-D0.5
+Designator
+C14
+LCSC Part Name
+10nF ±10% 50V
+Supplier Part
+C53084628
+Manufacturer
+TORCH(火炬)
+Manufacturer Part
+CL0805X7R50V103KS
+Supplier Footprint
+插件,P=5.08mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL0805X7R50V103KS/56049093.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CAP-TH_L4.9-W3.7-H2.5-P5.08
+Value
+10nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Pin Spacing
+5.08mm
+Name
+10nF
+Description
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+gge47
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I22
+Device
+CL0805X7R50V103KS
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D1
+FOOTPRINT
+SMA_L4.3-W2.6-LS5.0-RD
+PARTTYPE
+SS34
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+SMA_L4.3-W2.6-LS5.0-RD
+Designator
+D1
+LCSC Part Name
+SS34
+Supplier Part
+C9900023345
+Manufacturer
+
+Manufacturer Part
+SS34
+Supplier Footprint
+SMA,DO-214AC
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SMA_L4.3-W2.6-LS5.0-RD
+Name
+SS34
+Description
+
+Unique ID
+gge10
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I11
+Device
+SS34
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D2
+FOOTPRINT
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+PARTTYPE
+SB540
+DESCRIPTION
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Component Kind
+Standard
+Footprint
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+Designator
+D2
+LCSC Part Name
+电压:40V 电流:5A
+Supplier Part
+C268686
+Manufacturer
+PANJIT(强茂)
+Manufacturer Part
+SB540
+Supplier Footprint
+DO-201AD
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/SB540/258097.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DO-201AD_D5.3-L8.4-P13.6
+Diode Configuration
+1个独立式
+Voltage - Forward(Vf@If)
+550mV@5A
+Voltage - DC Reverse(Vr)
+40V
+Current - Rectified
+5A
+Reverse Leakage Current (Ir)
+600uA@40V
+Operating Junction Temperature Range
+-50℃~+125℃
+Non-Repetitive Peak Forward Surge Current
+150A
+Name
+SB540
+Description
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Unique ID
+gge58
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I9
+Device
+SB540
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D3
+FOOTPRINT
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+PARTTYPE
+SB540
+DESCRIPTION
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Component Kind
+Standard
+Footprint
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+Designator
+D3
+LCSC Part Name
+电压:40V 电流:5A
+Supplier Part
+C268686
+Manufacturer
+PANJIT(强茂)
+Manufacturer Part
+SB540
+Supplier Footprint
+DO-201AD
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/SB540/258097.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DO-201AD_D5.3-L8.4-P13.6
+Diode Configuration
+1个独立式
+Voltage - Forward(Vf@If)
+550mV@5A
+Voltage - DC Reverse(Vr)
+40V
+Current - Rectified
+5A
+Reverse Leakage Current (Ir)
+600uA@40V
+Operating Junction Temperature Range
+-50℃~+125℃
+Non-Repetitive Peak Forward Surge Current
+150A
+Name
+SB540
+Description
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Unique ID
+gge64
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I15
+Device
+SB540
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D4
+FOOTPRINT
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+PARTTYPE
+SB540
+DESCRIPTION
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Component Kind
+Standard
+Footprint
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+Designator
+D4
+LCSC Part Name
+电压:40V 电流:5A
+Supplier Part
+C268686
+Manufacturer
+PANJIT(强茂)
+Manufacturer Part
+SB540
+Supplier Footprint
+DO-201AD
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/SB540/258097.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DO-201AD_D5.3-L8.4-P13.6
+Diode Configuration
+1个独立式
+Voltage - Forward(Vf@If)
+550mV@5A
+Voltage - DC Reverse(Vr)
+40V
+Current - Rectified
+5A
+Reverse Leakage Current (Ir)
+600uA@40V
+Operating Junction Temperature Range
+-50℃~+125℃
+Non-Repetitive Peak Forward Surge Current
+150A
+Name
+SB540
+Description
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Unique ID
+gge70
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I21
+Device
+SB540
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D5
+FOOTPRINT
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+PARTTYPE
+SB540
+DESCRIPTION
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Component Kind
+Standard
+Footprint
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+Designator
+D5
+LCSC Part Name
+电压:40V 电流:5A
+Supplier Part
+C268686
+Manufacturer
+PANJIT(强茂)
+Manufacturer Part
+SB540
+Supplier Footprint
+DO-201AD
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/SB540/258097.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DO-201AD_D5.3-L8.4-P13.6
+Diode Configuration
+1个独立式
+Voltage - Forward(Vf@If)
+550mV@5A
+Voltage - DC Reverse(Vr)
+40V
+Current - Rectified
+5A
+Reverse Leakage Current (Ir)
+600uA@40V
+Operating Junction Temperature Range
+-50℃~+125℃
+Non-Repetitive Peak Forward Surge Current
+150A
+Name
+SB540
+Description
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Unique ID
+gge76
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I27
+Device
+SB540
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D6
+FOOTPRINT
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+PARTTYPE
+SB540
+DESCRIPTION
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Component Kind
+Standard
+Footprint
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+Designator
+D6
+LCSC Part Name
+电压:40V 电流:5A
+Supplier Part
+C268686
+Manufacturer
+PANJIT(强茂)
+Manufacturer Part
+SB540
+Supplier Footprint
+DO-201AD
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/SB540/258097.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DO-201AD_D5.3-L8.4-P13.6
+Diode Configuration
+1个独立式
+Voltage - Forward(Vf@If)
+550mV@5A
+Voltage - DC Reverse(Vr)
+40V
+Current - Rectified
+5A
+Reverse Leakage Current (Ir)
+600uA@40V
+Operating Junction Temperature Range
+-50℃~+125℃
+Non-Repetitive Peak Forward Surge Current
+150A
+Name
+SB540
+Description
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Unique ID
+gge82
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I33
+Device
+SB540
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D7
+FOOTPRINT
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+PARTTYPE
+SB540
+DESCRIPTION
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Component Kind
+Standard
+Footprint
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+Designator
+D7
+LCSC Part Name
+电压:40V 电流:5A
+Supplier Part
+C268686
+Manufacturer
+PANJIT(强茂)
+Manufacturer Part
+SB540
+Supplier Footprint
+DO-201AD
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/SB540/258097.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DO-201AD_D5.3-L8.4-P13.6
+Diode Configuration
+1个独立式
+Voltage - Forward(Vf@If)
+550mV@5A
+Voltage - DC Reverse(Vr)
+40V
+Current - Rectified
+5A
+Reverse Leakage Current (Ir)
+600uA@40V
+Operating Junction Temperature Range
+-50℃~+125℃
+Non-Repetitive Peak Forward Surge Current
+150A
+Name
+SB540
+Description
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Unique ID
+gge88
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I39
+Device
+SB540
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D8
+FOOTPRINT
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+PARTTYPE
+SB540
+DESCRIPTION
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Component Kind
+Standard
+Footprint
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+Designator
+D8
+LCSC Part Name
+电压:40V 电流:5A
+Supplier Part
+C268686
+Manufacturer
+PANJIT(强茂)
+Manufacturer Part
+SB540
+Supplier Footprint
+DO-201AD
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/SB540/258097.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DO-201AD_D5.3-L8.4-P13.6
+Diode Configuration
+1个独立式
+Voltage - Forward(Vf@If)
+550mV@5A
+Voltage - DC Reverse(Vr)
+40V
+Current - Rectified
+5A
+Reverse Leakage Current (Ir)
+600uA@40V
+Operating Junction Temperature Range
+-50℃~+125℃
+Non-Repetitive Peak Forward Surge Current
+150A
+Name
+SB540
+Description
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Unique ID
+gge94
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I45
+Device
+SB540
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D9
+FOOTPRINT
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+PARTTYPE
+SB540
+DESCRIPTION
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Component Kind
+Standard
+Footprint
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+Designator
+D9
+LCSC Part Name
+电压:40V 电流:5A
+Supplier Part
+C268686
+Manufacturer
+PANJIT(强茂)
+Manufacturer Part
+SB540
+Supplier Footprint
+DO-201AD
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/SB540/258097.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DO-201AD_D5.3-L8.4-P13.6
+Diode Configuration
+1个独立式
+Voltage - Forward(Vf@If)
+550mV@5A
+Voltage - DC Reverse(Vr)
+40V
+Current - Rectified
+5A
+Reverse Leakage Current (Ir)
+600uA@40V
+Operating Junction Temperature Range
+-50℃~+125℃
+Non-Repetitive Peak Forward Surge Current
+150A
+Name
+SB540
+Description
+二极管配置:1个独立式;正向压降(Vf):550mV@5A;直流反向耐压(Vr):40V;整流电流:5A;
+Unique ID
+gge100
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I51
+Device
+SB540
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D10
+FOOTPRINT
+DO-15_BD3.1-L6.7-P10.70-D0.9-RD
+PARTTYPE
+P6KE9.1A R0G
+DESCRIPTION
+反向截止电压(Vrwm):7.78V;最大钳位电压:13.4V;峰值脉冲电流(Ipp):47A;峰值脉冲功率(Ppp):600W;击穿电压:8.65V;
+Component Kind
+Standard
+Footprint
+DO-15_BD3.1-L6.7-P10.70-D0.9-RD
+Designator
+D10
+LCSC Part Name
+单向TVS 7.78V截止 47A峰值脉冲
+Supplier Part
+C2446584
+Manufacturer
+Taiwan Semiconductor(台湾半导体)
+Manufacturer Part
+P6KE9.1A R0G
+Supplier Footprint
+DO-15(DO-204AC)
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20200115/C483933_55E3AE4CF78063C63EB2602491ED07E2.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DO-15_D3.1-L6.7-P11.6
+Reverse Stand-Off Voltage (Vrwm)
+7.78V
+Maximum Clamping Voltage
+13.4V
+Peak Pulse Current (Ipp)
+47A
+Peak Pulse Power Dissipation (Ppp)
+600W
+Breakdown Voltage
+8.65V
+Reverse Leakage Current (Ir)
+50uA
+Type
+TVS
+Name
+P6KE9.1A R0G
+Description
+反向截止电压(Vrwm):7.78V;最大钳位电压:13.4V;峰值脉冲电流(Ipp):47A;峰值脉冲功率(Ppp):600W;击穿电压:8.65V;
+Unique ID
+gge4
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I5
+Device
+P6KE9.1A R0G
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D11
+FOOTPRINT
+DO-15_BD3.1-L6.7-P10.70-D0.9-RD
+PARTTYPE
+P6KE15A
+DESCRIPTION
+极性:单向;反向工作电压(Vrwm):13V;钳位电压:27.2V;峰值脉冲电流(Ipp):147A@8/20us;峰值脉冲功率(Ppp):600W@10/1000us;击穿电压(VBR):15.8V;
+Component Kind
+Standard
+Footprint
+DO-15_BD3.1-L6.7-P10.70-D0.9-RD
+Designator
+D11
+LCSC Part Name
+单向TVS 13V截止 峰值脉冲电流：147A@8/20us
+Supplier Part
+C133732
+Manufacturer
+ST(意法半导体)
+Manufacturer Part
+P6KE15A
+Supplier Footprint
+DO-15
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/P6KE15A/145039.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DO-15_D3.1-L6.7-P11.6
+Polarity
+单向
+Reverse Stand-Off Voltage (Vrwm)
+13V
+Clamping Voltage
+27.2V
+Peak Pulse Current (Ipp)
+147A@8/20us
+Peak Pulse Power Dissipation (Ppp)
+600W@10/1000us
+Voltage - Breakdown
+15.8V
+Reverse Leakage Current (Ir)
+500nA
+Number of Channels
+单路
+Operating Temperature
+-
+level of protection
+IEC 61000-4-2
+Type
+TVS
+Junction Capacitance
+2.3nF
+Name
+P6KE15A
+Description
+极性:单向;反向工作电压(Vrwm):13V;钳位电压:27.2V;峰值脉冲电流(Ipp):147A@8/20us;峰值脉冲功率(Ppp):600W@10/1000us;击穿电压(VBR):15.8V;
+Unique ID
+gge14
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I15
+Device
+P6KE15A
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D12
+FOOTPRINT
+DO-35_BD2.0-L4.0-P8.00-D0.5-FD
+PARTTYPE
+BZX55C12
+DESCRIPTION
+二极管配置:1个独立式;稳压值(标称值):12V;稳压值(范围值):11.4V~12.7V;稳压值(范围值):11.4V~12.7V;耗散功率(Pd):500mW;
+Component Kind
+Standard
+Footprint
+DO-35_BD2.0-L4.0-P8.00-D0.5-FD
+Designator
+D12
+LCSC Part Name
+停产 BZX55C12
+Supplier Part
+C2521
+Manufacturer
+ST(先科)
+Manufacturer Part
+BZX55C12
+Supplier Footprint
+DO-35
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/BZX55C12/2898.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DO-35_BD2.0-L4.0-P8.00-D0.5-FD
+Diode Configuration
+1个独立式
+Zener Voltage(Nom)
+12V
+Reverse Leakage Current (Ir)
+100nA@9.1V
+Zener Voltage(Range)
+11.4V~12.7V
+Pd - Power Dissipation
+500mW
+Impedance(Zzt)
+20Ω
+Impedance(Zzk)
+90Ω
+Operating Junction Temperature Range
+-
+Tolerance
+-
+Name
+BZX55C12
+Description
+二极管配置:1个独立式;稳压值(标称值):12V;稳压值(范围值):11.4V~12.7V;稳压值(范围值):11.4V~12.7V;耗散功率(Pd):500mW;
+Unique ID
+gge3
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I4
+Device
+BZX55C12
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+F1
+FOOTPRINT
+FUSE-TH_L12.8-W3.0-P5.80-D1.2-S2.20
+PARTTYPE
+RXEF110
+DESCRIPTION
+耐压(Vmax):72V;最大电流(Imax):40A;保持电流(Ihold):1.1A;跳闸电流(Itrip):2.2A;
+Component Kind
+Standard
+Footprint
+FUSE-TH_L12.8-W3.0-P5.80-D1.2-S2.20
+Designator
+F1
+LCSC Part Name
+72V 1.1A 自恢复
+Supplier Part
+C3760872
+Manufacturer
+Littelfuse(美国力特)
+Manufacturer Part
+RXEF110
+Supplier Footprint
+插件
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RXEF110/4328403.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+FUSE-TH_L12.8-W3.0-H17.5-P5.8-D0.9-S2.20
+Voltage - Max
+72V
+Current - Max
+40A
+Hold Current
+1.1A
+Trip Current
+2.2A
+Power Dissipation
+1.5W
+Resistance - Initial (Ri) (Min)
+150mΩ
+Resistance - Post Trip (R1) (Max)
+380mΩ
+Time to Trip(Max)
+8.2s
+Operating Temperature
+-40℃~+85℃
+Length
+-
+Width
+-
+Height
+-
+Pitch
+-
+Name
+RXEF110
+Description
+耐压(Vmax):72V;最大电流(Imax):40A;保持电流(Ihold):1.1A;跳闸电流(Itrip):2.2A;
+Unique ID
+gge6
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I7
+Device
+RXEF110
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+F2
+FOOTPRINT
+FUSE-TH_L24.0-W3.0-P10.40-D1.2-S3.0
+PARTTYPE
+RXEF300
+DESCRIPTION
+耐压(Vmax):72V;最大电流(Imax):40A;保持电流(Ihold):3A;跳闸电流(Itrip):6A;
+Component Kind
+Standard
+Footprint
+FUSE-TH_L24.0-W3.0-P10.40-D1.2-S3.0
+Designator
+F2
+LCSC Part Name
+72V 3A 插件自恢复
+Supplier Part
+C14397
+Manufacturer
+Littelfuse(美国力特)
+Manufacturer Part
+RXEF300
+Supplier Footprint
+插件
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RXEF300/15057.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+FUSE-TH_L24.0-W3.0-H28.0-P10.5-D0.8-S3.0
+Voltage - Max
+72V
+Current - Max
+40A
+Hold Current
+3A
+Trip Current
+6A
+Power Dissipation
+3.49W
+Resistance - Initial (Ri) (Min)
+40mΩ
+Resistance - Post Trip (R1) (Max)
+100mΩ
+Time to Trip(Max)
+40ms
+Operating Temperature
+-
+Length
+23.9mm
+Width
+3mm
+Height
+28.6mm
+Pitch
+10.9mm
+Name
+RXEF300
+Description
+耐压(Vmax):72V;最大电流(Imax):40A;保持电流(Ihold):3A;跳闸电流(Itrip):6A;
+Unique ID
+gge13
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I14
+Device
+RXEF300
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+JP_LED_SEL
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+JP_LED_SEL
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge16
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I17
+Value
+JUMPER_3P
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_ESC
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_ESC
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge27
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I2
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_LED_PWR
+FOOTPRINT
+CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK
+PARTTYPE
+KF2EDGK-5.08-2P
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+KF2EDGK-5.08-2P
+Designator
+J_LED_PWR
+Footprint
+CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK
+LCSC Part Name
+KF2EDGK-5.08-2P
+Supplier Part
+C9900089420
+Manufacturer
+
+Manufacturer Part
+KF2EDGK-5.08-2P
+Supplier Footprint
+CONN-TH_2P-P5.08_DB2EVC-5.08-2P
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK
+Description
+
+Unique ID
+gge17
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I18
+Device
+KF2EDGK-5.08-2P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_OUT1
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_OUT1
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge60
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I11
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_OUT2
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_OUT2
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge66
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I17
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_OUT3
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_OUT3
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge72
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I23
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_OUT4
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_OUT4
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge78
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I29
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_OUT5
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_OUT5
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge84
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I35
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_OUT6
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_OUT6
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge90
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I41
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_OUT7
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_OUT7
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge96
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I47
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_OUT8
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_OUT8
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge102
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I53
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_RX1
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_RX1
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge29
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I4
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_RX2
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_RX2
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge30
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I5
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_RX3
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_RX3
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge31
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I6
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_RX4
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_RX4
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge32
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I7
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_RX5
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_RX5
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge33
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I8
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J_SERVO
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M-1
+PARTTYPE
+黄色排针A_HEADER3
+DESCRIPTION
+
+Component Kind
+Standard
+Name
+黄色排针A_HEADER3
+Designator
+J_SERVO
+Footprint
+HDR-TH_3P-P2.54-V-M-1
+LCSC Part Name
+黄色排针A_HEADER3
+Supplier Part
+C9900019266
+Manufacturer
+
+Manufacturer Part
+黄色排针A_HEADER3
+Supplier Footprint
+HDR1X3_254M
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-M-2.54_1x3
+Description
+
+Unique ID
+gge28
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I3
+Device
+黄色排针A_HEADER3
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Q1
+FOOTPRINT
+TO-220-3_L10.0-W4.5-P2.54-T
+PARTTYPE
+IRLZ44NPBF
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Component Kind
+Standard
+Footprint
+TO-220-3_L10.0-W4.5-P2.54-T
+Designator
+Q1
+LCSC Part Name
+1个N沟道 耐压:55V 电流:47A
+Supplier Part
+C38774
+Manufacturer
+Infineon(英飞凌)
+Manufacturer Part
+IRLZ44NPBF
+Supplier Footprint
+TO-220AB
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/IRLZ44NPBF/39757.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TO-220-3_L10.0-W4.5-P2.54
+Number
+1个N沟道
+Drain to Source Voltage
+55V
+Current - Continuous Drain(Id)
+47A
+RDS(on)
+25mΩ@5V
+Pd - Power Dissipation
+110W
+Gate Threshold Voltage (Vgs(th))
+2V
+Gate Charge(Qg)
+48nC@5V
+Input Capacitance(Ciss)
+1.7nF
+Reverse Transfer Capacitance (Crss@Vds)
+150pF
+Operating Temperature
+-55℃~+175℃
+Configuration
+-
+Type
+N沟道
+Output Capacitance(Coss)
+400pF
+Vgs
+±16V
+Name
+IRLZ44NPBF
+Description
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Unique ID
+gge59
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I10
+Device
+IRLZ44NPBF
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Q2
+FOOTPRINT
+TO-220-3_L10.0-W4.5-P2.54-T
+PARTTYPE
+IRLZ44NPBF
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Component Kind
+Standard
+Footprint
+TO-220-3_L10.0-W4.5-P2.54-T
+Designator
+Q2
+LCSC Part Name
+1个N沟道 耐压:55V 电流:47A
+Supplier Part
+C38774
+Manufacturer
+Infineon(英飞凌)
+Manufacturer Part
+IRLZ44NPBF
+Supplier Footprint
+TO-220AB
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/IRLZ44NPBF/39757.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TO-220-3_L10.0-W4.5-P2.54
+Number
+1个N沟道
+Drain to Source Voltage
+55V
+Current - Continuous Drain(Id)
+47A
+RDS(on)
+25mΩ@5V
+Pd - Power Dissipation
+110W
+Gate Threshold Voltage (Vgs(th))
+2V
+Gate Charge(Qg)
+48nC@5V
+Input Capacitance(Ciss)
+1.7nF
+Reverse Transfer Capacitance (Crss@Vds)
+150pF
+Operating Temperature
+-55℃~+175℃
+Configuration
+-
+Type
+N沟道
+Output Capacitance(Coss)
+400pF
+Vgs
+±16V
+Name
+IRLZ44NPBF
+Description
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Unique ID
+gge65
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I16
+Device
+IRLZ44NPBF
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Q3
+FOOTPRINT
+TO-220-3_L10.0-W4.5-P2.54-T
+PARTTYPE
+IRLZ44NPBF
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Component Kind
+Standard
+Footprint
+TO-220-3_L10.0-W4.5-P2.54-T
+Designator
+Q3
+LCSC Part Name
+1个N沟道 耐压:55V 电流:47A
+Supplier Part
+C38774
+Manufacturer
+Infineon(英飞凌)
+Manufacturer Part
+IRLZ44NPBF
+Supplier Footprint
+TO-220AB
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/IRLZ44NPBF/39757.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TO-220-3_L10.0-W4.5-P2.54
+Number
+1个N沟道
+Drain to Source Voltage
+55V
+Current - Continuous Drain(Id)
+47A
+RDS(on)
+25mΩ@5V
+Pd - Power Dissipation
+110W
+Gate Threshold Voltage (Vgs(th))
+2V
+Gate Charge(Qg)
+48nC@5V
+Input Capacitance(Ciss)
+1.7nF
+Reverse Transfer Capacitance (Crss@Vds)
+150pF
+Operating Temperature
+-55℃~+175℃
+Configuration
+-
+Type
+N沟道
+Output Capacitance(Coss)
+400pF
+Vgs
+±16V
+Name
+IRLZ44NPBF
+Description
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Unique ID
+gge71
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I22
+Device
+IRLZ44NPBF
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Q4
+FOOTPRINT
+TO-220-3_L10.0-W4.5-P2.54-T
+PARTTYPE
+IRLZ44NPBF
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Component Kind
+Standard
+Footprint
+TO-220-3_L10.0-W4.5-P2.54-T
+Designator
+Q4
+LCSC Part Name
+1个N沟道 耐压:55V 电流:47A
+Supplier Part
+C38774
+Manufacturer
+Infineon(英飞凌)
+Manufacturer Part
+IRLZ44NPBF
+Supplier Footprint
+TO-220AB
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/IRLZ44NPBF/39757.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TO-220-3_L10.0-W4.5-P2.54
+Number
+1个N沟道
+Drain to Source Voltage
+55V
+Current - Continuous Drain(Id)
+47A
+RDS(on)
+25mΩ@5V
+Pd - Power Dissipation
+110W
+Gate Threshold Voltage (Vgs(th))
+2V
+Gate Charge(Qg)
+48nC@5V
+Input Capacitance(Ciss)
+1.7nF
+Reverse Transfer Capacitance (Crss@Vds)
+150pF
+Operating Temperature
+-55℃~+175℃
+Configuration
+-
+Type
+N沟道
+Output Capacitance(Coss)
+400pF
+Vgs
+±16V
+Name
+IRLZ44NPBF
+Description
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Unique ID
+gge77
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I28
+Device
+IRLZ44NPBF
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Q5
+FOOTPRINT
+TO-220-3_L10.0-W4.5-P2.54-T
+PARTTYPE
+IRLZ44NPBF
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Component Kind
+Standard
+Footprint
+TO-220-3_L10.0-W4.5-P2.54-T
+Designator
+Q5
+LCSC Part Name
+1个N沟道 耐压:55V 电流:47A
+Supplier Part
+C38774
+Manufacturer
+Infineon(英飞凌)
+Manufacturer Part
+IRLZ44NPBF
+Supplier Footprint
+TO-220AB
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/IRLZ44NPBF/39757.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TO-220-3_L10.0-W4.5-P2.54
+Number
+1个N沟道
+Drain to Source Voltage
+55V
+Current - Continuous Drain(Id)
+47A
+RDS(on)
+25mΩ@5V
+Pd - Power Dissipation
+110W
+Gate Threshold Voltage (Vgs(th))
+2V
+Gate Charge(Qg)
+48nC@5V
+Input Capacitance(Ciss)
+1.7nF
+Reverse Transfer Capacitance (Crss@Vds)
+150pF
+Operating Temperature
+-55℃~+175℃
+Configuration
+-
+Type
+N沟道
+Output Capacitance(Coss)
+400pF
+Vgs
+±16V
+Name
+IRLZ44NPBF
+Description
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Unique ID
+gge83
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I34
+Device
+IRLZ44NPBF
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Q6
+FOOTPRINT
+TO-220-3_L10.0-W4.5-P2.54-T
+PARTTYPE
+IRLZ44NPBF
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Component Kind
+Standard
+Footprint
+TO-220-3_L10.0-W4.5-P2.54-T
+Designator
+Q6
+LCSC Part Name
+1个N沟道 耐压:55V 电流:47A
+Supplier Part
+C38774
+Manufacturer
+Infineon(英飞凌)
+Manufacturer Part
+IRLZ44NPBF
+Supplier Footprint
+TO-220AB
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/IRLZ44NPBF/39757.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TO-220-3_L10.0-W4.5-P2.54
+Number
+1个N沟道
+Drain to Source Voltage
+55V
+Current - Continuous Drain(Id)
+47A
+RDS(on)
+25mΩ@5V
+Pd - Power Dissipation
+110W
+Gate Threshold Voltage (Vgs(th))
+2V
+Gate Charge(Qg)
+48nC@5V
+Input Capacitance(Ciss)
+1.7nF
+Reverse Transfer Capacitance (Crss@Vds)
+150pF
+Operating Temperature
+-55℃~+175℃
+Configuration
+-
+Type
+N沟道
+Output Capacitance(Coss)
+400pF
+Vgs
+±16V
+Name
+IRLZ44NPBF
+Description
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Unique ID
+gge89
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I40
+Device
+IRLZ44NPBF
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Q7
+FOOTPRINT
+TO-220-3_L10.0-W4.5-P2.54-T
+PARTTYPE
+IRLZ44NPBF
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Component Kind
+Standard
+Footprint
+TO-220-3_L10.0-W4.5-P2.54-T
+Designator
+Q7
+LCSC Part Name
+1个N沟道 耐压:55V 电流:47A
+Supplier Part
+C38774
+Manufacturer
+Infineon(英飞凌)
+Manufacturer Part
+IRLZ44NPBF
+Supplier Footprint
+TO-220AB
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/IRLZ44NPBF/39757.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TO-220-3_L10.0-W4.5-P2.54
+Number
+1个N沟道
+Drain to Source Voltage
+55V
+Current - Continuous Drain(Id)
+47A
+RDS(on)
+25mΩ@5V
+Pd - Power Dissipation
+110W
+Gate Threshold Voltage (Vgs(th))
+2V
+Gate Charge(Qg)
+48nC@5V
+Input Capacitance(Ciss)
+1.7nF
+Reverse Transfer Capacitance (Crss@Vds)
+150pF
+Operating Temperature
+-55℃~+175℃
+Configuration
+-
+Type
+N沟道
+Output Capacitance(Coss)
+400pF
+Vgs
+±16V
+Name
+IRLZ44NPBF
+Description
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Unique ID
+gge95
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I46
+Device
+IRLZ44NPBF
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Q8
+FOOTPRINT
+TO-220-3_L10.0-W4.5-P2.54-T
+PARTTYPE
+IRLZ44NPBF
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Component Kind
+Standard
+Footprint
+TO-220-3_L10.0-W4.5-P2.54-T
+Designator
+Q8
+LCSC Part Name
+1个N沟道 耐压:55V 电流:47A
+Supplier Part
+C38774
+Manufacturer
+Infineon(英飞凌)
+Manufacturer Part
+IRLZ44NPBF
+Supplier Footprint
+TO-220AB
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/IRLZ44NPBF/39757.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TO-220-3_L10.0-W4.5-P2.54
+Number
+1个N沟道
+Drain to Source Voltage
+55V
+Current - Continuous Drain(Id)
+47A
+RDS(on)
+25mΩ@5V
+Pd - Power Dissipation
+110W
+Gate Threshold Voltage (Vgs(th))
+2V
+Gate Charge(Qg)
+48nC@5V
+Input Capacitance(Ciss)
+1.7nF
+Reverse Transfer Capacitance (Crss@Vds)
+150pF
+Operating Temperature
+-55℃~+175℃
+Configuration
+-
+Type
+N沟道
+Output Capacitance(Coss)
+400pF
+Vgs
+±16V
+Name
+IRLZ44NPBF
+Description
+数量:1个N沟道;漏源电压(Vdss):55V;连续漏极电流(Id):47A;导通电阻(RDS(on)):25mΩ@5V;耗散功率(Pd):110W;阈值电压(Vgs(th)):2V;
+Unique ID
+gge101
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I52
+Device
+IRLZ44NPBF
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Q9
+FOOTPRINT
+TO-220-3_L10.0-W4.5-P2.54-L
+PARTTYPE
+IRF9540NPBF
+DESCRIPTION
+数量:1个P沟道;漏源电压(Vdss):100V;连续漏极电流(Id):23A;导通电阻(RDS(on)):117mΩ@10V;耗散功率(Pd):140W;阈值电压(Vgs(th)):4V;
+Component Kind
+Standard
+Footprint
+TO-220-3_L10.0-W4.5-P2.54-L
+Designator
+Q9
+LCSC Part Name
+1个P沟道 耐压:100V 电流:23A
+Supplier Part
+C2575
+Manufacturer
+Infineon(英飞凌)
+Manufacturer Part
+IRF9540NPBF
+Supplier Footprint
+TO-220
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/IRF9540NPBF/2952.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TO-220-3_L10.0-W4.5-P2.54-L
+Number
+1个P沟道
+Drain to Source Voltage
+100V
+Current - Continuous Drain(Id)
+23A
+RDS(on)
+117mΩ@10V
+Pd - Power Dissipation
+140W
+Gate Threshold Voltage (Vgs(th))
+4V
+Gate Charge(Qg)
+97nC@10V
+Input Capacitance(Ciss)
+1.3nF
+Reverse Transfer Capacitance (Crss@Vds)
+240pF
+Operating Temperature
+-55℃~+175℃
+Configuration
+-
+Type
+P沟道
+Output Capacitance(Coss)
+400pF
+Vgs
+±20V
+Name
+IRF9540NPBF
+Description
+数量:1个P沟道;漏源电压(Vdss):100V;连续漏极电流(Id):23A;导通电阻(RDS(on)):117mΩ@10V;耗散功率(Pd):140W;阈值电压(Vgs(th)):4V;
+Unique ID
+gge1
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I2
+Device
+IRF9540NPBF
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W10KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R1
+LCSC Part Name
+10kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433778
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W10KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1%252F4W10KJT%252FBA1/430783.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+10kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+10kΩ
+Description
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge55
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I6
+Device
+RD1/4W10KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W10KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R2
+LCSC Part Name
+10kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433778
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W10KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1%252F4W10KJT%252FBA1/430783.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+10kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+10kΩ
+Description
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge61
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I12
+Device
+RD1/4W10KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R3
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W10KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R3
+LCSC Part Name
+10kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433778
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W10KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1%252F4W10KJT%252FBA1/430783.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+10kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+10kΩ
+Description
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge67
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I18
+Device
+RD1/4W10KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R4
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W10KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R4
+LCSC Part Name
+10kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433778
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W10KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1%252F4W10KJT%252FBA1/430783.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+10kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+10kΩ
+Description
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge73
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I24
+Device
+RD1/4W10KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R5
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W10KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R5
+LCSC Part Name
+10kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433778
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W10KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1%252F4W10KJT%252FBA1/430783.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+10kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+10kΩ
+Description
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge79
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I30
+Device
+RD1/4W10KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R6
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W10KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R6
+LCSC Part Name
+10kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433778
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W10KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1%252F4W10KJT%252FBA1/430783.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+10kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+10kΩ
+Description
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge85
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I36
+Device
+RD1/4W10KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R7
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W10KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R7
+LCSC Part Name
+10kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433778
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W10KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1%252F4W10KJT%252FBA1/430783.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+10kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+10kΩ
+Description
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge91
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I42
+Device
+RD1/4W10KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R8
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W10KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R8
+LCSC Part Name
+10kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433778
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W10KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1%252F4W10KJT%252FBA1/430783.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+10kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+10kΩ
+Description
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge97
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I48
+Device
+RD1/4W10KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R9
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD 1/4W 100R J T/B A1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R9
+LCSC Part Name
+100Ω ±5% 250mW 碳膜电阻
+Supplier Part
+C433780
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD 1/4W 100R J T/B A1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20191118/C433878_E7024DDDB7979B91D0A7809CE35A5E4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+100Ω
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+100Ω
+Description
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge56
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I7
+Device
+RD 1/4W 100R J T/B A1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R10
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD 1/4W 100R J T/B A1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R10
+LCSC Part Name
+100Ω ±5% 250mW 碳膜电阻
+Supplier Part
+C433780
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD 1/4W 100R J T/B A1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20191118/C433878_E7024DDDB7979B91D0A7809CE35A5E4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+100Ω
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+100Ω
+Description
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge62
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I13
+Device
+RD 1/4W 100R J T/B A1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R11
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD 1/4W 100R J T/B A1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R11
+LCSC Part Name
+100Ω ±5% 250mW 碳膜电阻
+Supplier Part
+C433780
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD 1/4W 100R J T/B A1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20191118/C433878_E7024DDDB7979B91D0A7809CE35A5E4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+100Ω
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+100Ω
+Description
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge68
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I19
+Device
+RD 1/4W 100R J T/B A1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R12
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD 1/4W 100R J T/B A1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R12
+LCSC Part Name
+100Ω ±5% 250mW 碳膜电阻
+Supplier Part
+C433780
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD 1/4W 100R J T/B A1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20191118/C433878_E7024DDDB7979B91D0A7809CE35A5E4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+100Ω
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+100Ω
+Description
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge74
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I25
+Device
+RD 1/4W 100R J T/B A1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R13
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD 1/4W 100R J T/B A1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R13
+LCSC Part Name
+100Ω ±5% 250mW 碳膜电阻
+Supplier Part
+C433780
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD 1/4W 100R J T/B A1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20191118/C433878_E7024DDDB7979B91D0A7809CE35A5E4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+100Ω
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+100Ω
+Description
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge80
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I31
+Device
+RD 1/4W 100R J T/B A1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R14
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD 1/4W 100R J T/B A1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R14
+LCSC Part Name
+100Ω ±5% 250mW 碳膜电阻
+Supplier Part
+C433780
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD 1/4W 100R J T/B A1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20191118/C433878_E7024DDDB7979B91D0A7809CE35A5E4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+100Ω
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+100Ω
+Description
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge86
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I37
+Device
+RD 1/4W 100R J T/B A1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R15
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD 1/4W 100R J T/B A1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R15
+LCSC Part Name
+100Ω ±5% 250mW 碳膜电阻
+Supplier Part
+C433780
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD 1/4W 100R J T/B A1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20191118/C433878_E7024DDDB7979B91D0A7809CE35A5E4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+100Ω
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+100Ω
+Description
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge92
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I43
+Device
+RD 1/4W 100R J T/B A1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R16
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD 1/4W 100R J T/B A1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R16
+LCSC Part Name
+100Ω ±5% 250mW 碳膜电阻
+Supplier Part
+C433780
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD 1/4W 100R J T/B A1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20191118/C433878_E7024DDDB7979B91D0A7809CE35A5E4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+100Ω
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+100Ω
+Description
+电阻类型:碳膜电阻;阻值:100Ω;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge98
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I49
+Device
+RD 1/4W 100R J T/B A1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R17
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R17
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge57
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I8
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R18
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R18
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge63
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I14
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R19
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R19
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge69
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I20
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R20
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R20
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge75
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I26
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R21
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R21
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge81
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I32
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R22
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R22
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge87
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I38
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R23
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R23
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge93
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I44
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R24
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R24
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge99
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I50
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R25
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W1KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R25
+LCSC Part Name
+1kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433779
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W1KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1/4W1KJT/BA1/430784.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+1kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+1kΩ
+Description
+电阻类型:碳膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge34
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I9
+Device
+RD1/4W1KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R26
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W1KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R26
+LCSC Part Name
+1kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433779
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W1KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1/4W1KJT/BA1/430784.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+1kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+1kΩ
+Description
+电阻类型:碳膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge37
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I12
+Device
+RD1/4W1KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R27
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W1KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R27
+LCSC Part Name
+1kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433779
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W1KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1/4W1KJT/BA1/430784.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+1kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+1kΩ
+Description
+电阻类型:碳膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge40
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I15
+Device
+RD1/4W1KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R28
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W1KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R28
+LCSC Part Name
+1kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433779
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W1KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1/4W1KJT/BA1/430784.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+1kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+1kΩ
+Description
+电阻类型:碳膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge43
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I18
+Device
+RD1/4W1KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R29
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W1KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R29
+LCSC Part Name
+1kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433779
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W1KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1/4W1KJT/BA1/430784.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+1kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+1kΩ
+Description
+电阻类型:碳膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge46
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I21
+Device
+RD1/4W1KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R30
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R30
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge36
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I11
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R31
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R31
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge39
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I14
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R32
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R32
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge42
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I17
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R33
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R33
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge45
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I20
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R34
+FOOTPRINT
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+PARTTYPE
+CR1/4W-100K±5%-RT52
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Designator
+R34
+LCSC Part Name
+碳膜电阻 100kΩ ±5% 250mW 停产
+Supplier Part
+C2894520
+Manufacturer
+VO(翔胜)
+Manufacturer Part
+CR1/4W-100K±5%-RT52
+Supplier Footprint
+插件,D2.7xL6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210803/C2857407_45FF53FE186CAB545115AD37303966CD.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.7-L6.2-P10.20-D0.4
+Type
+碳膜电阻
+Value
+100kΩ
+Tolerance
+±5%
+Overload Voltage (Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±350ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100kΩ
+Description
+电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:±350ppm/℃;
+Unique ID
+gge48
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I23
+Device
+CR1/4W-100K±5%-RT52
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R35
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+RD1/4W10KJT/BA1
+DESCRIPTION
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Component Kind
+Standard
+Footprint
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Designator
+R35
+LCSC Part Name
+10kΩ ±5% 250mW 碳膜电阻
+Supplier Part
+C433778
+Manufacturer
+Tyohm(幸亚电阻)
+Manufacturer Part
+RD1/4W10KJT/BA1
+Supplier Footprint
+插件,D2.4xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RD1%252F4W10KJT%252FBA1/430783.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+Type
+碳膜电阻
+Value
+10kΩ
+Tolerance
+±5%
+Power(Watts)
+250mW
+Temperature Coefficient
+0ppm/℃~+500ppm/℃
+Name
+10kΩ
+Description
+电阻类型:碳膜电阻;阻值:10kΩ;精度:±5%;功率:250mW;温度系数:0ppm/℃~+500ppm/℃;
+Unique ID
+gge2
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I3
+Device
+RD1/4W10KJT/BA1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+TP1
+FOOTPRINT
+TESTPOINT-TH_BD3.2
+PARTTYPE
+5010_C2906765
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+TESTPOINT-TH_BD3.2
+Designator
+TP1
+LCSC Part Name
+PC测试点 - 多用途
+Supplier Part
+C2906765
+Manufacturer
+Keystone
+Manufacturer Part
+5010
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/5010/3179843.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TESTPOINT-TH_BD3.2
+Connector Type
+插针型(穿板)
+Plastic Color
+红色
+Board Space (Diameter φ/ Length x Width)
+3.2mm
+Name
+5010
+Description
+
+Unique ID
+gge21
+Reuse Block
+
+Group ID
+
+Channel ID
+$2I5
+Value
+5V
+Device
+5010_C2906765
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+TP2
+FOOTPRINT
+TESTPOINT-TH_BD3.2
+PARTTYPE
+5010_C2906765
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+TESTPOINT-TH_BD3.2
+Designator
+TP2
+LCSC Part Name
+PC测试点 - 多用途
+Supplier Part
+C2906765
+Manufacturer
+Keystone
+Manufacturer Part
+5010
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/5010/3179843.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TESTPOINT-TH_BD3.2
+Connector Type
+插针型(穿板)
+Plastic Color
+红色
+Board Space (Diameter φ/ Length x Width)
+3.2mm
+Name
+5010
+Description
+
+Unique ID
+gge22
+Reuse Block
+
+Group ID
+
+Channel ID
+$2I6
+Value
+3V3
+Device
+5010_C2906765
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+TP3
+FOOTPRINT
+TESTPOINT-TH_BD3.2
+PARTTYPE
+5010_C2906765
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+TESTPOINT-TH_BD3.2
+Designator
+TP3
+LCSC Part Name
+PC测试点 - 多用途
+Supplier Part
+C2906765
+Manufacturer
+Keystone
+Manufacturer Part
+5010
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/5010/3179843.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TESTPOINT-TH_BD3.2
+Connector Type
+插针型(穿板)
+Plastic Color
+红色
+Board Space (Diameter φ/ Length x Width)
+3.2mm
+Name
+5010
+Description
+
+Unique ID
+gge23
+Reuse Block
+
+Group ID
+
+Channel ID
+$2I7
+Value
+GND
+Device
+5010_C2906765
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+TP4
+FOOTPRINT
+TESTPOINT-TH_BD3.2
+PARTTYPE
+5010_C2906765
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+TESTPOINT-TH_BD3.2
+Designator
+TP4
+LCSC Part Name
+PC测试点 - 多用途
+Supplier Part
+C2906765
+Manufacturer
+Keystone
+Manufacturer Part
+5010
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/5010/3179843.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TESTPOINT-TH_BD3.2
+Connector Type
+插针型(穿板)
+Plastic Color
+红色
+Board Space (Diameter φ/ Length x Width)
+3.2mm
+Name
+5010
+Description
+
+Unique ID
+gge24
+Reuse Block
+
+Group ID
+
+Channel ID
+$2I8
+Value
+V_BEC
+Device
+5010_C2906765
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+TP5
+FOOTPRINT
+TESTPOINT-TH_BD3.2
+PARTTYPE
+5010_C2906765
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+TESTPOINT-TH_BD3.2
+Designator
+TP5
+LCSC Part Name
+PC测试点 - 多用途
+Supplier Part
+C2906765
+Manufacturer
+Keystone
+Manufacturer Part
+5010
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/5010/3179843.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TESTPOINT-TH_BD3.2
+Connector Type
+插针型(穿板)
+Plastic Color
+红色
+Board Space (Diameter φ/ Length x Width)
+3.2mm
+Name
+5010
+Description
+
+Unique ID
+gge25
+Reuse Block
+
+Group ID
+
+Channel ID
+$2I9
+Value
+BOOT/GPIO9
+Device
+5010_C2906765
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+TP6
+FOOTPRINT
+TESTPOINT-TH_BD3.2
+PARTTYPE
+5010_C2906765
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+TESTPOINT-TH_BD3.2
+Designator
+TP6
+LCSC Part Name
+PC测试点 - 多用途
+Supplier Part
+C2906765
+Manufacturer
+Keystone
+Manufacturer Part
+5010
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/5010/3179843.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TESTPOINT-TH_BD3.2
+Connector Type
+插针型(穿板)
+Plastic Color
+红色
+Board Space (Diameter φ/ Length x Width)
+3.2mm
+Name
+5010
+Description
+
+Unique ID
+gge26
+Reuse Block
+
+Group ID
+
+Channel ID
+$2I10
+Value
+EN (module pad only)
+Device
+5010_C2906765
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U1
+FOOTPRINT
+COMM-TH_ESP32-C3-SUPERMINI_TH
+PARTTYPE
+ESP32-C3 SuperMini_TH
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+COMM-TH_ESP32-C3-SUPERMINI_TH
+Designator
+U1
+LCSC Part Name
+ESP32-C3 SuperMini_TH
+Supplier Part
+C9900278769
+Manufacturer
+
+Manufacturer Part
+ESP32-C3 SuperMini_TH
+Supplier Footprint
+插件
+JLCPCB Part Class
+
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+Name
+ESP32-C3 SuperMini_TH
+Description
+
+Unique ID
+gge18
+3D Model Title
+undefined
+Reuse Block
+
+Group ID
+
+Channel ID
+$2I2
+Device
+ESP32-C3 SuperMini_TH
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+DIP-14_L19.4-W6.4-P2.54-LS7.6-BL
+PARTTYPE
+74HC14N_C5243
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+DIP-14_L19.4-W6.4-P2.54-LS7.6-BL
+Designator
+U2
+LCSC Part Name
+74HC14N 停产
+Supplier Part
+C5243
+Manufacturer
+NXP(恩智浦)
+Manufacturer Part
+74HC14N
+Supplier Footprint
+DIP-14-300mil
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DIP-14_L19.4-W6.4-H5.3-P2.54-LS7.6-BL
+Name
+74HC14N
+Description
+
+Unique ID
+gge51
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I2
+Device
+74HC14N_C5243
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U3
+FOOTPRINT
+DIP-14_L19.4-W6.4-P2.54-LS7.6-BL
+PARTTYPE
+74HC14N_C5243
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+DIP-14_L19.4-W6.4-P2.54-LS7.6-BL
+Designator
+U3
+LCSC Part Name
+74HC14N 停产
+Supplier Part
+C5243
+Manufacturer
+NXP(恩智浦)
+Manufacturer Part
+74HC14N
+Supplier Footprint
+DIP-14-300mil
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+DIP-14_L19.4-W6.4-H5.3-P2.54-LS7.6-BL
+Name
+74HC14N
+Description
+
+Unique ID
+gge52
+Reuse Block
+
+Group ID
+
+Channel ID
+$4I3
+Device
+74HC14N_C5243
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U4
+FOOTPRINT
+PDIP-16_L19.3-W6.4-P2.54-LS7.94-BL
+PARTTYPE
+CD74HC4050E
+DESCRIPTION
+输入类型:标准CMOS;工作电压:2V~6V;元件数:1;每个元件位数:6;灌电流(IOL):5.2mA;拉电流(IOH):5.2mA;
+Component Kind
+Standard
+Footprint
+PDIP-16_L19.3-W6.4-P2.54-LS7.94-BL
+Designator
+U4
+LCSC Part Name
+IC BUFFER NON-INVERT 6V
+Supplier Part
+C354050
+Manufacturer
+TI(德州仪器)
+Manufacturer Part
+CD74HC4050E
+Supplier Footprint
+DIP-16
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://www.ti.com/cn/lit/ds/symlink/cd74hc4050.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+PDIP-16_L19.3-W6.4-P2.54-LS7.94-BL
+Input type
+标准CMOS
+output type
+推挽式
+Voltage - Supply
+2V~6V
+Number of Elements
+1
+Number of Bits per Element
+6
+Channel Type
+单向
+Current - Output Low(IOL)
+5.2mA
+Current - Output High(IOH)
+5.2mA
+Logic Family
+74HC
+Operating Temperature
+-55℃~+125℃
+Quiescent Current
+40uA
+Propagation Delay
+26ns@4.5V,50pF
+Features
+电平转换
+Name
+CD74HC4050E
+Description
+输入类型:标准CMOS;工作电压:2V~6V;元件数:1;每个元件位数:6;灌电流(IOL):5.2mA;拉电流(IOH):5.2mA;
+Unique ID
+gge49
+Reuse Block
+
+Group ID
+
+Channel ID
+$3I24
+Device
+CD74HC4050E
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U5
+FOOTPRINT
+HDR-TH_4P-P2.54-V-M-3
+PARTTYPE
+SIP4
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_4P-P2.54-V-M-3
+Designator
+U5
+LCSC Part Name
+SIP4
+Supplier Part
+C9900010184
+Manufacturer
+
+Manufacturer Part
+SIP4
+Supplier Footprint
+HDR-TH_4P-P2.54
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-TH_4P-P2.54-V-M-3
+Name
+SIP4
+Description
+
+Unique ID
+gge7
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I8
+Value
+TPS63070_5V_1A_MODULE
+Device
+SIP4
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+(
+V_BEC 
+C1-1 470UF16VE130GF-1 Passive 
+D10-1 P6KE9.1A R0G-1 Passive 
+D12-2 BZX55C12-2 Passive 
+F1-1 RXEF110-1 Passive 
+JP_LED_SEL-1 黄色排针A_HEADER3-1 Passive 
+J_RX1-2 黄色排针A_HEADER3-2 Passive 
+J_RX2-2 黄色排针A_HEADER3-2 Passive 
+J_RX3-2 黄色排针A_HEADER3-2 Passive 
+J_RX4-2 黄色排针A_HEADER3-2 Passive 
+J_RX5-2 黄色排针A_HEADER3-2 Passive 
+J_SERVO-2 黄色排针A_HEADER3-2 Passive 
+Q9-3 IRF9540NPBF-3 Passive 
+TP4-1 5010_C2906765-1 Passive 
+)
+(
+GND 
+C1-2 470UF16VE130GF-2 Passive 
+C2-2 KNE2100UF10V149EC0013-2 Passive 
+C3-2 KNE2100UF10V149EC0013-2 Passive 
+C4-2 KNE2100UF10V149EC0013-2 Passive 
+C5-2 100UF25VE110GF-2 Passive 
+C6-2 CL0805X7R50V104KS-2 Passive 
+C7-2 CL0805X7R50V104KS-2 Passive 
+C8-2 CL0805X7R50V104KS-2 Passive 
+C9-2 CL0805X7R50V104KS-2 Passive 
+C10-2 CL0805X7R50V103KS-2 Passive 
+C11-2 CL0805X7R50V103KS-2 Passive 
+C12-2 CL0805X7R50V103KS-2 Passive 
+C13-2 CL0805X7R50V103KS-2 Passive 
+C14-2 CL0805X7R50V103KS-2 Passive 
+D10-2 P6KE9.1A R0G-2 Passive 
+D11-2 P6KE15A-2 Passive 
+J_ESC-3 黄色排针A_HEADER3-3 Passive 
+J_LED_PWR-2 KF2EDGK-5.08-2P-2 Passive 
+J_OUT1-3 黄色排针A_HEADER3-3 Passive 
+J_OUT2-3 黄色排针A_HEADER3-3 Passive 
+J_OUT3-3 黄色排针A_HEADER3-3 Passive 
+J_OUT4-3 黄色排针A_HEADER3-3 Passive 
+J_OUT5-3 黄色排针A_HEADER3-3 Passive 
+J_OUT6-3 黄色排针A_HEADER3-3 Passive 
+J_OUT7-3 黄色排针A_HEADER3-3 Passive 
+J_OUT8-3 黄色排针A_HEADER3-3 Passive 
+J_RX1-3 黄色排针A_HEADER3-3 Passive 
+J_RX2-3 黄色排针A_HEADER3-3 Passive 
+J_RX3-3 黄色排针A_HEADER3-3 Passive 
+J_RX4-3 黄色排针A_HEADER3-3 Passive 
+J_RX5-3 黄色排针A_HEADER3-3 Passive 
+J_SERVO-3 黄色排针A_HEADER3-3 Passive 
+Q1-3 IRLZ44NPBF-3 Passive 
+Q2-3 IRLZ44NPBF-3 Passive 
+Q3-3 IRLZ44NPBF-3 Passive 
+Q4-3 IRLZ44NPBF-3 Passive 
+Q5-3 IRLZ44NPBF-3 Passive 
+Q6-3 IRLZ44NPBF-3 Passive 
+Q7-3 IRLZ44NPBF-3 Passive 
+Q8-3 IRLZ44NPBF-3 Passive 
+R17-2 CR1/4W-100K±5%-RT52-2 Passive 
+R18-2 CR1/4W-100K±5%-RT52-2 Passive 
+R19-2 CR1/4W-100K±5%-RT52-2 Passive 
+R20-2 CR1/4W-100K±5%-RT52-2 Passive 
+R21-2 CR1/4W-100K±5%-RT52-2 Passive 
+R22-2 CR1/4W-100K±5%-RT52-2 Passive 
+R23-2 CR1/4W-100K±5%-RT52-2 Passive 
+R24-2 CR1/4W-100K±5%-RT52-2 Passive 
+R30-2 CR1/4W-100K±5%-RT52-2 Passive 
+R31-2 CR1/4W-100K±5%-RT52-2 Passive 
+R32-2 CR1/4W-100K±5%-RT52-2 Passive 
+R33-2 CR1/4W-100K±5%-RT52-2 Passive 
+R34-2 CR1/4W-100K±5%-RT52-2 Passive 
+R35-2 RD1/4W10KJT/BA1-2 Passive 
+TP3-1 5010_C2906765-1 Passive 
+U1-15 ESP32-C3 SuperMini_TH-15 Passive 
+U2-7 74HC14N_C5243-7 Passive 
+U3-5 74HC14N_C5243-5 Passive 
+U3-7 74HC14N_C5243-7 Passive 
+U3-9 74HC14N_C5243-9 Passive 
+U3-11 74HC14N_C5243-11 Passive 
+U3-13 74HC14N_C5243-13 Passive 
+U4-8 CD74HC4050E-8 Passive 
+U4-14 CD74HC4050E-14 Passive 
+U5-2 SIP4-2 Passive 
+U5-4 SIP4-4 Passive 
+)
+(
+5V_U5 
+C2-1 KNE2100UF10V149EC0013-1 Passive 
+C9-1 CL0805X7R50V104KS-1 Passive 
+D1-2 SS34-2 Passive 
+U5-3 SIP4-3 Passive 
+)
+(
+5V 
+C3-1 KNE2100UF10V149EC0013-1 Passive 
+D1-1 SS34-1 Passive 
+TP1-1 5010_C2906765-1 Passive 
+U1-16 ESP32-C3 SuperMini_TH-16 Passive 
+)
+(
+3V3 
+C4-1 KNE2100UF10V149EC0013-1 Passive 
+C6-1 CL0805X7R50V104KS-1 Passive 
+C7-1 CL0805X7R50V104KS-1 Passive 
+C8-1 CL0805X7R50V104KS-1 Passive 
+R1-1 RD1/4W10KJT/BA1-1 Passive 
+R2-1 RD1/4W10KJT/BA1-1 Passive 
+R3-1 RD1/4W10KJT/BA1-1 Passive 
+R4-1 RD1/4W10KJT/BA1-1 Passive 
+R5-1 RD1/4W10KJT/BA1-1 Passive 
+R6-1 RD1/4W10KJT/BA1-1 Passive 
+R7-1 RD1/4W10KJT/BA1-1 Passive 
+R8-1 RD1/4W10KJT/BA1-1 Passive 
+TP2-1 5010_C2906765-1 Passive 
+U1-14 ESP32-C3 SuperMini_TH-14 Passive 
+U2-14 74HC14N_C5243-14 Passive 
+U3-14 74HC14N_C5243-14 Passive 
+U4-1 CD74HC4050E-1 Passive 
+)
+(
+V_LED 
+C5-1 100UF25VE110GF-1 Passive 
+D2-1 SB540-1 Passive 
+D3-1 SB540-1 Passive 
+D4-1 SB540-1 Passive 
+D5-1 SB540-1 Passive 
+D6-1 SB540-1 Passive 
+D7-1 SB540-1 Passive 
+D8-1 SB540-1 Passive 
+D9-1 SB540-1 Passive 
+D11-1 P6KE15A-1 Passive 
+F2-2 RXEF300-2 Passive 
+J_OUT1-2 黄色排针A_HEADER3-2 Passive 
+J_OUT2-2 黄色排针A_HEADER3-2 Passive 
+J_OUT3-2 黄色排针A_HEADER3-2 Passive 
+J_OUT4-2 黄色排针A_HEADER3-2 Passive 
+J_OUT5-2 黄色排针A_HEADER3-2 Passive 
+J_OUT6-2 黄色排针A_HEADER3-2 Passive 
+J_OUT7-2 黄色排针A_HEADER3-2 Passive 
+J_OUT8-2 黄色排针A_HEADER3-2 Passive 
+)
+(
+PWM_THR_FILT 
+C10-1 CL0805X7R50V103KS-1 Passive 
+R25-2 RD1/4W1KJT/BA1-2 Passive 
+R30-1 CR1/4W-100K±5%-RT52-1 Passive 
+U4-3 CD74HC4050E-3 Passive 
+)
+(
+PWM_STEER_FILT 
+C11-1 CL0805X7R50V103KS-1 Passive 
+R26-2 RD1/4W1KJT/BA1-2 Passive 
+R31-1 CR1/4W-100K±5%-RT52-1 Passive 
+U4-5 CD74HC4050E-5 Passive 
+)
+(
+PWM_AUX1_FILT 
+C12-1 CL0805X7R50V103KS-1 Passive 
+R27-2 RD1/4W1KJT/BA1-2 Passive 
+R32-1 CR1/4W-100K±5%-RT52-1 Passive 
+U4-7 CD74HC4050E-7 Passive 
+)
+(
+PWM_AUX2_FILT 
+C13-1 CL0805X7R50V103KS-1 Passive 
+R28-2 RD1/4W1KJT/BA1-2 Passive 
+R33-1 CR1/4W-100K±5%-RT52-1 Passive 
+U4-9 CD74HC4050E-9 Passive 
+)
+(
+PWM_AUX3_FILT 
+C14-1 CL0805X7R50V103KS-1 Passive 
+R29-2 RD1/4W1KJT/BA1-2 Passive 
+R34-1 CR1/4W-100K±5%-RT52-1 Passive 
+U4-11 CD74HC4050E-11 Passive 
+)
+(
+OUT_BRAKE 
+D2-2 SB540-2 Passive 
+J_OUT1-1 黄色排针A_HEADER3-1 Passive 
+Q1-2 IRLZ44NPBF-2 Passive 
+)
+(
+OUT_REVERSE 
+D3-2 SB540-2 Passive 
+J_OUT2-1 黄色排针A_HEADER3-1 Passive 
+Q2-2 IRLZ44NPBF-2 Passive 
+)
+(
+OUT_TURN_L 
+D4-2 SB540-2 Passive 
+J_OUT3-1 黄色排针A_HEADER3-1 Passive 
+Q3-2 IRLZ44NPBF-2 Passive 
+)
+(
+OUT_TURN_R 
+D5-2 SB540-2 Passive 
+J_OUT4-1 黄色排针A_HEADER3-1 Passive 
+Q4-2 IRLZ44NPBF-2 Passive 
+)
+(
+OUT_HEADLIGHT 
+D6-2 SB540-2 Passive 
+J_OUT5-1 黄色排针A_HEADER3-1 Passive 
+Q5-2 IRLZ44NPBF-2 Passive 
+)
+(
+OUT_DIY1 
+D7-2 SB540-2 Passive 
+J_OUT6-1 黄色排针A_HEADER3-1 Passive 
+Q6-2 IRLZ44NPBF-2 Passive 
+)
+(
+OUT_DIY2 
+D8-2 SB540-2 Passive 
+J_OUT7-1 黄色排针A_HEADER3-1 Passive 
+Q7-2 IRLZ44NPBF-2 Passive 
+)
+(
+OUT_DIY3 
+D9-2 SB540-2 Passive 
+J_OUT8-1 黄色排针A_HEADER3-1 Passive 
+Q8-2 IRLZ44NPBF-2 Passive 
+)
+(
+Q9_GATE 
+D12-1 BZX55C12-1 Passive 
+Q9-1 IRF9540NPBF-1 Passive 
+R35-1 RD1/4W10KJT/BA1-1 Passive 
+)
+(
+V_BEC_LOGIC 
+F1-2 RXEF110-2 Passive 
+U5-1 SIP4-1 Passive 
+)
+(
+V_LED_RAW 
+F2-1 RXEF300-1 Passive 
+JP_LED_SEL-2 黄色排针A_HEADER3-2 Passive 
+)
+(
+V_LED_EXT 
+JP_LED_SEL-3 黄色排针A_HEADER3-3 Passive 
+J_LED_PWR-1 KF2EDGK-5.08-2P-1 Passive 
+)
+(
+S_THR_FROM_RX 
+J_ESC-1 黄色排针A_HEADER3-1 Passive 
+J_RX2-1 黄色排针A_HEADER3-1 Passive 
+R25-1 RD1/4W1KJT/BA1-1 Passive 
+)
+(
+V_BEC_RAW 
+J_ESC-2 黄色排针A_HEADER3-2 Passive 
+Q9-2 IRF9540NPBF-2 Passive 
+)
+(
+S_STEER_FROM_RX 
+J_RX1-1 黄色排针A_HEADER3-1 Passive 
+J_SERVO-1 黄色排针A_HEADER3-1 Passive 
+R26-1 RD1/4W1KJT/BA1-1 Passive 
+)
+(
+S_AUX1 
+J_RX3-1 黄色排针A_HEADER3-1 Passive 
+R27-1 RD1/4W1KJT/BA1-1 Passive 
+)
+(
+S_AUX2 
+J_RX4-1 黄色排针A_HEADER3-1 Passive 
+R28-1 RD1/4W1KJT/BA1-1 Passive 
+)
+(
+S_AUX3 
+J_RX5-1 黄色排针A_HEADER3-1 Passive 
+R29-1 RD1/4W1KJT/BA1-1 Passive 
+)
+(
+Q1_GATE 
+Q1-1 IRLZ44NPBF-1 Passive 
+R9-2 RD 1/4W 100R J T/B A1-2 Passive 
+R17-1 CR1/4W-100K±5%-RT52-1 Passive 
+)
+(
+Q2_GATE 
+Q2-1 IRLZ44NPBF-1 Passive 
+R10-2 RD 1/4W 100R J T/B A1-2 Passive 
+R18-1 CR1/4W-100K±5%-RT52-1 Passive 
+)
+(
+Q3_GATE 
+Q3-1 IRLZ44NPBF-1 Passive 
+R11-2 RD 1/4W 100R J T/B A1-2 Passive 
+R19-1 CR1/4W-100K±5%-RT52-1 Passive 
+)
+(
+Q4_GATE 
+Q4-1 IRLZ44NPBF-1 Passive 
+R12-2 RD 1/4W 100R J T/B A1-2 Passive 
+R20-1 CR1/4W-100K±5%-RT52-1 Passive 
+)
+(
+Q5_GATE 
+Q5-1 IRLZ44NPBF-1 Passive 
+R13-2 RD 1/4W 100R J T/B A1-2 Passive 
+R21-1 CR1/4W-100K±5%-RT52-1 Passive 
+)
+(
+Q6_GATE 
+Q6-1 IRLZ44NPBF-1 Passive 
+R14-2 RD 1/4W 100R J T/B A1-2 Passive 
+R22-1 CR1/4W-100K±5%-RT52-1 Passive 
+)
+(
+Q7_GATE 
+Q7-1 IRLZ44NPBF-1 Passive 
+R15-2 RD 1/4W 100R J T/B A1-2 Passive 
+R23-1 CR1/4W-100K±5%-RT52-1 Passive 
+)
+(
+Q8_GATE 
+Q8-1 IRLZ44NPBF-1 Passive 
+R16-2 RD 1/4W 100R J T/B A1-2 Passive 
+R24-1 CR1/4W-100K±5%-RT52-1 Passive 
+)
+(
+LED_BRAKE 
+R1-2 RD1/4W10KJT/BA1-2 Passive 
+U1-2 ESP32-C3 SuperMini_TH-2 Passive 
+U2-1 74HC14N_C5243-1 Passive 
+)
+(
+LED_REVERSE 
+R2-2 RD1/4W10KJT/BA1-2 Passive 
+U1-3 ESP32-C3 SuperMini_TH-3 Passive 
+U2-3 74HC14N_C5243-3 Passive 
+)
+(
+LED_TURN_L 
+R3-2 RD1/4W10KJT/BA1-2 Passive 
+U1-6 ESP32-C3 SuperMini_TH-6 Passive 
+U2-5 74HC14N_C5243-5 Passive 
+)
+(
+LED_TURN_R 
+R4-2 RD1/4W10KJT/BA1-2 Passive 
+U1-7 ESP32-C3 SuperMini_TH-7 Passive 
+U2-9 74HC14N_C5243-9 Passive 
+)
+(
+LED_HEADLIGHT 
+R5-2 RD1/4W10KJT/BA1-2 Passive 
+U1-8 ESP32-C3 SuperMini_TH-8 Passive 
+U2-11 74HC14N_C5243-11 Passive 
+)
+(
+LED_DIY1 
+R6-2 RD1/4W10KJT/BA1-2 Passive 
+U1-11 ESP32-C3 SuperMini_TH-11 Passive 
+U2-13 74HC14N_C5243-13 Passive 
+)
+(
+LED_DIY2 
+R7-2 RD1/4W10KJT/BA1-2 Passive 
+U1-4 ESP32-C3 SuperMini_TH-4 Passive 
+U3-1 74HC14N_C5243-1 Passive 
+)
+(
+LED_DIY3 
+R8-2 RD1/4W10KJT/BA1-2 Passive 
+TP5-1 5010_C2906765-1 Passive 
+U1-5 ESP32-C3 SuperMini_TH-5 Passive 
+U3-3 74HC14N_C5243-3 Passive 
+)
+(
+DRV_BRAKE 
+R9-1 RD 1/4W 100R J T/B A1-1 Passive 
+U2-2 74HC14N_C5243-2 Passive 
+)
+(
+DRV_REVERSE 
+R10-1 RD 1/4W 100R J T/B A1-1 Passive 
+U2-4 74HC14N_C5243-4 Passive 
+)
+(
+DRV_TURN_L 
+R11-1 RD 1/4W 100R J T/B A1-1 Passive 
+U2-6 74HC14N_C5243-6 Passive 
+)
+(
+DRV_TURN_R 
+R12-1 RD 1/4W 100R J T/B A1-1 Passive 
+U2-8 74HC14N_C5243-8 Passive 
+)
+(
+DRV_HEADLIGHT 
+R13-1 RD 1/4W 100R J T/B A1-1 Passive 
+U2-10 74HC14N_C5243-10 Passive 
+)
+(
+DRV_DIY1 
+R14-1 RD 1/4W 100R J T/B A1-1 Passive 
+U2-12 74HC14N_C5243-12 Passive 
+)
+(
+DRV_DIY2 
+R15-1 RD 1/4W 100R J T/B A1-1 Passive 
+U3-2 74HC14N_C5243-2 Passive 
+)
+(
+DRV_DIY3 
+R16-1 RD 1/4W 100R J T/B A1-1 Passive 
+U3-4 74HC14N_C5243-4 Passive 
+)
+(
+PWM_IN_AUX3 
+U1-1 ESP32-C3 SuperMini_TH-1 Passive 
+U4-12 CD74HC4050E-12 Passive 
+)
+(
+PWM_IN_THR 
+U1-9 ESP32-C3 SuperMini_TH-9 Passive 
+U4-2 CD74HC4050E-2 Passive 
+)
+(
+PWM_IN_STEER 
+U1-10 ESP32-C3 SuperMini_TH-10 Passive 
+U4-4 CD74HC4050E-4 Passive 
+)
+(
+PWM_IN_AUX1 
+U1-12 ESP32-C3 SuperMini_TH-12 Passive 
+U4-6 CD74HC4050E-6 Passive 
+)
+(
+PWM_IN_AUX2 
+U1-13 ESP32-C3 SuperMini_TH-13 Passive 
+U4-10 CD74HC4050E-10 Passive 
+)

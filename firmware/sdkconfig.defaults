@@ -1,0 +1,25 @@
+# 目标芯片：ESP32-C3 SuperMini（首次构建需先执行 idf.py set-target esp32c3）
+CONFIG_IDF_TARGET="esp32c3"
+
+# Flash 容量 4MB，与分区表规划一致
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="4MB"
+
+# 使用自定义分区表，预留 nvs/otadata/ota_0/ota_1/coredump
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# 开启 OTA 回滚校验，新固件启动失败可自动回退
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# GPIO20/21 改作 LED 输出，日志与下载走 USB Serial/JTAG（GPIO18/19）
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# 任务看门狗 5s 超时，20ms 灯控任务必须按时喂狗
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5
+
+# FreeRTOS 节拍 1000Hz，20ms 任务周期更精确
+CONFIG_FREERTOS_HZ=1000
+
+# 崩溃时把 core dump 写入 Flash 的 coredump 分区，便于事后分析
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y

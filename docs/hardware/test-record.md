@@ -1,0 +1,37 @@
+# 测试记录
+
+## 1. 固件主机单测（宿主机 C11）
+
+命令：
+
+```bash
+cmake -S firmware/tests/native -B firmware/tests/native/build
+cmake --build firmware/tests/native/build
+ctest --test-dir firmware/tests/native/build --output-on-failure
+```
+
+结果：`test_light_logic` 通过，20 个用例、704 项检查、0 失败。覆盖：上电中位、前进、前进刹车、刹车保持 1200ms 转倒车、刹车回中再倒车、静止倒车、左/右转 1.5Hz 闪烁、左转回正 800ms 延时、双闪覆盖转向、信号丢失 300ms 触发与恢复 500ms 退出、大灯低/中/高与自动 3s 延时、DIY 三档、AUX 100ms 去抖/丢失回落、AUX 丢失不触发失效保护等。
+
+## 2. ESP-IDF 目标构建
+
+- ESP-IDF v5.5.2，目标 `esp32c3`，`PROJECT_VER = 0.2.0`。
+- 构建命令：`firmware/tools/build.sh`（等价于 `idf.py set-target esp32c3` + `idf.py build`）。
+- 结果：构建成功，`firmware/build/light-control.bin` 大小 `0x31570` 字节（约 202 KB）；最小 app 分区 0x1e0000 字节，剩余 90%。
+- 分区表：nvs 24KB、otadata 8KB、ota_0 1920KB、ota_1 1920KB、coredump 64KB；4MB Flash。
+- 固件默认不初始化 WiFi/BLE；日志与下载走 USB Serial/JTAG（GPIO18/19），GPIO20/21 用作输出。
+- 烧录动作未执行，按约定由用户完成：`firmware/tools/flash.sh /dev/cu.usbmodemXXXX`。
+
+## 3. 嘉立创 EDA 流程验证
+
+- 环境探测：`doctor` 返回 `connected: true`、`versionMatch: true`，客户端 4.1.128；`mode query = HALF_OFFLINE`；证据 `hardware/evidence/00_doctor.json`。
+- 能力探针：在临时工程验证了工程创建、原理图 Source 器件/导线/网络标签/No-Connect、ERC、网表、PDF、PCB 导入、器件移动、板框、过孔、铺铜、DRC、Gerber/BOM/坐标/PDF/STEP 导出。
+- 正式工程：`hardware/light-control.eprj3/`（工作目录副本；客户端默认工程目录 `~/Documents/LCEDA-Pro/projects/light-control`），4 页原理图、ERC 0 错误、PCB 导入 100 个器件、最终 DRC 0 违规、制造文件已导出到 `hardware/fabrication/`。
+- 每一步 CLI 返回 JSON 均保存在 `hardware/evidence/`。
+
+## 4. 待用户执行的硬件 Bring-up
+
+1. 不插 SuperMini，先接 5～9V 限流电源到 J_ESC 的 V_BEC_RAW 与 GND，测 Q9 后 V_BEC、F1 后 V_BEC_LOGIC 与 U5 输出 5V_U5，确认无短路、无过热（此时 3V3 未建立）。
+2. 插上 SuperMini，测 3V3、5V（经 D1 后）与测试点，确认 USB-C 可识别串口并下载固件。
+3. 用舵机测试仪/信号发生器分别给 J_RX1～J_RX5 输入 1000～2000µs、50Hz PWM，示波器/逻辑分析仪看 U4 输出 `PWM_IN_*`。
+4. 不接负载，用万用表通断档逐路确认 J_OUT1～J_OUT8 的 OUT_x 对 GND 受控通断；再接 5V LED 灯板逐路确认亮灭与电流。
+5. 接接收机、电调、舵机，先不装车，确认油门/转向直通正常，再验证刹车、倒车、转向、双闪、大灯、DIY 场景与信号丢失保护。
