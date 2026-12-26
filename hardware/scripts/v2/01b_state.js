@@ -1,0 +1,11 @@
+const out = {};
+await eda.dmt_Project.waitForReady(undefined, 5000);
+const boards = await eda.dmt_Board.getAllBoardsInfo();
+const schs = await eda.dmt_Schematic.getAllSchematicsInfo();
+const pcbs = await eda.dmt_Pcb.getAllPcbsInfo();
+const pages = await eda.dmt_Schematic.getAllSchematicPagesInfo();
+out.boards = (boards||[]).map(b=>({name:b.name, sch:b.schematic&&{uuid:b.schematic.uuid,name:b.schematic.name}, pcb:b.pcb&&{uuid:b.pcb.uuid,name:b.pcb.name}}));
+out.schs = (schs||[]).map(s=>({uuid:s.uuid,name:s.name,parent:s.parentBoardName,pages:(s.page||[]).map(p=>({uuid:p.uuid,name:p.name}))}));
+out.pcbs = (pcbs||[]).map(p=>({uuid:p.uuid,name:p.name,parent:p.parentBoardName}));
+out.pages = (pages||[]).map(p=>({uuid:p.uuid,name:p.name,parent:p.parentSchematicUuid}));
+return out;
