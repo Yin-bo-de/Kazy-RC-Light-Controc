@@ -1,49 +1,64 @@
-# 元器件清单（BOM）
+# 元器件清单（BOM，v3 50×50 贴片版）
 
-数据来源：`hardware/fabrication/light-control-bom.csv`（原理图完整 BOM，UTF-16LE）与 `hardware/fabrication/light-control-pcb-bom.csv`（PCB 贴装 BOM）。  
-J1/J2 在原理图中标记 `Convert to PCB: no`，只进入原理图 BOM；实际焊接时 J1/J2 焊在 U1 的 2×8 通孔焊盘上，U1 为插拔模块。
+数据来源：`hardware/fabrication/light-control-bom.csv`（原理图完整 BOM，UTF-16LE）与 `hardware/fabrication/light-control-pcb-bom.csv`（PCB BOM）。  
+J1/J2 在原理图中标记 `Convert to PCB: no`，只进入原理图 BOM；实际焊接时 J1/J2 焊在 U1 的 2×8 通孔焊盘上，U1 为插拔模块。  
+PCB 器件 86 个（含 3 个贴片测试点）+ 2 个 M2.5 NPTH 安装孔（不进 BOM）；原理图器件 88 个（含 J1/J2）。
 
 | 位号 | 数量 | 型号/参数 | 立创编号 | 封装 | 说明/替代 |
 | --- | --- | --- | --- | --- | --- |
 | U1 | 1 | ESP32-C3 SuperMini_TH | C9900278769 | COMM-TH_ESP32-C3-SUPERMINI_TH | 主控模块，2×8 通孔焊盘 |
 | J1, J2 | 2 | 排母HDR1X8-2.54 | C9900015386 | HDR-TH_8P-P2.54-V-F | 1×8 排母，仅原理图/BOM，焊在 U1 焊盘位 |
-| U2, U3 | 2 | 74HC14N | C5243 | DIP-14_L19.4-W6.4-P2.54-LS7.6-BL | NXP，8 路反相预驱（12 反相器用 8 个） |
-| U4 | 1 | CD74HC4050E | C354050 | PDIP-16_L19.3-W6.4-P2.54-LS7.94-BL | TI，5 路 PWM 电平转换 |
+| U2, U3 | 2 | 74HC14D,653 | C5605 | SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL | Nexperia，8 路反相预驱（12 反相器用 8 个） |
+| U4 | 1 | CD74HC4050M | C354051 | SOIC-16_L9.9-W3.9-P1.27-LS6.0-BL-1 | TI，5 路 PWM 电平转换 |
 | U5 | 1 | SIP4（4P 2.54 排针） | C9900010184 | HDR-TH_4P-P2.54-V-M-3 | 代 TPS63070 5V 升降压模块接口：1=VIN 2=GND 3=VOUT 4=GND |
-| Q1～Q8 | 8 | IRLZ44NPBF | C38774 | TO-220-3_L10.0-W4.5-P2.54-T | 逻辑电平 N-MOS 低边开关 |
-| Q9 | 1 | IRF9540NPBF | C2575 | TO-220-3_L10.0-W4.5-P2.54-L | P-MOS BEC 防反接 |
-| D1 | 1 | SS34 | C9900023345 | SMA_L4.3-W2.6-LS5.0-RD | 5V 防倒灌，唯一贴片器件 |
-| D10 | 1 | P6KE9.1A R0G | C2446584 | DO-15_BD3.1-L6.7-P10.70-D0.9-RD | BEC 输入 TVS |
-| D11 | 1 | P6KE15A | C133732 | DO-15_BD3.1-L6.7-P10.70-D0.9-RD | V_LED 输入 TVS |
-| D12 | 1 | BZX55C12 | C2521 | DO-35_BD2.0-L4.0-P8.00-D0.5-FD | Q9 栅源 12V 钳位 |
-| F1 | 1 | RXEF110 | C3760872 | FUSE-TH_L12.8-W3.0-P5.80-D1.2-S2.20 | 1.1A PPTC，逻辑支路 |
-| F2 | 1 | RXEF300 | C14397 | FUSE-TH_L24.0-W3.0-P10.40-D1.2-S3.0 | 3A PPTC，灯光支路 |
-| R1～R8, R35 | 9 | RD1/4W10KJT/BA1（10kΩ） | C433778 | RES-TH_BD2.4-L6.3-P10.30-D0.6 | 输出 GPIO 上拉 + Q9 栅极电阻 |
-| R9～R16 | 8 | RD 1/4W 100R J T/B A1（100Ω） | C433780 | RES-TH_BD2.4-L6.3-P10.30-D0.6 | MOSFET 栅极电阻 |
-| R17～R24, R30～R34 | 13 | CR1/4W-100K±5%-RT52（100kΩ） | C2894520 | RES-TH_BD2.7-L6.2-P10.20-D0.4 | 栅源下拉 + PWM 输入下拉 |
-| R25～R29 | 5 | RD1/4W1KJT/BA1（1kΩ） | C433779 | RES-TH_BD2.4-L6.3-P10.30-D0.6 | PWM 输入串联电阻 |
-| C1 | 1 | 470UF16VE130GF（470µF/16V） | C46867064 | CAP-TH_BD6.3-P2.50-D0.5-FD | BEC 入口储能 |
-| C2～C4 | 3 | KNE2100UF10V149EC0013（100µF/10V） | C2944313 | CAP-TH_BD5.0-P2.00-D0.6-FD | 5V_U5 / 5V / 3V3 储能 |
-| C5 | 1 | 100UF25VE110GF（100µF/25V） | C46867074 | CAP-TH_BD6.3-P2.50-D0.6-FD-1 | V_LED 储能 |
-| C6～C9 | 4 | CL0805X7R50V104KS（100nF 50V 直插） | C53084581 | CAP-TH_L4.9-W3.7-P5.08-D0.5 | U2/U3/U4/U5 去耦 |
-| C10～C14 | 5 | CL0805X7R50V103KS（10nF 50V 直插） | C53084628 | CAP-TH_L4.9-W3.7-P5.08-D0.5 | PWM 输入滤波 |
+| Q1～Q8 | 8 | AO3400A | C344010 | SOT-23_L2.9-W1.3-P1.90-LS2.4-BR | 30V/5.8A N-MOS 低边开关，3.3V 栅极驱动，单路 1~2A |
+| Q9 | 1 | AO4407A | C3011194 | SOP-8_L5.0-W4.0-P1.27-LS6.0-BL | -30V/-15A P-MOS BEC 防反接；1/2/3=S 4=G 5/6/7/8=D |
+| D1 | 1 | SS34 | C9900023345 | SMA_L4.3-W2.6-LS5.0-RD | 5V 防倒灌（1=K 2=A） |
+| D10 | 1 | P6SMB9.1A | C286241 | SMB_L4.6-W3.6-LS5.3-RD | BEC 输入 TVS（1=K 2=A） |
+| D11 | 1 | SMBJ15A | C357961 | SMB_L4.6-W3.6-LS5.3-RD | V_LED 输入 TVS（1=K 2=A） |
+| D12 | 1 | BZX84C12 | C499794 | SOT-23-3_L2.9-W1.3-P1.90-LS2.3-BR | Q9 栅源 12V 钳位；1=A 2=NC 3=K |
+| F1 | 1 | 1812L110/33MR | C142747 | F1812 | 1.1A/33V 贴片 PPTC，逻辑支路 |
+| F2 | 1 | 2920L300/24GR | C19078754 | F2920 | 3A/24V 贴片 PPTC，灯光支路 |
+| R1～R8, R35 | 9 | 10kΩ ±1% 1/8W | C269742 | R0805 | 输出 GPIO 上拉 + Q9 栅极电阻（RMC080510K1%N） |
+| R9～R16 | 8 | 100Ω ±1% 1/8W | C269741 | R0805 | MOSFET 栅极电阻（RMC08051001%N） |
+| R17～R24, R30～R34 | 13 | 100kΩ ±1% 1/8W | C269740 | R0805 | 栅源下拉 + PWM 输入下拉（RMC0805100K1%N） |
+| R25～R29 | 5 | 1kΩ ±1% 1/8W | C269744 | R0805 | PWM 输入串联电阻（RMC08051K1%N） |
+| C1 | 1 | 220µF/16V 贴片电解 | C2887273 | CAP-SMD_BD6.3-L6.6-W6.6-FD | BEC 入口储能（RVT220UF16V67RV0015，正极 pin1，丝印 +） |
+| C2～C4 | 3 | 100µF/10V 1210 MLCC | C2835517 | C1210 | 5V_U5 / 5V / 3V3 储能（C1210X5R107M100NT） |
+| C5 | 1 | 100µF/25V 贴片电解 | C48587228 | CAP-SMD_BD6.3-L6.6-W6.6-LS7.6-FD | V_LED 储能（100UF25V6.3x7.7VT，正极 pin1，丝印 +） |
+| C6～C9 | 4 | 100nF 50V X7R | C53084450 | C0805 | U2/U3/U4/U5 去耦（CC0805X7R50V104KN） |
+| C10～C14 | 5 | 10nF 50V X7R | C53084521 | C0805 | PWM 输入滤波（CC0805X7R50V103KN） |
 | J_ESC, J_SERVO, J_RX2 | 3 | 黄色排针A_HEADER3（1×3 2.54mm） | C9900019266 | HDR-TH_3P-P2.54-V-M-1 | 电调、舵机、接收机供电+油门 3pin |
 | J_RX_SIG | 1 | SIP4（1×4 2.54 排针） | C9900010184 | HDR-TH_4P-P2.54-V-M-3 | 接收机信号输入：CH1 / AUX1 / AUX2 / AUX3（仅信号） |
-| J_OUT1～J_OUT8 | 8 | HEAD2（1×2 2.54mm 排针） | C9900010030 | HDR-TH_2P-P2.54-V-M | 2 线 LED 输出：1=V_LED(+)，2=OUT_x(-) |
+| J_OUT1～J_OUT8 | 8 | HEAD2（1×2 2.54mm） | C9900010030 | HDR-TH_2P-P2.54-V-M | 2 线 LED 输出：1=V_LED(+)，2=OUT_x(-) |
 | JP_LED_SEL | 1 | 黄色排针A_HEADER3（1×3 2.54mm） | C9900019266 | HDR-TH_3P-P2.54-V-M-1 | V_LED 电源选择跳线（另配跳帽） |
-| J_LED_PWR | 1 | KF2EDGK-5.08-2P | C9900089420 | CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK | 外部 V_LED 螺钉端子 |
-| TP1～TP6 | 6 | 5010_C2906765（测试点） | C2906765 | TESTPOINT-TH_BD3.2 | 5V/3V3/GND/V_BEC/BOOT/EN |
-| H1～H4 | 4 | M3 安装孔（NPTH） | — | 板内 4 个 3.2mm 非金属化孔（焊盘 5.6mm） | 仅 PCB 机械孔，不进 BOM |
+| J_LED_PWR | 1 | KF2EDGJVC-3.5-2P | C9900094985 | CONN-TH_2P-P3.50_KEFA_KF2EDGJVC-3.5-2P | 外部 V_LED 螺钉端子（3.5mm 间距） |
+| TP1～TP3 | 3 | 5017（贴片测试点） | C9900015874 | CONN-SMD_5017 | 5V / 3V3 / GND 测试点 |
+| H1, H2 | 2 | M2.5 安装孔（NPTH） | — | 板内 2 个 2.7mm 非金属化孔（焊盘 4.0mm），对角放置 | 仅 PCB 机械孔，不进 BOM |
 
-合计：原理图元件 91 个（含 J1/J2），PCB 焊接器件 89 个 + 4 个 M3 安装孔。
+合计：原理图元件 88 个（含 J1/J2），PCB 器件 86 个 + 2 个 M2.5 安装孔。
 
-## 与 v1 的差异
+## 与 v2 的差异
 
-| 项 | v1 | v2 | 原因 |
+| 项 | v2（直插版） | v3（50×50 贴片版） | 原因 |
 | --- | --- | --- | --- |
-| 输出接口 | 8× 3pin（OUT / V_LED / GND） | 8× 2pin（V_LED / OUT_x） | 只接 2 线 LED 灯组，省掉每路 GND 针；连接器从 7.62mm 缩短到 5.08mm |
-| 输入接口 | 5× 3pin 接收机 + J_SERVO + J_ESC | J_RX2 3pin（接收机供电+油门）+ J_RX_SIG 1×4（CH1/AUX1~3 信号）+ J_SERVO 3pin + J_ESC 3pin | 只有电调、舵机和接收机供电需要 3pin，其余 PWM 输入每路只留 1 个信号针 |
-| 续流二极管 | D2～D9（8× SB540，DO-201AD） | 取消 | 纯 2 线 LED 负载不需要；如接感性负载需外加或改版加回 |
-| 板尺寸 | 100mm × 75mm | 92mm × 66mm | 取消 D 列和缩短连接器后重排 |
-| 器件数 | 100（PCB） | 89（PCB） | 连接器与二极管变化 |
-| 主控、电源、驱动逻辑 | 不变 | 不变 | GPIO 分配和固件无需改动 |
+| 板尺寸 | 92×66mm | **50×50mm**（面积 -59%） | 目标尺寸 ≤50×50 |
+| 电阻 R1～R35 | 1/4W 直插轴向 | 0805 1/8W ±1% | 面积、贴片化 |
+| Q1～Q8 | IRLZ44N TO-220 | AO3400A SOT-23 | 面积；单路 1~2A 足够 |
+| Q9 | IRF9540N TO-220 | AO4407A SOP-8 | 面积；SOP-8 留电流余量 |
+| U2/U3 | 74HC14N DIP-14 | 74HC14D SOIC-14 | 面积、手焊友好 |
+| U4 | CD74HC4050E DIP-16 | CD74HC4050M SOIC-16 | 面积、手焊友好 |
+| D10/D11 | P6KE9.1A / P6KE15A DO-15 | P6SMB9.1A / SMBJ15A SMB | 贴片化 |
+| D12 | BZX55C12 DO-35 | BZX84C12 SOT-23 | 贴片化；注意 1=A 2=NC 3=K |
+| F1/F2 | RXEF110 / RXEF300 直插 PPTC | 1812L110/33MR / 2920L300/24GR | 贴片化 |
+| C1 | 470µF/16V 直插电解 | 220µF/16V 贴片电解（6.3×7.7mm） | 贴片化；容值降一档，BEC 输入储能 |
+| C2～C4 | 100µF/10V 直插电解 | 100µF/10V 1210 MLCC | 贴片化 |
+| C5 | 100µF/25V 直插电解 | 100µF/25V 贴片电解（6.3×7.7mm） | 贴片化 |
+| C6～C14 | 100nF / 10nF 直插 | 100nF / 10nF 0805 | 贴片化 |
+| 测试点 | TP1～TP6 直插（3.2mm） | TP1～TP3 贴片 5017（5V/3V3/GND） | 省面积；取消 TP4/TP5/TP6 |
+| J_LED_PWR | 5.08mm 2P 端子 | 3.5mm 2P 端子 | 省面积 |
+| 安装孔 | 4×M3（3.2mm 孔/5.6mm 焊盘） | 2×M2.5（2.7mm 孔/4.0mm 焊盘，对角） | 50×50 面积有限，四角被器件占用 |
+| 输出排针布局 | 右侧竖排，行距 6mm | 左侧横排，行距 160mil（4.06mm） | 8 路沿 50mm 边单排，总长 ~43mm |
+| 主控/电源/逻辑拓扑 | — | 不变 | GPIO、固件零改动 |
+
+> 备注：Q9、C1、C2～C4 原选料（AO4407A/C3019374、RYHV16V470UF6*7、CC1210X5R10V107MN）会触发嘉立创 EDA 的 `ATTRMATCHCODE`（器件属性与供应商料不一致）ERC 警告，已换成等效的 AO4407A_C3011194、RVT220UF16V67RV0015、C1210X5R107M100NT，ERC 0 警告。选料时可在临时原理图页放一颗跑 ERC 验证。

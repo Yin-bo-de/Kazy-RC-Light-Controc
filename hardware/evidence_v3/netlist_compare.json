@@ -1,0 +1,9 @@
+{
+ "sch_nets": 58,
+ "sch_pins": 236,
+ "pcb_nets": 58,
+ "pcb_pins": 236,
+ "only_sch": [],
+ "only_pcb": [],
+ "pin_diffs": []
+}

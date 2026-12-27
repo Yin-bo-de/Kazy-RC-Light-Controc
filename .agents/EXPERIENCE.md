@@ -16,3 +16,21 @@
 - 现象：普通 `autoRouting` 把信号布成 5mil、GND 10mil、仅 3V3/5V 20mil，不满足 10mil 最小线宽与电源加宽要求；`optimization=ULTRA_FAST` 直接调用会报“仅支持作业模型”。
 - 结论/做法：用 `startAutoRouting({optimization:2, existingPrimitiveMode:'remove', layers:[1,2], engineConfig:{rules:{clearance:8,padClearance:8,edge:10,holeToHole:10,width:10,via:{d:24,h:12}}, classes:[...]}})`，轮询 `getAutoJobStatus(jobId)` 到 `completed` 后 `save()`；先清旧走线与旧覆铜，布完再铺 GND 覆铜并重建，最终 DRC 0 违规。
 - 验证：`hardware/evidence/43_pcb_reroute_wide.json`、`hardware/evidence/46_route_result.json`、`hardware/evidence/47_pcb_final_pour_drc.json`。
+
+### EXP-20261227-01 系统库部分器件符号自带 Name 属性会触发 ERC ATTRMATCHCODE 警告
+- 模块/场景：`sch_SourcePrimitiveComponent.add` 放置系统库贴片器件后跑 `sch_Drc.check`
+- 现象：AO4407A/C3019374、RYHV16V470UF6*7、CC1210X5R10V107MN 报 `ATTRMATCHCODE`（器件属性与供应商料不一致）；清实例属性无效。
+- 根因：这些器件的符号源文件里多了一条 `"key":"Name"` 属性，被复制到实例；ERC 用它和供应商料比对。
+- 结论/做法：换用符号里没有该 `Name` 属性的等效料（本次换 AO4407A_C3011194、RVT220UF16V67RV0015、C1210X5R107M100NT）；新料先在临时页放一颗跑 ERC 验证。
+- 验证：`hardware/evidence_v3/03_verify_schematic.json`（4 页 ERC 均为空）。
+
+### EXP-20261227-02 删除重建原理图页后要同步 PCB 的 Channel ID，否则 DRC 报 Import Changes | Netlist Error
+- 模块/场景：删除并重建 POWER 页后，PCB 与原理图逐引脚网表一致，但 `pcb_Drc.check` 报 1 条 `Import Changes | Netlist Error`。
+- 现象：原理图与 PCB 的 `Channel ID` 不同（如 `$4I6` vs `$7I6`），v2 正常工程两边一致；重开客户端后出现。
+- 结论/做法：停客户端，用 `sch_Netlist.getNetlist()` 取 JSON 网表按位号建 Channel ID 映射，改 `.epcb2` 中 `COMPONENT.attrs["Channel ID"]` 为原理图值，重开后 DRC 恢复 `passed`。
+- 验证：`hardware/evidence_v3/10_workspace_verify.json`（DRC passed 0/0）。
+
+### EXP-20261227-03 50×50 贴片板把低矮器件放在 SuperMini 排母下方可省约 15% 面积
+- 模块/场景：v3 50×50 布局，U1 用 2×8 排母架高约 8mm。
+- 结论/做法：U4（SOIC-16）、5 组输入 RC、C8、R1~R5 放在 U1 模块投影内，避开 U1 焊盘和 `ANT_KEEPOUT`；高度 <3mm，先焊贴片再插模块；配合 0805/SOT-23/SOIC 贴片化与 8 路输出沿 50mm 边横排（160mil 行距），自动布线 + 底层 GND 铺铜后 DRC 0 违规（1298 段/153 过孔）。
+- 验证：`hardware/evidence_v3/07_pour_drc.json`、`08b_geometry_check.json`。
