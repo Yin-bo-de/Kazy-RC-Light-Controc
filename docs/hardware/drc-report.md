@@ -2,7 +2,7 @@
 
 工具：嘉立创 EDA 专业版 4.1.128（半离线 `.eprj3` 文件夹工程，`lceda-pro` CLI + `invoke` 扩展 API）。  
 工程：`hardware/light-control-v3.eprj3/light-control-v3.eprj3`（权威副本）。  
-原始证据：`hardware/evidence_v3/`（`03_verify_schematic.json`、`07_pour_drc.json`、`08_verify_pcb.json`、`08b_geometry_check.json`、`10_workspace_verify.json`、`netlist_compare.json`、`09_pcb_export.json`、`09b_pcb_pdf.json`）。
+原始证据：`hardware/evidence_v3/`（`03_verify_schematic.json`、`07_pour_drc.json`、`08_verify_pcb.json`、`08b_geometry_check.json`、`10_workspace_verify.json`、`netlist_compare.json`、`09_pcb_export.json`、`09b_pcb_pdf.json`、`11_silkscreen_*.json`、`11_silkscreen_preview.png`）。
 
 ## 原理图 ERC
 
@@ -37,15 +37,23 @@
 - **最终 DRC：`state=passed`，`totalCount=0`，`failedItems=0`，未连通网络 0。**（`07_pour_drc.json`、`08_verify_pcb.json`、`10_workspace_verify.json` 一致）
 - 说明：重建 POWER 页后 PCB 的 `Channel ID` 与原理图不一致，曾导致 PCB DRC 报 1 条 `Import Changes | Netlist Error`（网表逐引脚实际一致）；已把 `.epcb2` 中 86 个器件的 `Channel ID` 按位号同步为原理图值，复验 DRC 通过。
 
+## 丝印与复验（2026-12-27 追加）
+
+- 顶层丝印新增 59 条中文/符号字符串（黑体，字号 20～30mil、线宽 4～5mil），内容见 `docs/hardware/pinout.md` 与 `hardware/evidence_v3/11_silkscreen_preview.png`；脚本 `hardware/scripts/v3/11_silkscreen.js`。
+- 修正 `C5` 正极 `+` 压 TP3 焊盘问题（移到 C5 左侧焊盘外，5mil 间隙）；`C5` 位号移到 C5 右侧竖排（字号 30）；`J_LED_PWR` 位号移到端子右上方，让出端子上方给 `+ 5-12V -`。
+- 丝印改动后复验：4 页 ERC 仍为空（0 错误 / 0 警告）；PCB DRC `state=passed, total=0, failedItems=0`，86 器件 / 244 焊盘 / 1298 走线 / 153 过孔；网表与提交版本逐字节一致（58 网络 / 236 引脚）；新丝印文本与焊盘/过孔重叠 0（`11_silkscreen_checks.json`）。
+- 备注：开始丝印任务时工作区已存在未提交的 5V_U5 走线/过孔微调，导致底层 GND 覆铜与 5V_U5 走线有 1 条 `copperThickness1oz | Safe Spacing` 违例；仅执行 `rebuildAllCopperRegions` 重建 GND 覆铜后 DRC 恢复 `passed`（未改网络、器件与走线宽度）。
+- 制造文件已同步重导：`light-control-gerber.zip`（GTO 含中文轮廓，约 212 KB）与 `light-control-pcb.pdf`（约 1.6 MB）；BOM/坐标/STEP/网表未变。
+
 ## 制造文件（`hardware/fabrication/`）
 
 | 文件 | 说明 | 大小 |
 | --- | --- | --- |
-| `light-control-gerber.zip` | Gerber（顶层/底层铜、丝印、阻焊、钢网、板框、文档层、钻孔图）+ PTH/NPTH/Via 钻孔 + 飞针测试文件 | 110 KB |
+| `light-control-gerber.zip` | Gerber（顶层/底层铜、丝印、阻焊、钢网、板框、文档层、钻孔图）+ PTH/NPTH/Via 钻孔 + 飞针测试文件（含中文丝印轮廓） | 212 KB |
 | `light-control-bom.csv` | 原理图完整 BOM（含 J1/J2），UTF-16LE | 5.4 KB |
 | `light-control-pcb-bom.csv` | PCB BOM（86 器件），UTF-16LE | 5.3 KB |
 | `light-control-pick-and-place.csv` | 坐标文件（86 行，mm，UTF-16LE） | 35 KB |
-| `light-control-pcb.pdf` | PCB 多页 PDF（7 页） | 1.3 MB |
+| `light-control-pcb.pdf` | PCB 多页 PDF（7 页） | 1.6 MB |
 | `light-control-pcb.step` | 3D STEP | 26.3 MB |
 | `light-control-pcb-netlist.net` | PCB Protel2 网表 | 92 KB |
 | `light-control-netlist.net` | 原理图 Protel2 网表 | 92 KB |

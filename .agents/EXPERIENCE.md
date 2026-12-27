@@ -34,3 +34,9 @@
 - 模块/场景：v3 50×50 布局，U1 用 2×8 排母架高约 8mm。
 - 结论/做法：U4（SOIC-16）、5 组输入 RC、C8、R1~R5 放在 U1 模块投影内，避开 U1 焊盘和 `ANT_KEEPOUT`；高度 <3mm，先焊贴片再插模块；配合 0805/SOT-23/SOIC 贴片化与 8 路输出沿 50mm 边横排（160mil 行距），自动布线 + 底层 GND 铺铜后 DRC 0 违规（1298 段/153 过孔）。
 - 验证：`hardware/evidence_v3/07_pour_drc.json`、`08b_geometry_check.json`。
+
+### EXP-20261227-04 丝印中文要显式用黑体，排文字前要同时避开焊盘、位号笔画和过孔孔洞
+- 模块/场景：`pcb_PrimitiveString.create` 顶层丝印中文；PDF/Gerber 预览。
+- 现象：`default` 字体写中文会被自动替换成 `黑体`；PDF 预览里过孔孔洞会白圈打断丝印文字；`getPdfFile` 首次调用偶发返回 `null`。
+- 结论/做法：中文丝印直接传 `fontFamily='黑体'`、字号 ≥20mil；排布前把焊盘、位号笔画（不是位号 bbox）和过孔（孔半径+2mil）一起做占位检查；PDF 与 Gerber 分开 invoke，PDF 返回 `null` 时重试一次。
+- 验证：`hardware/evidence_v3/11_silkscreen_apply.json`、`11_silkscreen_checks.json`、`11_silkscreen_preview.png`。

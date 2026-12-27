@@ -1,0 +1,27 @@
+{
+  "note": "v3 丝印复验汇总（2026-12-27）",
+  "netlist_vs_commit": "identical (58 nets / 236 pins)",
+  "new_text_paths": 70,
+  "text_via_overlaps": 0,
+  "text_pad_overlaps": 0,
+  "drc": {
+    "state": "passed",
+    "total": 0,
+    "failedItems": 0,
+    "compCount": 86,
+    "padCount": 244,
+    "lineCount": 1298,
+    "viaCount": 153
+  },
+  "erc": {
+    "POWER": 0,
+    "MCU": 0,
+    "INPUT": 0,
+    "OUTPUT": 0
+  },
+  "designator_moves": {
+    "C5": "x=1964.2,y=132.25,rot=90,fontSize=30,lineWidth=5",
+    "J_LED_PWR": "x=594,y=357"
+  },
+  "pour_rebuild": "rebuildAllCopperRegions after pre-existing 5V_U5 trace edit; DRC restored to passed"
+}
