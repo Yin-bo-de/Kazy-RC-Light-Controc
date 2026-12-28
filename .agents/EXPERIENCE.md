@@ -40,3 +40,9 @@
 - 现象：`default` 字体写中文会被自动替换成 `黑体`；PDF 预览里过孔孔洞会白圈打断丝印文字；`getPdfFile` 首次调用偶发返回 `null`。
 - 结论/做法：中文丝印直接传 `fontFamily='黑体'`、字号 ≥20mil；排布前把焊盘、位号笔画（不是位号 bbox）和过孔（孔半径+2mil）一起做占位检查；PDF 与 Gerber 分开 invoke，PDF 返回 `null` 时重试一次。
 - 验证：`hardware/evidence_v3/11_silkscreen_apply.json`、`11_silkscreen_checks.json`、`11_silkscreen_preview.png`。
+
+### EXP-20261228-01 取消原理图器件后 PCB 需清空重布，且重布后要重查丝印避让
+- 模块/场景：v3 取消 `J_LED_PWR`/`JP_LED_SEL`（`sch_SourcePrimitiveComponent.remove` + `pcb_Document.importChanges`）。
+- 现象：`importChanges` 能删除器件并更新焊盘网络，但 PCB 上旧网络的走线/过孔和旧网络对象仍保留（仍显示 58 网络/旧走线），直接 DRC 会残留；重新自动布线后过孔位置变化，原丝印 `3V3`/`3地线`/`2大灯`/`2电源 3地线` 被新过孔压住。
+- 结论/做法：改网表后清空全部 lines/vias/pours 再跑 `startAutoRouting` + `07_pour_drc`；布线后用 `11b_silkscreen_check.js` 重新检查文字与焊盘/过孔/位号/其他文字重叠，按新过孔位置微调丝印（必要时缩小字号到 20mil）。
+- 验证：`hardware/evidence_v3/12_remove_led_pwr.json`、`07_pour_drc.json`、`11b_silkscreen_check.json`（重叠 0）、`netlist_compare.json`（56 网络/231 引脚）。

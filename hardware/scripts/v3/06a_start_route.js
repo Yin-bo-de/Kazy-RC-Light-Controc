@@ -10,7 +10,8 @@ const engineConfig = {
   ],
   classes: [
     { name: 'V_LED_60', nets: ['V_LED'], width: 60, priority: 20 },
-    { name: 'POWER_30', nets: ['V_BEC', 'V_BEC_RAW', 'V_BEC_LOGIC', '5V', '5V_U5', '3V3', 'V_LED_RAW', 'V_LED_EXT'], width: 30, priority: 18 },
+    { name: 'BEC_60', nets: ['V_BEC', 'V_BEC_RAW'], width: 60, priority: 19 },
+    { name: 'POWER_30', nets: ['V_BEC_LOGIC', '5V', '5V_U5', '3V3'], width: 30, priority: 18 },
     { name: 'OUTPUT_40', nets: ['OUT_*'], width: 40, priority: 16 },
     { name: 'SIGNAL_10', nets: ['*'], width: 10, priority: 1 },
   ],

@@ -47,7 +47,7 @@ J_OUT1..8 的引脚定义为 `1:OUT_x`、`2:V_LED`、`3:GND`。负载接在 `V_L
 | BEC 5～9V 直接给 ESP32 供电 | BEC 先经 5V 升降压模块，再进 SuperMini 的 5V 引脚，由板上 LDO 产生 3.3V | R-78E3.3 这类常见模块最低输入约 7V，5V BEC 时不能稳压；直接用 9V 进 SuperMini 5V 引脚也会超压 |
 | 13 个 GPIO 全部直接当输出 | 5 路输入占 GPIO0/1/3/4/5，8 路输出占 GPIO2/6/7/8/9/10/20/21，其中 GPIO2/8/9 按启动安全方式处理 | GPIO2/8/9 是 Strapping 引脚，上电被拉低会影响启动；GPIO9 还接 BOOT 按键 |
 | 5 路 PWM 输入全部用于灯光 | 保留油门、转向两路，另外 3 路定义为 AUX1～AUX3，默认分配大灯模式、双闪开关、DIY 场景 | 没有 AUX 输入时，多出来的 3 路 PWM 没有实际控制入口；若不需要，可释放 3 个 GPIO 做更多输出 |
-| 灯光负载直接吃 BEC | 提供 `V_LED` 外部电源输入和 BEC/外部跳线，默认从外部取电，BEC 只留给逻辑和小功率灯 | 舵机和灯组同时吃 BEC 容易把 BEC 拉垮，导致接收机掉电或重启 |
+| 灯光负载直接吃 BEC | 提供 `V_LED` 外部电源输入和 BEC/外部跳线，默认从外部取电，BEC 只留给逻辑和小功率灯（**v3 2026-12-28 按用户要求改为取消外部电源与跳线，LED 直接取电调 BEC，需确认 BEC 余量**） | 舵机和灯组同时吃 BEC 容易把 BEC 拉垮，导致接收机掉电或重启 |
 | 只用油门 PWM 判断刹车和倒车 | 用“最近是否前进过 + 低油门持续时间”推断，逻辑做成可配置 | 多数电调的刹车和倒车都是同一条低脉冲，仅凭单帧 PWM 无法区分，必须按时间序列推断 |
 
 ### 必须提前说明的限制
@@ -70,13 +70,15 @@ J_ESC pin2 (V_BEC 5～9V)
   ├─ 逻辑支路：F1 1A PPTC ── U5 5V 升降压模块 ── D1 SS34 ── SuperMini 5V
   │                                                        └─ 板载 LDO ── 3.3V
   │
-  └─ 灯光支路：JP_LED_SEL 选择 BEC 或 J_LED_PWR 外部 5～12V
-                 └─ F2 3A PPTC ── D11 TVS ── V_LED ── J_OUT1..8 pin2
+  └─ 灯光支路：直接取电调 BEC（V_BEC）
+                 └─ F2 3A PPTC ── D11 TVS ── V_LED ── J_OUT1..8 pin1
 ```
+
+> 2026-12-28 变更：v3 取消 `J_LED_PWR` 外接电源端子与 `JP_LED_SEL` 跳线，灯光支路直接由 `V_BEC` 经 F2 供电；下文早期规划中出现的 `J_LED_PWR`/`JP_LED_SEL` 仅作历史记录。
 
 U5 选用输入 2～16V、输出 5V/1A 以上的升降压模块（例如基于 TPS63070 的直插模块）。5V 输入时能稳住 5V，9V 输入时降压到 5V，避免 5V BEC 下普通降压模块掉压。D1 防止 USB 供电时向 U5 输出端倒灌。3.3V 由 SuperMini 板载 LDO 从 5V 产生，只给 ESP32 和 74HC14、74HC4050 供电，不对外带大电流负载。固件默认关闭 WiFi 和 BLE；如果实测板载 LDO 在射频峰值下余量不足，再改为外置 3.3V 降压模块。
 
-BEC 入口的 Q9 用 IRF9540N，栅极经 10k 电阻到 GND，源漏之间并 12V 稳压管限制 Vgs。D10 选 P6KE9.1A 这类钳位电压低于 U5 输入上限的 TVS。F1 只保护逻辑支路，舵机电流不经过 F1，避免舵机堵转时把逻辑电源一起拉断。F2 保护灯光支路，V_LED 默认建议从 J_LED_PWR 接入独立 5～12V 电源；如果确认 BEC 余量足够，再用 JP_LED_SEL 短接 1-2 从 BEC 取电。
+BEC 入口的 Q9 用 IRF9540N（v3 改 AO4407A），栅极经 10k 电阻到 GND，源漏之间并 12V 稳压管限制 Vgs。D10 选 P6KE9.1A 这类钳位电压低于 U5 输入上限的 TVS。F1 只保护逻辑支路，舵机电流不经过 F1，避免舵机堵转时把逻辑电源一起拉断。F2 保护灯光支路；v3 取消 `J_LED_PWR`/`JP_LED_SEL`，`V_LED` 直接由 `V_BEC` 经 F2 供电（2026-12-28 用户确认），需确认电调 BEC 电流余量，整板灯电流建议 ≤3A。
 
 ### 引脚分配
 
@@ -137,8 +139,8 @@ IRLZ44N 是 TO-220 封装的逻辑电平 N-MOS，3.3V 栅极驱动下可承载�
 | `J_OUT6` | `OUT_DIY1` | `V_LED` | `GND` | DIY1，GPIO2 |
 | `J_OUT7` | `OUT_DIY2` | `V_LED` | `GND` | DIY2，GPIO8 |
 | `J_OUT8` | `OUT_DIY3` | `V_LED` | `GND` | DIY3，GPIO9 |
-| `J_LED_PWR` | `V_LED_EXT` | `GND` | — | 外部灯光电源，5～12V |
-| `JP_LED_SEL` | `V_BEC` | `V_LED` | `V_LED_EXT` | 短接 1-2 用 BEC，短接 2-3 用外部电源 |
+
+> v3（2026-12-28）已取消 `J_LED_PWR` 与 `JP_LED_SEL`，LED 电源直接取电调 BEC（`V_BEC` → F2 → `V_LED`）。
 
 测试点保留 `5V`、`3V3`、`GND`、`V_BEC`、`EN`、`BOOT/GPIO9`。SuperMini 的 USB-C 朝向板边，插线时不被排针挡住。
 
@@ -184,7 +186,7 @@ D1 的 SS34 是贴片封装，和“尽量直插”的要求有一点冲突。�
 
 板子目标尺寸 90mm×65mm，2 层、1.6mm 厚、1oz 铜，四角 M3 安装孔。U1 放在板子中央，USB-C 朝上边，天线端下方所有层做铺铜和走线禁布区；WiFi/BLE 固件默认关闭，但硬件仍按射频净空要求处理。
 
-左侧从上到下排列 J_RX1～J_RX5，旁边放 J_SERVO、J_ESC；右侧排列 J_OUT1～J_OUT8，8 只 IRLZ44N 靠近各自输出排针，74HC14 放在 U1 与 MOSFET 之间。电源入口和 U5、F1、F2、D10 放在左上角，远离 PWM 输入和天线。J_LED_PWR 和 JP1 放在电源区边缘，方便换跳线。
+左侧从上到下排列 J_RX1～J_RX5，旁边放 J_SERVO、J_ESC；右侧排列 J_OUT1～J_OUT8，8 只 IRLZ44N 靠近各自输出排针，74HC14 放在 U1 与 MOSFET 之间。电源入口和 U5、F1、F2、D10 放在左上角，远离 PWM 输入和天线。v3 取消 `J_LED_PWR` 与 `JP_LED_SEL`，底边留空并放 `灯电源取电调BEC` 丝印。
 
 底层保留完整 GND 平面，顶层走信号和电源。BEC、V_LED、5V、3.3V 走线宽度不低于 30mil，V_LED 主干不低于 60mil，单路输出不低于 40mil；普通信号 10～15mil。走线优先直线和 45° 折线，避免长距离平行，PWM 输入线远离 MOSFET 漏极和 V_LED 大电流回路。MOSFET 源极和 GND 焊盘打多个过孔到地平面，U5 和电解电容就近放。每个接口旁丝印标清 pin1、信号名和电压，BEC 入口丝印标注“5～9V，确认接收机/舵机耐压”，JP1 旁标注“BEC / EXT”。
 
@@ -361,7 +363,7 @@ docs/
 
 原理图分页建议：
 
-- 电源与保护页：J_ESC、Q9、D10、F1、F2、U5、D1、D11、C1～C5、JP1、J_LED_PWR，以及 5V、3V3、V_BEC、V_LED、GND 网络。
+- 电源与保护页：J_ESC、Q9、D10、F1、F2、U5、D1、D11、C1～C5（v3 已取消 JP1、J_LED_PWR），以及 5V、3V3、V_BEC、V_LED、GND 网络。
 - 主控页：U1 两个 1×8 排母、GPIO 引脚表、去耦、测试点、EN/BOOT 网络。
 - 输入页：J_RX1～J_RX5、J_SERVO、J_ESC 信号、U4 74HC4050、1k/10nF/100k 输入网络，直通线用粗线和网络标签标清。
 - 输出页：U2、U3 74HC14、8 路 R/C、Q1～Q8、D2～D9、J_OUT1～J_OUT8。
@@ -414,7 +416,7 @@ CLI 的 PCB API 是最大不确定项。若 PCB 自动布线接口能力不足�
 
 - BEC 实际输出 5～6V，接收机和舵机支持该电压。如果 BEC 是 7.4V 或 9V，需要确认接收机和舵机耐压，否则加 5V/6V UBEC。
 - 5 路 PWM 输入保留 3 路 AUX，用于大灯、双闪和 DIY 场景。如果不需要 AUX，可以释放 GPIO3/4/5 做更多输出。
-- 单路灯光负载按 2A 连续、3A 峰值设计，V_LED 默认从外部 5～12V 输入。如果负载更大，需要把对应输出改成螺钉端子并重新核算线宽和 MOSFET 散热。
+- 单路灯光负载按 2A 连续、3A 峰值设计；v3 取消外部灯电源后，V_LED 直接取电调 BEC（5～9V，经 F2 3A PPTC），整板灯电流建议 ≤3A。如果负载更大，需要把对应输出改成螺钉端子并重新核算线宽和 MOSFET 散热。
 - v1 只做亮灭，不做 PWM 调光、尾灯暗亮和爆闪流水。需要亮度分级时再用 LEDC 驱动 6 路，剩余 2 路保持开关。
 - PCB 目标尺寸 90mm×65mm，四角 M3 安装孔，USB-C 朝板边。具体车壳或底盘有安装限制时，在布局前给出尺寸。
 - 刹车和倒车按油门时序推断，默认刹车保持 1200ms 转倒车。如果电调是“刹车回中后再拉低才倒车”的模式，逻辑已经兼容；如果电调有独立倒车输出，建议改接 AUX 直接读取。
@@ -464,8 +466,9 @@ CLI 的 PCB API 是最大不确定项。若 PCB 自动布线接口能力不足�
 目标：把 PCB 从 v2 的 92×66mm 直插版压到 **50×50mm 以内**，保持 8 路输出、接口定义、GPIO 分配和固件不变；按用户确认的“手焊版路线 B”执行（阻容 0805、MOS SOT-23、逻辑 SOIC、TVS SMB，不使用 0402/QFN/TSSOP）。
 
 - **器件贴片化**：35 只电阻改 0805（10k/100R/100k/1k，±1%）；Q1～Q8 由 IRLZ44N TO-220 改 AO3400A SOT-23（1=G 2=S 3=D，单路 1~2A）；Q9 由 IRF9540N TO-220 改 AO4407A SOP-8（1/2/3=S 4=G 5/6/7/8=D）；U2/U3 改 74HC14D SOIC-14，U4 改 CD74HC4050M SOIC-16；D10/D11 改 P6SMB9.1A / SMBJ15A SMB，D12 改 BZX84C12 SOT-23（1=A 2=NC 3=K），F1/F2 改 1812L110/33MR / 2920L300/24GR 贴片 PPTC；C1 改 220µF/16V 贴片电解（原 470µF）、C2～C4 改 100µF/10V 1210 MLCC、C5 改 100µF/25V 贴片电解、C6～C14 改 0805 MLCC。
-- **连接器与结构**：8 个 `J_OUT` 2pin 2.54 改到左边缘横排（行距 160mil，总长约 43mm）；`J_ESC/J_RX2/J_SERVO` 3pin 与 `J_RX_SIG` 4pin 竖排在右边缘；`J_LED_PWR` 改 3.5mm 2P 端子、与 `JP_LED_SEL` 放底边；测试点由 6 个直插改为 TP1～TP3 三个 5017 贴片（5V/3V3/GND）；安装孔由 4×M3 改为 **2×M2.5 NPTH**（2.7mm 孔/4.0mm 焊盘，左下/右上对角）。板框 1968×1968mil（50×50mm），仍为 2 层、1.6mm、1oz。
+- **连接器与结构**：8 个 `J_OUT` 2pin 2.54 改到左边缘横排（行距 160mil，总长约 43mm）；`J_ESC/J_RX2/J_SERVO` 3pin 与 `J_RX_SIG` 4pin 竖排在右边缘；**取消 `J_LED_PWR` 与 `JP_LED_SEL`**（2026-12-28），LED 电源直接取电调 BEC，底边留空并放 `灯电源取电调BEC` 丝印；测试点由 6 个直插改为 TP1～TP3 三个 5017 贴片（5V/3V3/GND）；安装孔由 4×M3 改为 **2×M2.5 NPTH**（2.7mm 孔/4.0mm 焊盘，左下/右上对角）。板框 1968×1968mil（50×50mm），仍为 2 层、1.6mm、1oz。
 - **布局**：左→右依次为 J_OUT、Q1～Q8、栅极电阻/下拉、U2/U3、U1、U4/电源/输入接口；U1 通过 2×8 排母架高，U4、5 组输入 RC、C8、R1～R5 等低矮贴片件放在 U1 模块下方（避开 U1 焊盘与天线禁布区 x 1009～1509 / y 380～590mil）；C1/C5 正极 pin1 旁加 `+` 丝印。
-- **结果**：原理图 4 页 ERC 0 错误/0 警告；PCB 86 个器件、244 焊盘、1298 段走线、153 个过孔（12/24mil），底层整板 GND 覆铜，最终 DRC `passed`（0 违规、0 未连通）；原理图/PCB 网表 58 网络 / 236 引脚逐引脚一致；天线禁布区无铜进入。制造文件已重新导出到 `hardware/fabrication/`，证据在 `hardware/evidence_v3/`，工程为 `hardware/light-control-v3.eprj3/`（v2 保留在 `hardware/light-control.eprj3/`）。
-- **与 v2 的偏差/取舍**：C1 由 470µF 降到 220µF（贴片 6.3mm 体积限制）；测试点 6→3；安装孔 4×M3→2×M2.5；J_LED_PWR 5.08→3.5mm；单路 1~2A 下 AO3400A 用 SOT-23（漏极铺铜散热），如需 2~3A 连续可换 SO-8。选料时 AO4407A/C3019374、RYHV16V470UF6*7、CC1210X5R10V107MN 会触发 `ATTRMATCHCODE` 警告，已换为 AO4407A_C3011194、RVT220UF16V67RV0015、C1210X5R107M100NT。
+- **2026-12-28 取消外接灯电源**：按用户要求删除 `J_LED_PWR`（外接 5～12V 端子）与 `JP_LED_SEL`（BEC/外接跳线），`F2` 输入由 `V_LED_RAW` 改接 `V_BEC`，LED 直接由电调 BEC 供电；删除 `V_LED_RAW`、`V_LED_EXT` 两个网络；`V_BEC`/`V_BEC_RAW` 主干加宽到 60mil；重布走线并更新丝印（53 条，底边新增 `灯电源取电调BEC`）。PCB 84 个器件、239 焊盘、1412 段走线、147 个过孔（12/24mil）；网表 56 网络 / 231 引脚。
+- **结果**：原理图 4 页 ERC 0 错误/0 警告；PCB 84 个器件、239 焊盘、1412 段走线、147 个过孔（12/24mil），底层整板 GND 覆铜，最终 DRC `passed`（0 违规、0 未连通）；原理图/PCB 网表 56 网络 / 231 引脚逐引脚一致；天线禁布区无铜进入。制造文件已重新导出到 `hardware/fabrication/`，证据在 `hardware/evidence_v3/`，工程为 `hardware/light-control-v3.eprj3/`（v2 保留在 `hardware/light-control.eprj3/`）。
+- **与 v2 的偏差/取舍**：C1 由 470µF 降到 220µF（贴片 6.3mm 体积限制）；测试点 6→3；安装孔 4×M3→2×M2.5；外部灯电源端子/跳线取消（LED 改吃电调 BEC）；单路 1~2A 下 AO3400A 用 SOT-23（漏极铺铜散热），如需 2~3A 连续可换 SO-8。选料时 AO4407A/C3019374、RYHV16V470UF6*7、CC1210X5R10V107MN 会触发 `ATTRMATCHCODE` 警告，已换为 AO4407A_C3011194、RVT220UF16V67RV0015、C1210X5R107M100NT。
 - **经验**：删除并重建原理图页后需同步 PCB 的 `Channel ID`（否则 DRC 报 `Import Changes | Netlist Error`）；导出 PDF 卡死时重启客户端单独导出。详见 `.agents/EXPERIENCE.md`。

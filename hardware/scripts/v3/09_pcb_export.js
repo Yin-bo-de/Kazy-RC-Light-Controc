@@ -19,6 +19,5 @@ try { await saveFile('step', await eda.pcb_ManufactureData.get3DFile('light-cont
 catch (e) { out.stepErr = String(e && e.message || e); }
 try { await saveFile('netlist', await eda.pcb_ManufactureData.getNetlistFile('light-control-pcb-netlist', 'Protel2'), fabDir + 'light-control-pcb-netlist.net'); }
 catch (e) { out.netlistErr = String(e && e.message || e); }
-try { await saveFile('pdf', await eda.pcb_ManufactureData.getPdfFile('light-control-pcb-pdf'), fabDir + 'light-control-pcb.pdf'); }
-catch (e) { out.pdfErr = String(e && e.message || e); }
+// PDF 单独用 09b_pcb_pdf.js 导出，避免同一 invoke 卡死
 return out;

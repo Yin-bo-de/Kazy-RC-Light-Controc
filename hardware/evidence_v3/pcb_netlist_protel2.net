@@ -1359,64 +1359,6 @@ yes
 ]
 [
 DESIGNATOR
-JP_LED_SEL
-FOOTPRINT
-HDR-TH_3P-P2.54-V-M-1
-PARTTYPE
-黄色排针A_HEADER3
-DESCRIPTION
-
-Component Kind
-Standard
-Name
-黄色排针A_HEADER3
-Designator
-JP_LED_SEL
-Footprint
-HDR-TH_3P-P2.54-V-M-1
-LCSC Part Name
-黄色排针A_HEADER3
-Supplier Part
-C9900019266
-Manufacturer
-
-Manufacturer Part
-黄色排针A_HEADER3
-Supplier Footprint
-HDR1X3_254M
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Supplier
-LCSC
-Add into BOM
-yes
-3D Model Title
-HDR-M-2.54_1x3
-Description
-
-Unique ID
-gge104
-Reuse Block
-
-Group ID
-
-Channel ID
-$4I17
-Value
-JUMPER_3P
-Device
-黄色排针A_HEADER3
-PCB Layer
-TopLayer
-Convert to PCB
-yes
-
-*
-]
-[
-DESIGNATOR
 J_ESC
 FOOTPRINT
 HDR-TH_3P-P2.54-V-M-1
@@ -1464,62 +1406,6 @@ Channel ID
 $2I2
 Device
 黄色排针A_HEADER3
-PCB Layer
-TopLayer
-Convert to PCB
-yes
-
-*
-]
-[
-DESIGNATOR
-J_LED_PWR
-FOOTPRINT
-CONN-TH_2P-P3.50_KEFA_KF2EDGJVC-3.5-2P
-PARTTYPE
-KF2EDGJVC-3.5-2P
-DESCRIPTION
-
-Component Kind
-Standard
-Footprint
-CONN-TH_2P-P3.50_KEFA_KF2EDGJVC-3.5-2P
-Designator
-J_LED_PWR
-LCSC Part Name
-KF2EDGJVC-3.5-2P
-Supplier Part
-C9900094985
-Manufacturer
-
-Manufacturer Part
-KF2EDGJVC-3.5-2P
-Supplier Footprint
-CONN-TH_3P-P3.50_KEFA_KF2EDGJVC-3.5-2P
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Supplier
-LCSC
-Add into BOM
-yes
-3D Model Title
-CONN-TH_2P-P3.50_KEFA_KF2EDGJVC-3.5-2P
-Name
-KF2EDGJVC-3.5-2P
-Description
-
-Unique ID
-gge105
-Reuse Block
-
-Group ID
-
-Channel ID
-$4I18
-Device
-KF2EDGJVC-3.5-2P
 PCB Layer
 TopLayer
 Convert to PCB
@@ -5903,7 +5789,7 @@ C1-1 RVT220UF16V67RV0015-1 Passive
 D10-1 P6SMB9.1A-1 Passive 
 D12-3 BZX84C12-3 Passive 
 F1-1 1812L110/33MR-1 Passive 
-JP_LED_SEL-1 黄色排针A_HEADER3-1 Passive 
+F2-1 2920L300/24GR-1 Passive 
 J_RX2-2 黄色排针A_HEADER3-2 Passive 
 J_SERVO-2 黄色排针A_HEADER3-2 Passive 
 Q9-1 AO4407A_C3011194-1 Passive 
@@ -5929,7 +5815,6 @@ C14-2 CC0805X7R50V103KN-2 Passive
 D10-2 P6SMB9.1A-2 Passive 
 D11-2 SMBJ15A-2 Passive 
 J_ESC-3 黄色排针A_HEADER3-3 Passive 
-J_LED_PWR-2 KF2EDGJVC-3.5-2P-2 Passive 
 J_RX2-3 黄色排针A_HEADER3-3 Passive 
 J_SERVO-3 黄色排针A_HEADER3-3 Passive 
 Q1-2 AO3400A_C344010-2 Passive 
@@ -6060,16 +5945,6 @@ R35-1 RMC080510K1%N-1 Passive
 V_BEC_LOGIC 
 F1-2 1812L110/33MR-2 Passive 
 U5-1 SIP4-1 Passive 
-)
-(
-V_LED_RAW 
-F2-1 2920L300/24GR-1 Passive 
-JP_LED_SEL-2 黄色排针A_HEADER3-2 Passive 
-)
-(
-V_LED_EXT 
-JP_LED_SEL-3 黄色排针A_HEADER3-3 Passive 
-J_LED_PWR-1 KF2EDGJVC-3.5-2P-1 Passive 
 )
 (
 S_THR_FROM_RX 

@@ -2,7 +2,7 @@
 
 数据来源：`hardware/fabrication/light-control-bom.csv`（原理图完整 BOM，UTF-16LE）与 `hardware/fabrication/light-control-pcb-bom.csv`（PCB BOM）。  
 J1/J2 在原理图中标记 `Convert to PCB: no`，只进入原理图 BOM；实际焊接时 J1/J2 焊在 U1 的 2×8 通孔焊盘上，U1 为插拔模块。  
-PCB 器件 86 个（含 3 个贴片测试点）+ 2 个 M2.5 NPTH 安装孔（不进 BOM）；原理图器件 88 个（含 J1/J2）。
+PCB 器件 84 个（含 3 个贴片测试点）+ 2 个 M2.5 NPTH 安装孔（不进 BOM）；原理图器件 86 个（含 J1/J2）。2026-12-28 取消外部灯电源 `J_LED_PWR` 与跳线 `JP_LED_SEL`，LED 电源直接取电调 BEC。
 
 | 位号 | 数量 | 型号/参数 | 立创编号 | 封装 | 说明/替代 |
 | --- | --- | --- | --- | --- | --- |
@@ -31,12 +31,10 @@ PCB 器件 86 个（含 3 个贴片测试点）+ 2 个 M2.5 NPTH 安装孔（不
 | J_ESC, J_SERVO, J_RX2 | 3 | 黄色排针A_HEADER3（1×3 2.54mm） | C9900019266 | HDR-TH_3P-P2.54-V-M-1 | 电调、舵机、接收机供电+油门 3pin |
 | J_RX_SIG | 1 | SIP4（1×4 2.54 排针） | C9900010184 | HDR-TH_4P-P2.54-V-M-3 | 接收机信号输入：CH1 / AUX1 / AUX2 / AUX3（仅信号） |
 | J_OUT1～J_OUT8 | 8 | HEAD2（1×2 2.54mm） | C9900010030 | HDR-TH_2P-P2.54-V-M | 2 线 LED 输出：1=V_LED(+)，2=OUT_x(-) |
-| JP_LED_SEL | 1 | 黄色排针A_HEADER3（1×3 2.54mm） | C9900019266 | HDR-TH_3P-P2.54-V-M-1 | V_LED 电源选择跳线（另配跳帽） |
-| J_LED_PWR | 1 | KF2EDGJVC-3.5-2P | C9900094985 | CONN-TH_2P-P3.50_KEFA_KF2EDGJVC-3.5-2P | 外部 V_LED 螺钉端子（3.5mm 间距） |
 | TP1～TP3 | 3 | 5017（贴片测试点） | C9900015874 | CONN-SMD_5017 | 5V / 3V3 / GND 测试点 |
 | H1, H2 | 2 | M2.5 安装孔（NPTH） | — | 板内 2 个 2.7mm 非金属化孔（焊盘 4.0mm），对角放置 | 仅 PCB 机械孔，不进 BOM |
 
-合计：原理图元件 88 个（含 J1/J2），PCB 器件 86 个 + 2 个 M2.5 安装孔。
+合计：原理图元件 86 个（含 J1/J2），PCB 器件 84 个 + 2 个 M2.5 安装孔。
 
 ## 与 v2 的差异
 
@@ -56,7 +54,7 @@ PCB 器件 86 个（含 3 个贴片测试点）+ 2 个 M2.5 NPTH 安装孔（不
 | C5 | 100µF/25V 直插电解 | 100µF/25V 贴片电解（6.3×7.7mm） | 贴片化 |
 | C6～C14 | 100nF / 10nF 直插 | 100nF / 10nF 0805 | 贴片化 |
 | 测试点 | TP1～TP6 直插（3.2mm） | TP1～TP3 贴片 5017（5V/3V3/GND） | 省面积；取消 TP4/TP5/TP6 |
-| J_LED_PWR | 5.08mm 2P 端子 | 3.5mm 2P 端子 | 省面积 |
+| 外部灯电源 | J_LED_PWR 5.08mm 2P 端子 + JP_LED_SEL 跳线 | **取消**：LED 直接取电调 BEC（V_BEC→F2→V_LED） | 2026-12-28 用户要求简化，省 2 个器件/5 个焊盘 |
 | 安装孔 | 4×M3（3.2mm 孔/5.6mm 焊盘） | 2×M2.5（2.7mm 孔/4.0mm 焊盘，对角） | 50×50 面积有限，四角被器件占用 |
 | 输出排针布局 | 右侧竖排，行距 6mm | 左侧横排，行距 160mil（4.06mm） | 8 路沿 50mm 边单排，总长 ~43mm |
 | 主控/电源/逻辑拓扑 | — | 不变 | GPIO、固件零改动 |
