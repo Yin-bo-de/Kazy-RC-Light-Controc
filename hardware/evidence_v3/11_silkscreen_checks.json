@@ -1,12 +1,143 @@
 {
- "note": "v3 取消外接灯电源后丝印/复验汇总（2026-12-28）",
- "changes": "删除 J_LED_PWR 与 JP_LED_SEL，F2 输入改接 V_BEC；LED 直接取电调 BEC",
+ "note": "v3 50×44mm 紧凑布局后丝印/复验汇总（2026-12-28）",
+ "changes": "取消外接灯电源后重排全部 84 器件与 53 条中文丝印，板框 50×50→50×44mm",
  "netlist_vs_schematic": "identical (56 nets / 231 pins, 84 components)",
  "string_count": 53,
- "removed_strings": 7,
- "added_strings": [
-  "灯电源取电调BEC"
- ],
+ "designator_moves": {
+  "C5": {
+   "x": 1404,
+   "y": 306,
+   "fontSize": 30,
+   "lineWidth": 5,
+   "rotation": 0
+  },
+  "C2": {
+   "x": 1835,
+   "y": 1178,
+   "fontSize": 20,
+   "lineWidth": 2,
+   "rotation": 90
+  },
+  "C3": {
+   "x": 1835,
+   "y": 1050,
+   "fontSize": 20,
+   "lineWidth": 2,
+   "rotation": 90
+  },
+  "C4": {
+   "x": 1835,
+   "y": 950,
+   "fontSize": 20,
+   "lineWidth": 2,
+   "rotation": 90
+  },
+  "D10": {
+   "x": 20.76,
+   "y": 1704.5,
+   "fontSize": 26,
+   "lineWidth": 3,
+   "rotation": 0
+  },
+  "F1": {
+   "x": 918,
+   "y": 1640,
+   "fontSize": 24,
+   "lineWidth": 3,
+   "rotation": 90
+  },
+  "F2": {
+   "x": 202,
+   "y": 268,
+   "fontSize": 30,
+   "lineWidth": 4,
+   "rotation": 0
+  },
+  "R6": {
+   "x": 445.66,
+   "y": 1704,
+   "fontSize": 26,
+   "lineWidth": 3,
+   "rotation": 0
+  },
+  "R7": {
+   "x": 445.66,
+   "y": 1618,
+   "fontSize": 24,
+   "lineWidth": 3,
+   "rotation": 0
+  },
+  "R9": {
+   "x": 537.1,
+   "y": 257.5,
+   "fontSize": 24,
+   "lineWidth": 3,
+   "rotation": 0
+  },
+  "R35": {
+   "x": 1612.6600000000003,
+   "y": 1704,
+   "fontSize": 26,
+   "lineWidth": 3,
+   "rotation": 0
+  },
+  "D12": {
+   "x": 302,
+   "y": 1688,
+   "fontSize": 26,
+   "lineWidth": 3,
+   "rotation": 0
+  },
+  "D11": {
+   "x": 589,
+   "y": 176,
+   "fontSize": 18,
+   "lineWidth": 2,
+   "rotation": 0
+  },
+  "C9": {
+   "x": 1772,
+   "y": 1531,
+   "fontSize": 20,
+   "lineWidth": 2,
+   "rotation": 0
+  },
+  "Q9": {
+   "x": 1839,
+   "y": 1410,
+   "fontSize": 24,
+   "lineWidth": 3,
+   "rotation": 90
+  },
+  "U3": {
+   "x": 760,
+   "y": 1180,
+   "fontSize": 30,
+   "lineWidth": 4,
+   "rotation": 0
+  },
+  "U4": {
+   "x": 918,
+   "y": 1578,
+   "fontSize": 20,
+   "lineWidth": 2,
+   "rotation": 90
+  },
+  "U5": {
+   "x": 1159.73,
+   "y": 1676,
+   "fontSize": 30,
+   "lineWidth": 4,
+   "rotation": 0
+  },
+  "TP2": {
+   "x": 1583,
+   "y": 316,
+   "fontSize": 45,
+   "lineWidth": 6,
+   "rotation": 0
+  }
+ },
  "text_pad_overlaps": 0,
  "text_via_overlaps": 0,
  "text_designator_overlaps": 0,
@@ -18,8 +149,8 @@
   "failedItems": 0,
   "compCount": 84,
   "padCount": 239,
-  "lineCount": 1412,
-  "viaCount": 147
+  "lineCount": 1270,
+  "viaCount": 139
  },
  "erc": {
   "POWER": 0,
@@ -27,16 +158,47 @@
   "INPUT": 0,
   "OUTPUT": 0
  },
- "designator_moves": {
-  "C5": "x=1964.2,y=132.25,rot=90,fontSize=30,lineWidth=5"
- },
  "routing": {
-  "V_LED_60": 24,
+  "V_LED_60": 27,
+  "V_LED_30": 7,
   "V_BEC_60": 38,
-  "V_BEC_RAW_60": 17,
-  "lineCount": 1412,
-  "viaCount": 147
+  "V_BEC_RAW_60": 10,
+  "lineCount": 1270,
+  "viaCount": 139
  },
- "keepoutHits": 0,
- "preview": "11_silkscreen_preview.png (PCB PDF page 5 / 0-based 4, scale 12)"
+ "geometry": {
+  "lineBBox": [
+   94.52799999999999,
+   59.99499999999999,
+   1900,
+   1705.661
+  ],
+  "byLayer": {
+   "1": 849,
+   "2": 421
+  },
+  "keepoutHits": 0,
+  "keepouts": [
+   {
+    "layer": 12,
+    "poly": {
+     "polygon": [
+      "R",
+      1009,
+      540,
+      500,
+      210,
+      0,
+      0
+     ]
+    },
+    "ruleType": [
+     6,
+     5,
+     7
+    ]
+   }
+  ]
+ },
+ "preview": "11_silkscreen_preview.png (PCB PDF page 5 / 0-based 4, scale 12, 1805×1574)"
 }

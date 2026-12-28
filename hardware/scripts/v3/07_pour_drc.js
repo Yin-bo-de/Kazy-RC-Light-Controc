@@ -6,8 +6,8 @@ const out = {};
 try {
   const existing = await eda.pcb_PrimitivePour.getAll();
   for (const p of existing) await eda.pcb_PrimitivePour.delete(p.getState_PrimitiveId());
-  // 板框 1968x1968mil，GND 铺铜内缩 20mil
-  const poly = eda.pcb_MathPolygon.createComplexPolygon([['R', 20, 1948, 1928, 1928, 0, 0]]);
+  // 板框 1968x1732mil（50×44mm），GND 铺铜内缩 20mil
+  const poly = eda.pcb_MathPolygon.createComplexPolygon([['R', 20, 1712, 1928, 1692, 0, 0]]);
   const pour = await eda.pcb_PrimitivePour.create('GND', 2, poly, 'solid', false, 'GND_PLANE', 0, 10, false);
   out.pourId = pour.getState_PrimitiveId();
   const poured = await eda.pcb_PrimitivePour.rebuildAllCopperRegions();

@@ -1,4 +1,4 @@
-// v3 PCB 几何复验：板框/禁布区/铺铜/线宽统计（取消外接灯电源后的重布线版）
+// v3 PCB 几何复验：板框/禁布区/铺铜/线宽统计（50×44mm 紧凑布局版）
 const pcbUuid = '3bbd9d6805364a0a';
 await eda.dmt_EditorControl.openDocument(pcbUuid);
 await eda.dmt_EditorControl.waitForDocumentReady(pcbUuid, 30000);
@@ -17,8 +17,8 @@ const lines = await eda.pcb_PrimitiveLine.getAll();
 const vias = await eda.pcb_PrimitiveVia.getAll();
 const comps = await eda.pcb_PrimitiveComponent.getAll();
 
-// 禁布区矩形：x 1009~1509, y 380~590
-const KEEP = { x1: 1009, y1: 380, x2: 1509, y2: 590 };
+// 禁布区矩形：x 1009~1509, y 330~540（U1 中心 1259,1030）
+const KEEP = { x1: 1009, y1: 330, x2: 1509, y2: 540 };
 function rectOverlap(a, b) { return !(a.x2 <= b.x1 || b.x2 <= a.x1 || a.y2 <= b.y1 || b.y2 <= a.y1); }
 // 线段与矩形精确相交（Liang-Barsky）；矩形已按线宽半宽外扩
 function segRect(x1, y1, x2, y2, r) {
