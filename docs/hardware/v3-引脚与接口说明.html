@@ -66,6 +66,9 @@
     font-size: 12.5px;
     white-space: nowrap;
   }
+  a.chip { color: #fff; text-decoration: none; }
+  a.chip:hover { background: rgba(255,255,255,.26); }
+  .footer a { color: var(--blue); }
   .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -239,6 +242,8 @@
     <span class="chip">硬件：hardware/light-control-v3.eprj3</span>
     <span class="chip">8 路 LED 输出</span>
     <span class="chip">5 路 PWM 输入</span>
+    <span class="chip">84 器件 · 2 层板 · 1.6mm</span>
+    <a class="chip" href="bom.html">元件清单 BOM →</a>
     <span class="chip">2026-12-28</span>
   </div>
 </header>
@@ -259,7 +264,7 @@
     <div class="mini">
       <div class="k">供电</div>
       <div class="v">直接取电调 BEC</div>
-      <div class="d">J_ESC pin2 输入 BEC 5～9V，经防反接与 F2 3A 保护给整板和灯供电；无外接电源端子/跳线</div>
+      <div class="d">J_ESC pin2 输入 BEC 5～9V，经 Q9 防反接后分两路：F1 1.1A 给 5V/3V3 逻辑，F2 3A 给 8 路 LED；无外接电源端子/跳线</div>
     </div>
     <div class="mini">
       <div class="k">右侧</div>
@@ -457,6 +462,10 @@
     <strong>怎么接：</strong>LED 灯组<strong>正极接 pin1（方焊盘，旁边有 +）</strong>，<strong>负极接 pin2（圆焊盘，旁边有 -）</strong>。输出口本身不引出 GND；如果灯组需要共地，从 <code>J_ESC</code> 的 pin3（地线）或 <code>TP3</code> 取 GND。
   </div>
 
+  <div class="callout">
+    <strong>输出怎么驱动：</strong>每路结构一致：<code>GPIO（10k 上拉 R1～R8）→ 74HC14D 反相（U2/U3）→ 100Ω 栅极电阻（R9～R16）→ AO3400A 栅极（100k 下拉 R17～R24）→ 漏极接 OUT_x</code>。GPIO 输出低电平时 74HC14 输出高，MOSFET 导通，灯亮；GPIO 输出高电平时 MOSFET 关断，灯灭。
+  </div>
+
   <table>
     <thead>
       <tr>
@@ -547,13 +556,18 @@
 
 <div class="card">
   <h2><span class="num">2</span>灯光电源：直接取电调 BEC</h2>
-  <p>8 路 LED 的公共正极 <code>V_LED</code> 直接由电调 BEC 供电，不再设外部电源端子和电源选择跳线。供电路径：<code>J_ESC pin2（V_BEC_RAW）</code> → Q9 防反接 → <code>V_BEC</code> → F2（3A PPTC）→ <code>V_LED</code> → <code>J_OUT1～8 pin1</code>。D11（SMBJ15A TVS）和 C5（100µF/25V）在 V_LED 上做钳位与储能。</p>
+  <p>8 路 LED 的公共正极 <code>V_LED</code> 直接由电调 BEC 供电，不再设外部电源端子和电源选择跳线。<code>J_ESC pin2</code> 输入的 <code>V_BEC_RAW</code> 先经 Q9（AO4407A）防反接变成 <code>V_BEC</code>，再分两路：</p>
+  <ul>
+    <li><strong>灯光支路：</strong><code>V_BEC</code> → F2（2920L300/24GR，3A PPTC）→ <code>V_LED</code> → <code>J_OUT1～8 pin1</code>；D11（SMBJ15A TVS）和 C5（100µF/25V）在 V_LED 上做钳位与储能。</li>
+    <li><strong>逻辑支路：</strong><code>V_BEC</code> → F1（1812L110/33MR，1.1A PPTC）→ <code>V_BEC_LOGIC</code> → U5（TPS63070 5V 升降压模块）→ <code>5V_U5</code> → D1（SS34 防倒灌）→ <code>5V</code> → U1 pin16 / TP1；<code>3V3</code> 由 U1 板载 LDO 输出，给 U2/U3/U4 和上拉电阻供电（TP2）。</li>
+  </ul>
+  <p><code>V_BEC</code> 入口有 D10（P6SMB9.1A TVS）钳位和 C1（220µF/16V）储能，同时直接给 <code>J_RX2</code>、<code>J_SERVO</code> 的 pin2 供电。</p>
 
   <table>
     <thead><tr><th>项目</th><th>说明</th></tr></thead>
     <tbody>
       <tr><td><strong>输入</strong></td><td><code>J_ESC pin2</code> 接电调 BEC（标称 5～9V）；上电前确认接收机/舵机耐压与 BEC 电流余量。</td></tr>
-      <tr><td><strong>保护</strong></td><td>Q9 AO4407A 防反接；D10 P6SMB9.1A 钳位 V_BEC；F2 2920L300/24GR（3A 保持 / 5A 跳闸）保护灯光支路。</td></tr>
+      <tr><td><strong>保护</strong></td><td>Q9 AO4407A 防反接；D10 P6SMB9.1A 钳位 V_BEC；F2 2920L300/24GR（3A 保持 / 5A 跳闸）保护灯光支路；F1 1812L110/33MR（1.1A）保护逻辑支路。</td></tr>
       <tr><td><strong>输出</strong></td><td><code>V_LED</code> 接 8 路 <code>J_OUT pin1</code>；单路建议 1～2A，整板总电流建议 ≤ 3A，不要 8 路长时间同时满载。</td></tr>
     </tbody>
   </table>
@@ -601,6 +615,10 @@
   </table>
   <div class="callout">
     <strong>直通是什么意思：</strong><code>J_RX2 pin1</code> 和 <code>J_ESC pin1</code> 在板子上是同一根油门信号线；<code>J_RX_SIG pin1</code> 和 <code>J_SERVO pin1</code> 是同一根转向信号线。所以接收机的油门/转向信号会直接传给电调和舵机，灯控板只是“并联监听”这两路信号，不会改动信号。
+  </div>
+
+  <div class="callout">
+    <strong>PWM 输入怎么进 ESP32：</strong>5 路输入各自从信号线并出，经 <code>1k 串联（R25～R29）→ 10nF 对地（C10～C14）+ 100k 下拉（R30～R34）→ CD74HC4050M（U4，3.3V 供电）</code> 后进 GPIO。1k 与 10nF 组成约 16kHz 低通滤毛刺，74HC4050 把 5V 信号转成 3.3V 逻辑电平（输入耐压 15V）；1k 电阻也把采样支路和直通线隔开，不影响电调/舵机收到的波形。固件只用双边沿中断测脉宽，不生成也不转发油门/转向 PWM。
   </div>
 
   <h3>J_RX_SIG：接收机信号输入（4pin，仅信号）</h3>
@@ -670,7 +688,7 @@
       <tr><td class="center">J2-5 / U1-13</td><td class="center">GPIO4</td><td><code>PWM_IN_AUX2</code></td><td class="center">输入</td><td>AUX2 / 双闪输入（J_RX_SIG pin3）</td><td>经 U4 74HC4050，100k 下拉</td></tr>
       <tr><td class="center">J2-6 / U1-14</td><td class="center">—</td><td><code>3V3</code></td><td class="center">电源</td><td>3.3V 逻辑电源</td><td>SuperMini 板载 LDO 输出</td></tr>
       <tr><td class="center">J2-7 / U1-15</td><td class="center">GND</td><td><code>GND</code></td><td class="center">电源</td><td>地</td><td>底层整板 GND 覆铜</td></tr>
-      <tr><td class="center">J2-8 / U1-16</td><td class="center">5V</td><td><code>5V</code></td><td class="center">电源</td><td>5V 逻辑电源</td><td>U5 输出经 D1 后送到 U1 pin16 / TP1</td></tr>
+      <tr><td class="center">J2-8 / U1-16</td><td class="center">5V</td><td><code>5V</code></td><td class="center">电源</td><td>5V 逻辑电源</td><td>U5 输出经 D1 后送到 U1 pin16 / TP1，也可由 USB-C 供电</td></tr>
     </tbody>
   </table>
 </div>
@@ -682,7 +700,7 @@
       <h3>电解电容 C1 / C5</h3>
       <ul>
         <li><strong>C1</strong>（220µF/16V）和 <strong>C5</strong>（100µF/25V）是贴片电解电容，<strong>pin1 是正极</strong>，板子上用 <code>+</code> 丝印标出。</li>
-        <li>C1、C5 现在都在板子底部中间（C1 左、C5 右），正极 pin1 都在各自本体左侧（<code>+</code> 标记）。装反会损坏电容，上电前务必确认。</li>
+        <li>C1、C5 都在板子底部中间（C1 左、C5 右），正极 pin1 的 <code>+</code> 丝印标在各自本体左上方、靠近 pin1 处。装反会损坏电容，上电前务必确认。</li>
       </ul>
       <h3>二极管</h3>
       <ul>
@@ -701,12 +719,12 @@
       <h3>主控模块 U1</h3>
       <ul>
         <li>SuperMini 的 <strong>USB-C 朝上、天线端朝下</strong>；下方有天线禁布区，不要放金属或走线。</li>
-        <li>U4、输入 RC 网络、C8、R1～R5 在 U1 模块下方，<strong>先焊这些贴片件，再插 SuperMini</strong>。</li>
+        <li>U4、输入 RC 网络、C8、R1～R5 在 U1 模块投影下方（2×8 排母架高约 8mm），<strong>先焊这些贴片件，再插 SuperMini</strong>。</li>
       </ul>
     </div>
   </div>
   <div class="callout">
-    <strong>结构：</strong>板子 50×44mm（取消外接灯电源后重排的紧凑版，比初版 50×50 矮 6mm），2 层，1.6mm；安装孔是 <strong>2×M2.5 对角孔</strong>（左下、右上），如车壳需要四角固定需另加支撑。
+    <strong>结构与布局：</strong>板子 50×44mm（1968×1732mil，取消外接灯电源后重排的紧凑版，比初版 50×50 矮 6mm），2 层，1.6mm，共 <strong>84 个贴片器件</strong> + <strong>2 个 M2.5 NPTH 安装孔</strong>（左下、右上对角；如车壳需要四角固定需另加支撑）。器件分区：左下 <code>F2/D11/R8</code>，底部中间 <code>C1/C5</code>，顶部中间 <code>F1/U5</code>，左上 <code>D10/D12/R6/R7</code>，右侧列 <code>Q9/R35/C9/C2～C4/D1/TP1～TP3</code>；<code>U4</code>、5 组输入 RC、<code>C8</code>、<code>R1～R5</code> 放在 U1 模块投影下方。U1 天线下方 12.7×5.3mm（x 1009～1509mil、y 330～540mil）为禁布区，无铜进入；<code>TP4～TP6</code> 已取消。
   </div>
 </div>
 
@@ -719,7 +737,7 @@
 
 <div class="footer">
   攀爬车灯控板 v3 · 引脚与接口说明 · 以工作区工程 <code>hardware/light-control-v3.eprj3</code> 为准<br>
-  更详细的网络、器件与测试记录见 <code>docs/hardware/pinout.md</code>、<code>docs/hardware/drc-report.md</code>、<code>docs/hardware/test-record.md</code>
+  更详细的网络、器件与测试记录见 <code>docs/hardware/pinout.md</code>、<code>docs/hardware/bom.md</code>（网页版 <a href="bom.html">bom.html</a>）、<code>docs/hardware/drc-report.md</code>、<code>docs/hardware/test-record.md</code>
 </div>
 
 </div>

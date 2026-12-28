@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>攀爬车灯控板 v3 元器件清单（BOM）</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --green: #047857;
+    --green-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.75;
+    font-size: 15px;
+  }
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 36px 28px 64px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #0e7490 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 34px 36px 30px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .16);
+  }
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    line-height: 1.35;
+    letter-spacing: .5px;
+  }
+  header.hero .sub {
+    font-size: 15px;
+    opacity: .92;
+  }
+  header.hero .meta {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.25);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  a.chip { color: #fff; text-decoration: none; }
+  a.chip:hover { background: rgba(255,255,255,.26); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-top: 22px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .04);
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 21px;
+    line-height: 1.4;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  h2 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    border-radius: 8px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 15px;
+    vertical-align: 2px;
+  }
+  h3 {
+    margin: 20px 0 8px;
+    font-size: 16.5px;
+    color: #1e293b;
+  }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0 8px 22px; padding: 0; }
+  li { margin: 4px 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 13px;
+    color: #0f172a;
+  }
+  a.part {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: var(--blue);
+    text-decoration: none;
+    border-bottom: 1px dashed #93c5fd;
+    white-space: nowrap;
+  }
+  a.part:hover { border-bottom-style: solid; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+    background: #fff;
+  }
+  th, td {
+    border: 1px solid #dbe3ee;
+    padding: 8px 10px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #eef2f7;
+    color: #1e293b;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody tr:nth-child(even) { background: #fafcff; }
+  td.center, th.center { text-align: center; }
+  td.qty { text-align: center; font-weight: 700; white-space: nowrap; }
+  td.des { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .callout {
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-left: 4px solid var(--blue);
+    background: var(--blue-soft);
+  }
+  .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout.ok { border-left-color: var(--green); background: var(--green-soft); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 14px 0 4px;
+  }
+  .mini {
+    background: #f8fafc;
+    border: 1px solid #dbe3ee;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .mini .k { font-size: 12px; color: var(--muted); }
+  .mini .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
+  .mini .d { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    align-items: center;
+    margin: 14px 0 4px;
+  }
+  #q {
+    flex: 1 1 260px;
+    min-width: 200px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--ink);
+  }
+  #q:focus { outline: 2px solid #93c5fd; border-color: var(--blue); }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filters button {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .filters button:hover { border-color: var(--blue); color: var(--blue); }
+  .filters button.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .count { font-size: 12.5px; color: var(--muted); }
+  .diff-table td:first-child { font-weight: 600; white-space: nowrap; }
+  .footer {
+    margin-top: 26px;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: center;
+    line-height: 1.8;
+  }
+  .footer a { color: var(--blue); }
+  @media (max-width: 760px) {
+    .page { padding: 18px 12px 40px; }
+    header.hero { padding: 24px 20px; }
+    header.hero h1 { font-size: 23px; }
+    .card { padding: 18px 14px; }
+    table { display: block; overflow-x: auto; white-space: nowrap; }
+    td, th { white-space: normal; }
+    td.diff-table, .diff-table td:first-child { white-space: normal; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { max-width: none; padding: 0; }
+    .card, header.hero { box-shadow: none; break-inside: avoid; }
+    header.hero { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .toolbar { display: none; }
+    table { display: table; overflow: visible; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <h1>攀爬车灯控板 v3 元器件清单（BOM）</h1>
+  <div class="sub">50 × 44 mm 紧凑贴片版 · 手焊友好 · 0805 / SOT-23 / SOIC / SMB / 贴片电解</div>
+  <div class="meta">
+    <span class="chip">硬件：hardware/light-control-v3.eprj3</span>
+    <span class="chip">PCB 器件 84 个</span>
+    <span class="chip">原理图器件 86 个</span>
+    <span class="chip">2×M2.5 NPTH 安装孔</span>
+    <a class="chip" href="v3-引脚与接口说明.html">引脚与接口说明 →</a>
+    <span class="chip">2026-12-28</span>
+  </div>
+</header>
+
+<div class="card">
+  <h2><span class="num">0</span>一分钟看懂</h2>
+  <p>数据来源：<code>hardware/fabrication/light-control-bom.csv</code>（原理图完整 BOM，UTF-16LE）与 <code>hardware/fabrication/light-control-pcb-bom.csv</code>（PCB BOM）。</p>
+  <div class="grid">
+    <div class="mini">
+      <div class="k">PCB 器件</div>
+      <div class="v">84 个</div>
+      <div class="d">含 3 个 5017 贴片测试点 TP1～TP3；PCB BOM 28 行 / 24 个立创料号</div>
+    </div>
+    <div class="mini">
+      <div class="k">原理图器件</div>
+      <div class="v">86 个</div>
+      <div class="d">含 J1/J2 排母（标记 Convert to PCB: no）；原理图 BOM 29 行 / 25 个立创料号</div>
+    </div>
+    <div class="mini">
+      <div class="k">机械孔</div>
+      <div class="v">2 × M2.5 NPTH</div>
+      <div class="d">孔 2.7mm / 焊盘 4.0mm，左下、右上对角，不进 BOM</div>
+    </div>
+    <div class="mini">
+      <div class="k">贴片化</div>
+      <div class="v">无 0402 / QFN</div>
+      <div class="d">最小 0805 阻容，SOT-23 MOS，SOIC 逻辑，手焊友好</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>J1/J2 怎么装：</strong>J1/J2 在原理图中标记 <code>Convert to PCB: no</code>，只进入原理图 BOM；实际焊接时 J1/J2 是 1×8 排母，焊在 U1 的 2×8 通孔焊盘上，U1（ESP32-C3 SuperMini）为插拔模块。
+  </div>
+
+  <div class="callout warn">
+    <strong>版本说明：</strong>2026-12-28 取消外部灯电源 <code>J_LED_PWR</code> 与跳线 <code>JP_LED_SEL</code>，LED 电源直接取电调 BEC；随后对 84 个器件重新紧凑布局，板框由 50×50mm 缩到 50×44mm。
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">1</span>BOM 明细（27 行）</h2>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜索位号 / 型号 / 立创编号 / 封装 / 说明…" aria-label="搜索 BOM">
+    <div class="filters" id="filters">
+      <button type="button" class="active" data-filter="all">全部</button>
+      <button type="button" data-filter="ic">芯片与模块</button>
+      <button type="button" data-filter="sw">开关与保护</button>
+      <button type="button" data-filter="r">电阻</button>
+      <button type="button" data-filter="c">电容</button>
+      <button type="button" data-filter="conn">连接器 / 测试点 / 结构</button>
+    </div>
+  </div>
+  <div class="count" id="count">显示 27 / 27 行</div>
+
+  <table id="bom">
+    <thead>
+      <tr>
+        <th>位号</th>
+        <th class="center">数量</th>
+        <th>型号 / 参数</th>
+        <th>立创编号</th>
+        <th>封装</th>
+        <th>说明 / 替代</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-cat="ic">
+        <td class="des">U1</td>
+        <td class="qty">1</td>
+        <td>ESP32-C3 SuperMini_TH</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C9900278769" target="_blank" rel="noopener">C9900278769</a></td>
+        <td><code>COMM-TH_ESP32-C3-SUPERMINI_TH</code></td>
+        <td>主控模块，2×8 通孔焊盘</td>
+      </tr>
+      <tr data-cat="conn">
+        <td class="des">J1, J2</td>
+        <td class="qty">2</td>
+        <td>排母HDR1X8-2.54</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C9900015386" target="_blank" rel="noopener">C9900015386</a></td>
+        <td><code>HDR-TH_8P-P2.54-V-F</code></td>
+        <td>1×8 排母，仅原理图/BOM，焊在 U1 焊盘位</td>
+      </tr>
+      <tr data-cat="ic">
+        <td class="des">U2, U3</td>
+        <td class="qty">2</td>
+        <td>74HC14D,653</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C5605" target="_blank" rel="noopener">C5605</a></td>
+        <td><code>SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL</code></td>
+        <td>Nexperia，8 路反相预驱（12 反相器用 8 个）</td>
+      </tr>
+      <tr data-cat="ic">
+        <td class="des">U4</td>
+        <td class="qty">1</td>
+        <td>CD74HC4050M</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C354051" target="_blank" rel="noopener">C354051</a></td>
+        <td><code>SOIC-16_L9.9-W3.9-P1.27-LS6.0-BL-1</code></td>
+        <td>TI，5 路 PWM 电平转换</td>
+      </tr>
+      <tr data-cat="ic">
+        <td class="des">U5</td>
+        <td class="qty">1</td>
+        <td>SIP4（4P 2.54 排针）</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C9900010184" target="_blank" rel="noopener">C9900010184</a></td>
+        <td><code>HDR-TH_4P-P2.54-V-M-3</code></td>
+        <td>代 TPS63070 5V 升降压模块接口：1=VIN 2=GND 3=VOUT 4=GND</td>
+      </tr>
+      <tr data-cat="sw">
+        <td class="des">Q1～Q8</td>
+        <td class="qty">8</td>
+        <td>AO3400A</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C344010" target="_blank" rel="noopener">C344010</a></td>
+        <td><code>SOT-23_L2.9-W1.3-P1.90-LS2.4-BR</code></td>
+        <td>30V/5.8A N-MOS 低边开关，3.3V 栅极驱动，单路 1~2A</td>
+      </tr>
+      <tr data-cat="sw">
+        <td class="des">Q9</td>
+        <td class="qty">1</td>
+        <td>AO4407A</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C3011194" target="_blank" rel="noopener">C3011194</a></td>
+        <td><code>SOP-8_L5.0-W4.0-P1.27-LS6.0-BL</code></td>
+        <td>-30V/-15A P-MOS BEC 防反接；1/2/3=S 4=G 5/6/7/8=D</td>
+      </tr>
+      <tr data-cat="sw">
+        <td class="des">D1</td>
+        <td class="qty">1</td>
+        <td>SS34</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C9900023345" target="_blank" rel="noopener">C9900023345</a></td>
+        <td><code>SMA_L4.3-W2.6-LS5.0-RD</code></td>
+        <td>5V 防倒灌（1=K 2=A）</td>
+      </tr>
+      <tr data-cat="sw">
+        <td class="des">D10</td>
+        <td class="qty">1</td>
+        <td>P6SMB9.1A</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C286241" target="_blank" rel="noopener">C286241</a></td>
+        <td><code>SMB_L4.6-W3.6-LS5.3-RD</code></td>
+        <td>BEC 输入 TVS（1=K 2=A）</td>
+      </tr>
+      <tr data-cat="sw">
+        <td class="des">D11</td>
+        <td class="qty">1</td>
+        <td>SMBJ15A</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C357961" target="_blank" rel="noopener">C357961</a></td>
+        <td><code>SMB_L4.6-W3.6-LS5.3-RD</code></td>
+        <td>V_LED 输入 TVS（1=K 2=A）</td>
+      </tr>
+      <tr data-cat="sw">
+        <td class="des">D12</td>
+        <td class="qty">1</td>
+        <td>BZX84C12</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C499794" target="_blank" rel="noopener">C499794</a></td>
+        <td><code>SOT-23-3_L2.9-W1.3-P1.90-LS2.3-BR</code></td>
+        <td>Q9 栅源 12V 钳位；1=A 2=NC 3=K</td>
+      </tr>
+      <tr data-cat="sw">
+        <td class="des">F1</td>
+        <td class="qty">1</td>
+        <td>1812L110/33MR</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C142747" target="_blank" rel="noopener">C142747</a></td>
+        <td><code>F1812</code></td>
+        <td>1.1A/33V 贴片 PPTC，逻辑支路</td>
+      </tr>
+      <tr data-cat="sw">
+        <td class="des">F2</td>
+        <td class="qty">1</td>
+        <td>2920L300/24GR</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C19078754" target="_blank" rel="noopener">C19078754</a></td>
+        <td><code>F2920</code></td>
+        <td>3A/24V 贴片 PPTC，灯光支路</td>
+      </tr>
+      <tr data-cat="r">
+        <td class="des">R1～R8, R35</td>
+        <td class="qty">9</td>
+        <td>10kΩ ±1% 1/8W</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C269742" target="_blank" rel="noopener">C269742</a></td>
+        <td><code>R0805</code></td>
+        <td>输出 GPIO 上拉 + Q9 栅极电阻（RMC080510K1%N）</td>
+      </tr>
+      <tr data-cat="r">
+        <td class="des">R9～R16</td>
+        <td class="qty">8</td>
+        <td>100Ω ±1% 1/8W</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C269741" target="_blank" rel="noopener">C269741</a></td>
+        <td><code>R0805</code></td>
+        <td>MOSFET 栅极电阻（RMC08051001%N）</td>
+      </tr>
+      <tr data-cat="r">
+        <td class="des">R17～R24, R30～R34</td>
+        <td class="qty">13</td>
+        <td>100kΩ ±1% 1/8W</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C269740" target="_blank" rel="noopener">C269740</a></td>
+        <td><code>R0805</code></td>
+        <td>栅源下拉 + PWM 输入下拉（RMC0805100K1%N）</td>
+      </tr>
+      <tr data-cat="r">
+        <td class="des">R25～R29</td>
+        <td class="qty">5</td>
+        <td>1kΩ ±1% 1/8W</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C269744" target="_blank" rel="noopener">C269744</a></td>
+        <td><code>R0805</code></td>
+        <td>PWM 输入串联电阻（RMC08051K1%N）</td>
+      </tr>
+      <tr data-cat="c">
+        <td class="des">C1</td>
+        <td class="qty">1</td>
+        <td>220µF/16V 贴片电解</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C2887273" target="_blank" rel="noopener">C2887273</a></td>
+        <td><code>CAP-SMD_BD6.3-L6.6-W6.6-FD</code></td>
+        <td>BEC 入口储能（RVT220UF16V67RV0015，正极 pin1，丝印 +）</td>
+      </tr>
+      <tr data-cat="c">
+        <td class="des">C2～C4</td>
+        <td class="qty">3</td>
+        <td>100µF/10V 1210 MLCC</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C2835517" target="_blank" rel="noopener">C2835517</a></td>
+        <td><code>C1210</code></td>
+        <td>5V_U5 / 5V / 3V3 储能（C1210X5R107M100NT）</td>
+      </tr>
+      <tr data-cat="c">
+        <td class="des">C5</td>
+        <td class="qty">1</td>
+        <td>100µF/25V 贴片电解</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C48587228" target="_blank" rel="noopener">C48587228</a></td>
+        <td><code>CAP-SMD_BD6.3-L6.6-W6.6-LS7.6-FD</code></td>
+        <td>V_LED 储能（100UF25V6.3x7.7VT，正极 pin1，丝印 +）</td>
+      </tr>
+      <tr data-cat="c">
+        <td class="des">C6～C9</td>
+        <td class="qty">4</td>
+        <td>100nF 50V X7R</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C53084450" target="_blank" rel="noopener">C53084450</a></td>
+        <td><code>C0805</code></td>
+        <td>U2/U3/U4/U5 去耦（CC0805X7R50V104KN）</td>
+      </tr>
+      <tr data-cat="c">
+        <td class="des">C10～C14</td>
+        <td class="qty">5</td>
+        <td>10nF 50V X7R</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C53084521" target="_blank" rel="noopener">C53084521</a></td>
+        <td><code>C0805</code></td>
+        <td>PWM 输入滤波（CC0805X7R50V103KN）</td>
+      </tr>
+      <tr data-cat="conn">
+        <td class="des">J_ESC, J_SERVO, J_RX2</td>
+        <td class="qty">3</td>
+        <td>黄色排针A_HEADER3（1×3 2.54mm）</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C9900019266" target="_blank" rel="noopener">C9900019266</a></td>
+        <td><code>HDR-TH_3P-P2.54-V-M-1</code></td>
+        <td>电调、舵机、接收机供电+油门 3pin</td>
+      </tr>
+      <tr data-cat="conn">
+        <td class="des">J_RX_SIG</td>
+        <td class="qty">1</td>
+        <td>SIP4（1×4 2.54 排针）</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C9900010184" target="_blank" rel="noopener">C9900010184</a></td>
+        <td><code>HDR-TH_4P-P2.54-V-M-3</code></td>
+        <td>接收机信号输入：CH1 / AUX1 / AUX2 / AUX3（仅信号）</td>
+      </tr>
+      <tr data-cat="conn">
+        <td class="des">J_OUT1～J_OUT8</td>
+        <td class="qty">8</td>
+        <td>HEAD2（1×2 2.54mm）</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C9900010030" target="_blank" rel="noopener">C9900010030</a></td>
+        <td><code>HDR-TH_2P-P2.54-V-M</code></td>
+        <td>2 线 LED 输出：1=V_LED(+)，2=OUT_x(-)</td>
+      </tr>
+      <tr data-cat="conn">
+        <td class="des">TP1～TP3</td>
+        <td class="qty">3</td>
+        <td>5017（贴片测试点）</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C9900015874" target="_blank" rel="noopener">C9900015874</a></td>
+        <td><code>CONN-SMD_5017</code></td>
+        <td>5V / 3V3 / GND 测试点</td>
+      </tr>
+      <tr data-cat="conn">
+        <td class="des">H1, H2</td>
+        <td class="qty">2</td>
+        <td>M2.5 安装孔（NPTH）</td>
+        <td>—</td>
+        <td>板内 2 个 2.7mm 非金属化孔（焊盘 4.0mm），对角放置</td>
+        <td>仅 PCB 机械孔，不进 BOM</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="count">合计：原理图元件 86 个（含 J1/J2），PCB 器件 84 个 + 2 个 M2.5 安装孔。</p>
+</div>
+
+<div class="card">
+  <h2><span class="num">2</span>与 v2 的差异</h2>
+  <table class="diff-table">
+    <thead>
+      <tr><th>项</th><th>v2（直插版）</th><th>v3（50×44 紧凑贴片版）</th><th>原因</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>板尺寸</td><td>92×66mm</td><td><strong>50×44mm</strong>（面积 -64%）</td><td>目标尺寸 ≤50×50；取消外接灯电源后再压缩 6mm 高度</td></tr>
+      <tr><td>电阻 R1～R35</td><td>1/4W 直插轴向</td><td>0805 1/8W ±1%</td><td>面积、贴片化</td></tr>
+      <tr><td>Q1～Q8</td><td>IRLZ44N TO-220</td><td>AO3400A SOT-23</td><td>面积；单路 1~2A 足够</td></tr>
+      <tr><td>Q9</td><td>IRF9540N TO-220</td><td>AO4407A SOP-8</td><td>面积；SOP-8 留电流余量</td></tr>
+      <tr><td>U2/U3</td><td>74HC14N DIP-14</td><td>74HC14D SOIC-14</td><td>面积、手焊友好</td></tr>
+      <tr><td>U4</td><td>CD74HC4050E DIP-16</td><td>CD74HC4050M SOIC-16</td><td>面积、手焊友好</td></tr>
+      <tr><td>D10/D11</td><td>P6KE9.1A / P6KE15A DO-15</td><td>P6SMB9.1A / SMBJ15A SMB</td><td>贴片化</td></tr>
+      <tr><td>D12</td><td>BZX55C12 DO-35</td><td>BZX84C12 SOT-23</td><td>贴片化；注意 1=A 2=NC 3=K</td></tr>
+      <tr><td>F1/F2</td><td>RXEF110 / RXEF300 直插 PPTC</td><td>1812L110/33MR / 2920L300/24GR</td><td>贴片化</td></tr>
+      <tr><td>C1</td><td>470µF/16V 直插电解</td><td>220µF/16V 贴片电解（6.3×7.7mm）</td><td>贴片化；容值降一档，BEC 输入储能</td></tr>
+      <tr><td>C2～C4</td><td>100µF/10V 直插电解</td><td>100µF/10V 1210 MLCC</td><td>贴片化</td></tr>
+      <tr><td>C5</td><td>100µF/25V 直插电解</td><td>100µF/25V 贴片电解（6.3×7.7mm）</td><td>贴片化</td></tr>
+      <tr><td>C6～C14</td><td>100nF / 10nF 直插</td><td>100nF / 10nF 0805</td><td>贴片化</td></tr>
+      <tr><td>测试点</td><td>TP1～TP6 直插（3.2mm）</td><td>TP1～TP3 贴片 5017（5V/3V3/GND）</td><td>省面积；取消 TP4/TP5/TP6</td></tr>
+      <tr><td>外部灯电源</td><td>J_LED_PWR 5.08mm 2P 端子 + JP_LED_SEL 跳线</td><td><strong>取消</strong>：LED 直接取电调 BEC（V_BEC→F2→V_LED）</td><td>2026-12-28 用户要求简化，省 2 个器件/5 个焊盘</td></tr>
+      <tr><td>安装孔</td><td>4×M3（3.2mm 孔/5.6mm 焊盘）</td><td>2×M2.5（2.7mm 孔/4.0mm 焊盘，左下/右上对角）</td><td>50×44 面积有限，四角被器件占用</td></tr>
+      <tr><td>输出排针布局</td><td>右侧竖排，行距 6mm</td><td>左侧横排，行距 160mil（4.06mm）</td><td>8 路沿 50mm 边单排，总长 ~43mm</td></tr>
+      <tr><td>主控/电源/逻辑拓扑</td><td>—</td><td>不变</td><td>GPIO、固件零改动</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="num">3</span>选料备注</h2>
+  <div class="callout warn">
+    <strong>ATTRMATCHCODE 注意：</strong>Q9、C1、C2～C4 原选料（AO4407A/C3019374、RYHV16V470UF6*7、CC1210X5R10V107MN）会触发嘉立创 EDA 的 <code>ATTRMATCHCODE</code>（器件属性与供应商料不一致）ERC 警告，已换成等效的 AO4407A_C3011194、RVT220UF16V67RV0015、C1210X5R107M100NT，ERC 0 警告。选料时可在临时原理图页放一颗跑 ERC 验证。
+  </div>
+  <div class="callout">
+    <strong>装机提示：</strong>先焊 0805 阻容、SOT-23 MOS、SOIC 逻辑和贴片电解（注意 C1/C5 正极 <code>+</code> 与 D10/D11 阴极方向），再焊排针/排母，最后插上 U1（ESP32-C3 SuperMini，USB-C 朝上、天线端朝下）。U1 模块投影下方还有 U4、5 组输入 RC、C8、R1～R5，需先焊这些贴片件再插模块。
+  </div>
+</div>
+
+<div class="footer">
+  攀爬车灯控板 v3 · 元器件清单（BOM）· 以 <code>docs/hardware/bom.md</code> 与 <code>hardware/fabrication/</code> 中的 BOM 为准<br>
+  接口与接线说明见 <a href="v3-引脚与接口说明.html">v3-引脚与接口说明.html</a>；网络与器件明细见 <code>docs/hardware/pinout.md</code>
+</div>
+
+</div>
+
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#bom tbody tr'));
+  var q = document.getElementById('q');
+  var count = document.getElementById('count');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('#filters button'));
+  var active = 'all';
+
+  function apply() {
+    var kw = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (tr) {
+      var okCat = active === 'all' || tr.getAttribute('data-cat') === active;
+      var okKw = !kw || tr.textContent.toLowerCase().indexOf(kw) !== -1;
+      var show = okCat && okKw;
+      tr.style.display = show ? '' : 'none';
+      if (show) { shown++; }
+    });
+    count.textContent = '显示 ' + shown + ' / ' + rows.length + ' 行';
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      active = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
