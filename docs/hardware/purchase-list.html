@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>攀爬车灯控板 v3 淘宝采购清单</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --green: #047857;
+    --green-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { margin-bottom: 20px; }
+  h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: .5px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .card .k { font-size: 12px; color: var(--muted); }
+  .card .v { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .card .v small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .toolbar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin: 16px 0 10px;
+  }
+  .progress {
+    flex: 1; min-width: 160px; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden;
+  }
+  .progress > i { display: block; height: 100%; width: 0; background: var(--green); transition: width .2s; }
+  .progress-label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  button {
+    font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+  }
+  button:hover { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+  section.group {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; margin-bottom: 16px;
+  }
+  section.group h2 {
+    margin: 0; padding: 10px 14px; font-size: 14px;
+    background: #f8fafc; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  section.group h2 span { font-weight: 400; font-size: 12px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; background: #fff; }
+  tr:last-child td { border-bottom: none; }
+  td.qty, th.qty { text-align: center; white-space: nowrap; }
+  td.qty b { font-size: 14px; }
+  .ref { font-weight: 600; white-space: nowrap; }
+  .spec { color: var(--muted); font-size: 12px; }
+  .kw {
+    display: inline-block; background: var(--blue-soft); color: var(--blue);
+    border: 1px solid #bfdbfe; border-radius: 6px; padding: 1px 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px; white-space: nowrap; margin: 1px 0;
+  }
+  .note { color: var(--muted); font-size: 12px; }
+  .check { width: 34px; text-align: center; }
+  .check input { width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; }
+  tr.done td { opacity: .5; }
+  tr.done td.qty b { text-decoration: line-through; }
+  .tips {
+    background: var(--amber-soft); border: 1px solid #fde68a; border-radius: 10px;
+    padding: 14px 18px; font-size: 13px; margin-top: 20px;
+  }
+  .tips h3 { margin: 0 0 8px; font-size: 14px; color: var(--amber); }
+  .tips ul { margin: 0; padding-left: 20px; }
+  .tips li { margin: 4px 0; }
+  .module {
+    background: var(--green-soft); border: 1px solid #a7f3d0;
+  }
+  .module h2 { background: #d1fae5 !important; color: var(--green); }
+  .warn { color: #b91c1c; font-weight: 600; }
+  @media (max-width: 720px) {
+    .wrap { padding: 20px 14px 48px; }
+    section.group h2 { flex-wrap: wrap; gap: 4px; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none; }
+    tr { position: relative; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+    tr:last-child { border-bottom: none; }
+    td { border: none; padding: 3px 0; display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+    td::before {
+      content: attr(data-label); flex: 0 0 48px;
+      font-size: 12px; color: var(--muted); line-height: 1.7;
+    }
+    td.check { position: absolute; top: 10px; right: 10px; width: auto; padding: 0; }
+    td.check::before { display: none; }
+    tr td:nth-child(2) { padding-right: 30px; }
+    td.qty { text-align: left; white-space: normal; }
+    td.hide-sm { display: flex !important; }
+    .val { flex: 1; min-width: 0; }
+    .ref { white-space: normal; }
+    .kw { white-space: normal; word-break: break-word; }
+  }
+  @media print {
+    body { background: #fff; }
+    .toolbar button { display: none; }
+    .wrap { max-width: none; padding: 0; }
+    section.group { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>攀爬车灯控板 v3 · 淘宝采购清单</h1>
+  <p class="sub">依据 <code>hardware/fabrication/light-control-bom.csv</code> 与 <code>docs/hardware/bom.md</code>（v3 50×44mm 贴片版）整理 · 2026-12-28</p>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">BOM 器件种类</div><div class="v">25 <small>类（按位号归并）</small></div></div>
+  <div class="card"><div class="k">板载器件总数</div><div class="v">84 <small>个（PCB）</small></div></div>
+  <div class="card"><div class="k">另需配套模块</div><div class="v">2 <small>个</small></div></div>
+  <div class="card"><div class="k">建议备件</div><div class="v">+50% <small>易损/小件</small></div></div>
+</div>
+
+<div class="toolbar">
+  <div class="progress"><i id="bar"></i></div>
+  <span class="progress-label" id="prog">已购 0 / 0</span>
+  <button id="reset">清空勾选</button>
+</div>
+
+<!-- 主控与模块 -->
+<section class="group">
+  <h2>一、主控与模块 <span>2 类</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check">购</th>
+        <th>位号</th>
+        <th>规格 / 封装</th>
+        <th class="qty">用量</th>
+        <th class="qty">建议买</th>
+        <th>淘宝搜索关键词</th>
+        <th class="hide-sm">备注</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="u1">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">U1</td>
+        <td>ESP32-C3 SuperMini 开发板<br><span class="spec">2×8 排针，Type-C</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">1～2</td>
+        <td><span class="kw">ESP32-C3 SuperMini</span></td>
+        <td class="hide-sm note">买带焊好排针或自己焊；注意是 <b>C3 SuperMini</b>，不是 C3 其他板型</td>
+      </tr>
+      <tr data-id="j12">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">J1, J2</td>
+        <td>1×8P 2.54mm 单排母座<br><span class="spec">HDR-TH_8P-P2.54-V-F</span></td>
+        <td class="qty"><b>2</b></td>
+        <td class="qty">2 只<br>或 1 条 40P</td>
+        <td><span class="kw">2.54mm 排母 1x8 单排</span></td>
+        <td class="hide-sm note">焊在 U1 焊盘位，供模块插拔；买 40P 排母自己剪更划算</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 逻辑 IC -->
+<section class="group">
+  <h2>二、逻辑 IC <span>2 类 · 贴片 SOIC</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check">购</th>
+        <th>位号</th>
+        <th>规格 / 封装</th>
+        <th class="qty">用量</th>
+        <th class="qty">建议买</th>
+        <th>淘宝搜索关键词</th>
+        <th class="hide-sm">备注</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="u2u3">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">U2, U3</td>
+        <td>74HC14D 六反相施密特触发器<br><span class="spec">SOIC-14，Nexperia</span></td>
+        <td class="qty"><b>2</b></td>
+        <td class="qty">4～5</td>
+        <td><span class="kw">74HC14D SOIC14 贴片</span></td>
+        <td class="hide-sm note">8 路反相预驱；要 <b>D 后缀（SOIC-14）</b>，不是 DIP</td>
+      </tr>
+      <tr data-id="u4">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">U4</td>
+        <td>CD74HC4050M 六同相缓冲器<br><span class="spec">SOIC-16，TI</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">2</td>
+        <td><span class="kw">CD74HC4050M SOP16</span></td>
+        <td class="hide-sm note">5 路 PWM 电平转换；封装 SOP-16/宽体 3.9mm</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 功率器件 -->
+<section class="group">
+  <h2>三、MOS 管与二极管 <span>6 类</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check">购</th>
+        <th>位号</th>
+        <th>规格 / 封装</th>
+        <th class="qty">用量</th>
+        <th class="qty">建议买</th>
+        <th>淘宝搜索关键词</th>
+        <th class="hide-sm">备注</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="q1q8">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">Q1～Q8</td>
+        <td>AO3400A N 沟道 MOS<br><span class="spec">30V/5.8A，SOT-23</span></td>
+        <td class="qty"><b>8</b></td>
+        <td class="qty">15～20</td>
+        <td><span class="kw">AO3400A SOT-23 贴片</span></td>
+        <td class="hide-sm note">8 路灯光低边开关；小件易丢，多买几颗</td>
+      </tr>
+      <tr data-id="q9">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">Q9</td>
+        <td>AO4407A P 沟道 MOS<br><span class="spec">-30V/-15A，SOP-8</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">2～3</td>
+        <td><span class="kw">AO4407A SOP8 贴片</span></td>
+        <td class="hide-sm note">BEC 防反接；注意是 <b>AO4407A</b>（SOP-8）</td>
+      </tr>
+      <tr data-id="d1">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">D1</td>
+        <td>SS34 肖特基二极管<br><span class="spec">40V/3A，SMA</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">5</td>
+        <td><span class="kw">SS34 SMA 贴片 肖特基</span></td>
+        <td class="hide-sm note">5V 防倒灌；SMA 封装（DO-214AC）</td>
+      </tr>
+      <tr data-id="d10">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">D10</td>
+        <td>P6SMB9.1A TVS<br><span class="spec">9.1V，SMB</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">3～5</td>
+        <td><span class="kw">P6SMB9.1A SMB 贴片</span></td>
+        <td class="hide-sm note">BEC 输入 TVS</td>
+      </tr>
+      <tr data-id="d11">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">D11</td>
+        <td>SMBJ15A TVS<br><span class="spec">15V，SMB</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">3～5</td>
+        <td><span class="kw">SMBJ15A SMB 贴片</span></td>
+        <td class="hide-sm note">V_LED 输入 TVS</td>
+      </tr>
+      <tr data-id="d12">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">D12</td>
+        <td>BZX84C12 稳压二极管<br><span class="spec">12V，SOT-23</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">5～10</td>
+        <td><span class="kw">BZX84C12 SOT-23 贴片</span></td>
+        <td class="hide-sm note">Q9 栅源 12V 钳位</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 保护器件 -->
+<section class="group">
+  <h2>四、保险丝（PPTC 自恢复） <span>2 类</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check">购</th>
+        <th>位号</th>
+        <th>规格 / 封装</th>
+        <th class="qty">用量</th>
+        <th class="qty">建议买</th>
+        <th>淘宝搜索关键词</th>
+        <th class="hide-sm">备注</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="f1">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">F1</td>
+        <td>1812L110/33MR PPTC<br><span class="spec">1.1A/33V，1812</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">3～4</td>
+        <td><span class="kw">1812L110/33MR 1812 自恢复保险丝</span></td>
+        <td class="hide-sm note">逻辑支路</td>
+      </tr>
+      <tr data-id="f2">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">F2</td>
+        <td>2920L300/24GR PPTC<br><span class="spec">3A/24V，2920</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">3～4</td>
+        <td><span class="kw">2920L300/24GR 2920 自恢复保险丝</span></td>
+        <td class="hide-sm note">灯光支路</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 电阻 -->
+<section class="group">
+  <h2>五、贴片电阻（0805 ±1%） <span>4 类</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check">购</th>
+        <th>位号</th>
+        <th>规格</th>
+        <th class="qty">用量</th>
+        <th class="qty">建议买</th>
+        <th>淘宝搜索关键词</th>
+        <th class="hide-sm">备注</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="r10k">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">R1～R8, R35</td>
+        <td>10kΩ ±1% 1/8W 0805</td>
+        <td class="qty"><b>9</b></td>
+        <td class="qty">20～50</td>
+        <td><span class="kw">0805 贴片电阻 10K 1%</span></td>
+        <td class="hide-sm note">GPIO 上拉 + Q9 栅极电阻</td>
+      </tr>
+      <tr data-id="r100">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">R9～R16</td>
+        <td>100Ω ±1% 1/8W 0805</td>
+        <td class="qty"><b>8</b></td>
+        <td class="qty">20～50</td>
+        <td><span class="kw">0805 贴片电阻 100R 1%</span></td>
+        <td class="hide-sm note">MOS 栅极电阻</td>
+      </tr>
+      <tr data-id="r100k">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">R17～R24, R30～R34</td>
+        <td>100kΩ ±1% 1/8W 0805</td>
+        <td class="qty"><b>13</b></td>
+        <td class="qty">25～50</td>
+        <td><span class="kw">0805 贴片电阻 100K 1%</span></td>
+        <td class="hide-sm note">栅源下拉 + PWM 输入下拉</td>
+      </tr>
+      <tr data-id="r1k">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">R25～R29</td>
+        <td>1kΩ ±1% 1/8W 0805</td>
+        <td class="qty"><b>5</b></td>
+        <td class="qty">20～50</td>
+        <td><span class="kw">0805 贴片电阻 1K 1%</span></td>
+        <td class="hide-sm note">PWM 输入串联电阻</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 电容 -->
+<section class="group">
+  <h2>六、电容 <span>5 类</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check">购</th>
+        <th>位号</th>
+        <th>规格 / 封装</th>
+        <th class="qty">用量</th>
+        <th class="qty">建议买</th>
+        <th>淘宝搜索关键词</th>
+        <th class="hide-sm">备注</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="c1">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">C1</td>
+        <td>220µF/16V 贴片电解<br><span class="spec">φ6.3×7.7mm</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">3～5</td>
+        <td><span class="kw">贴片电解电容 220uF 16V 6.3*7.7</span></td>
+        <td class="hide-sm note">BEC 入口储能；<span class="warn">注意直径 6.3mm</span>，别买成 8×10</td>
+      </tr>
+      <tr data-id="c234">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">C2～C4</td>
+        <td>100µF/10V 1210 MLCC<br><span class="spec">X5R</span></td>
+        <td class="qty"><b>3</b></td>
+        <td class="qty">6～10</td>
+        <td><span class="kw">1210 贴片电容 100uF 10V X5R</span></td>
+        <td class="hide-sm note">5V_U5 / 5V / 3V3 储能；要 <b>1210</b> 不是 0805</td>
+      </tr>
+      <tr data-id="c5">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">C5</td>
+        <td>100µF/25V 贴片电解<br><span class="spec">φ6.3×7.7mm</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">3～5</td>
+        <td><span class="kw">贴片电解电容 100uF 25V 6.3*7.7</span></td>
+        <td class="hide-sm note">V_LED 储能；同样 6.3mm 直径</td>
+      </tr>
+      <tr data-id="c6c9">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">C6～C9</td>
+        <td>100nF 50V X7R 0805</td>
+        <td class="qty"><b>4</b></td>
+        <td class="qty">20～50</td>
+        <td><span class="kw">0805 贴片电容 100nF 50V X7R</span></td>
+        <td class="hide-sm note">IC 去耦；104 电容</td>
+      </tr>
+      <tr data-id="c10c14">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">C10～C14</td>
+        <td>10nF 50V X7R 0805</td>
+        <td class="qty"><b>5</b></td>
+        <td class="qty">20～50</td>
+        <td><span class="kw">0805 贴片电容 10nF 50V X7R</span></td>
+        <td class="hide-sm note">PWM 输入滤波；103 电容</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 接插件 -->
+<section class="group">
+  <h2>七、接插件与测试点 <span>4 类 · 2.54mm 直插</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check">购</th>
+        <th>位号</th>
+        <th>规格</th>
+        <th class="qty">用量</th>
+        <th class="qty">建议买</th>
+        <th>淘宝搜索关键词</th>
+        <th class="hide-sm">备注</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="j3p">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">J_ESC, J_SERVO, J_RX2</td>
+        <td>1×3P 2.54mm 单排直针<br><span class="spec">HDR-TH_3P-P2.54-V-M</span></td>
+        <td class="qty"><b>3</b></td>
+        <td class="qty">5 只<br>或 1 条 40P</td>
+        <td><span class="kw">2.54mm 排针 1x3P 直针</span></td>
+        <td class="hide-sm note">电调 / 舵机 / 接收机；买 40P 排针自己掰更省</td>
+      </tr>
+      <tr data-id="j4p">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">J_RX_SIG, U5</td>
+        <td>1×4P 2.54mm 单排直针<br><span class="spec">HDR-TH_4P-P2.54-V-M</span></td>
+        <td class="qty"><b>2</b></td>
+        <td class="qty">3～5 只<br>或 1 条 40P</td>
+        <td><span class="kw">2.54mm 排针 1x4P 直针</span></td>
+        <td class="hide-sm note">J_RX_SIG 接收机信号；U5 是电源模块插座接口</td>
+      </tr>
+      <tr data-id="j2p">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">J_OUT1～J_OUT8</td>
+        <td>1×2P 2.54mm 单排直针<br><span class="spec">HDR-TH_2P-P2.54-V-M</span></td>
+        <td class="qty"><b>8</b></td>
+        <td class="qty">10～12 只<br>或 1 条 40P</td>
+        <td><span class="kw">2.54mm 排针 1x2P 直针</span></td>
+        <td class="hide-sm note">8 路 LED 输出：1=V_LED(+)，2=OUT_x(-)</td>
+      </tr>
+      <tr data-id="tp">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">TP1～TP3</td>
+        <td>5017 贴片测试点<br><span class="spec">CONN-SMD_5017</span></td>
+        <td class="qty"><b>3</b></td>
+        <td class="qty">5～10<br>（可省）</td>
+        <td><span class="kw">贴片测试点 5017</span></td>
+        <td class="hide-sm note">5V / 3V3 / GND 测试点，方便万用表点测</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 配套模块 -->
+<section class="group module">
+  <h2>八、配套模块（不在 BOM 器件里，但必须买） <span>1 类</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check">购</th>
+        <th>位号</th>
+        <th>规格</th>
+        <th class="qty">用量</th>
+        <th class="qty">建议买</th>
+        <th>淘宝搜索关键词</th>
+        <th class="hide-sm">备注</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="u5mod">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">U5 模块</td>
+        <td>TPS63070 5V 升降压模块<br><span class="spec">输出 5V 1A 左右，4 脚接口</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">1～2</td>
+        <td><span class="kw">TPS63070 5V 升降压模块</span></td>
+        <td class="hide-sm note">必须选 <b>1×4 单排 2.54mm 排针</b>、顺序 1=VIN 2=GND 3=VOUT 4=GND 的版本；<span class="warn">两侧出针（VIN/GND 一边、VOUT/GND 另一边）或带 EN/PS/ADJ 焊盘的款插不上</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="tips">
+  <h3>下单与焊接提示</h3>
+  <ul>
+    <li><b>排针/排母合并买：</b>2.54mm 单排直针 40P 买 1～2 条（1×2 / 1×3 / 1×4 都能自己掰），1×8 排母 40P 买 1 条，比按只买省运费。</li>
+    <li><b>贴片小件：</b>0805 电阻、0805 电容、AO3400A、SOT-23 这些小件淘宝通常 10 只/包或 50 只/包起卖，按「建议买」列拍即可；电阻电容也可直接搜「0805 电阻电容样品本」一次配齐。</li>
+    <li><b>电解电容尺寸：</b>C1、C5 必须 φ6.3×7.7mm 贴片电解（焊盘是 BD6.3），买 8×10 会放不下。正极是 pin1，丝印有 +。</li>
+    <li><b>IC 封装：</b>U2/U3 要 74HC14<b>D</b>（SOIC-14）、U4 要 CD74HC4050<b>M</b>（SOIC-16），不要买成 DIP 直插。</li>
+    <li><b>U1 与 U5：</b>U1 是 ESP32-C3 SuperMini 模块，J1/J2 排母焊在板上、模块插上去；U5 是 4P 排针，TPS63070 模块插上去。这两处模块不焊死，方便更换。</li>
+    <li><b>安装孔：</b>H1/H2 是 PCB 上的 2×M2.5 非金属化孔，不用买器件；如需固定，另配 M2.5 螺丝+螺母。</li>
+    <li><b>工具辅料（按需）：</b>贴片焊接建议备 0.8mm 焊锡丝、助焊剂/焊油、镊子、吸锡带；若用锡膏+热风枪更省事。PCB 打板在嘉立创单独下单（50×44mm，1.6mm 板厚）。</li>
+  </ul>
+</div>
+
+</div>
+<script>
+(function () {
+  // 给每个单元格补上表头标签，并把内容包一层 .val，供手机端卡片式排版使用
+  Array.prototype.forEach.call(document.querySelectorAll('section.group table'), function (table) {
+    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) {
+      return th.textContent.trim();
+    });
+    Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (tr) {
+      Array.prototype.forEach.call(tr.children, function (td, i) {
+        if (td.classList.contains('check')) return;
+        td.setAttribute('data-label', heads[i] || '');
+        td.innerHTML = '<div class="val">' + td.innerHTML + '</div>';
+      });
+    });
+  });
+
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr[data-id]'));
+  var bar = document.getElementById('bar');
+  var prog = document.getElementById('prog');
+  var KEY = 'lc-v3-purchase';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+
+  function render() {
+    var done = 0;
+    rows.forEach(function (tr) {
+      var cb = tr.querySelector('input[type=checkbox]');
+      tr.classList.toggle('done', cb.checked);
+      if (cb.checked) done++;
+    });
+    bar.style.width = (rows.length ? (done / rows.length * 100) : 0) + '%';
+    prog.textContent = '已购 ' + done + ' / ' + rows.length;
+  }
+
+  rows.forEach(function (tr) {
+    var cb = tr.querySelector('input[type=checkbox]');
+    if (saved[tr.dataset.id]) cb.checked = true;
+    cb.addEventListener('change', function () {
+      saved[tr.dataset.id] = cb.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      render();
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    rows.forEach(function (tr) { tr.querySelector('input[type=checkbox]').checked = false; });
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
