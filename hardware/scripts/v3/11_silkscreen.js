@@ -1,4 +1,4 @@
-// v3 顶层丝印：关键引脚中文标注（layer 3）— 50×44mm 紧凑布局版
+// v3 顶层丝印：关键引脚中文标注（layer 3）— 50×56mm 板上 LM2596T 版
 // 说明：
 // - 所有新增字符串统一用黑体（default 字体不支持中文，会被自动换成黑体）；
 // - 不改器件、走线、铺铜、网络；仅新增丝印字符串 + 调整少量位号位置；
@@ -40,7 +40,12 @@ const designatorMoves = [
   ['Q9',  { x: 1839, y: 1410, rotation: 90, fontSize: 24, lineWidth: 3 }],
   ['U3',  { x: 760, y: 1180, rotation: 0, fontSize: 30, lineWidth: 4 }],
   ['U4',  { x: 918, y: 1578, rotation: 90, fontSize: 20, lineWidth: 2 }],
-  ['U5',  { x: 1159.73, y: 1676, rotation: 0, fontSize: 30, lineWidth: 4 }],
+  ['U5',  { x: 520, y: 1715, rotation: 0, fontSize: 30, lineWidth: 4 }],
+  ['L1',  { x: 1195, y: 1715, rotation: 0, fontSize: 26, lineWidth: 3 }],
+  ['D13', { x: 850, y: 1785, rotation: 0, fontSize: 24, lineWidth: 3 }],
+  ['C15', { x: 60, y: 1765, rotation: 0, fontSize: 24, lineWidth: 3 }],
+  ['C16', { x: 270, y: 2142, rotation: 0, fontSize: 24, lineWidth: 3 }],
+  ['C17', { x: 1475, y: 1690, rotation: 0, fontSize: 24, lineWidth: 3 }],
   ['TP2', { x: 1583, y: 316, rotation: 0, fontSize: 45, lineWidth: 6 }]
 ];
 out.designators = [];
@@ -112,7 +117,7 @@ const labels = [
 
   // 测试点：TP1 5V / TP2 3V3 / TP3 地线（放在测试点左侧，避开右侧排针标注）
   ['5V', 1532, 381, 24, 4, 0, 'TP1 5V'],
-  ['3V3', 1532, 241, 24, 4, 0, 'TP2 3V3'],
+  ['3V3', 1500, 241, 24, 4, 0, 'TP2 3V3'],
   ['地线', 1532, 101, 24, 4, 0, 'TP3 地线'],
 
   // J_ESC：1 油门 / 2 电源 / 3 地线（竖排在排针与 Q9 之间）
@@ -121,7 +126,7 @@ const labels = [
   ['3地线', 1843, 1250.9, 20, 4, 90, 'J_ESC pin3 GND'],
 
   // J_RX2：1 油门 / 2 电源 / 3 地线（竖排在排针与 C2~C4 之间）
-  ['1油门', 1842, 1092.1, 20, 4, 90, 'J_RX2 pin1 油门'],
+  ['1油门', 1842, 1084.1, 20, 4, 90, 'J_RX2 pin1 油门'],
   ['2电源', 1842, 992.1, 20, 4, 90, 'J_RX2 pin2 电源'],
   ['3地线', 1842, 892.1, 20, 4, 90, 'J_RX2 pin3 地线'],
 
@@ -138,7 +143,9 @@ const labels = [
 
   // 电解电容正极 +（放在电容上方、靠近 pin1）
   ['+', 932, 303, 24, 4, 0, 'C1 正极（pin1）'],
-  ['+', 1291, 303, 24, 4, 0, 'C5 正极（pin1）']
+  ['+', 1291, 303, 24, 4, 0, 'C5 正极（pin1）'],
+  ['+', 88, 2142, 24, 4, 0, 'C16 正极（pin1）'],
+  ['+', 1560, 2002, 24, 4, 0, 'C17 正极（pin1）']
 ];
 
 for (const [text, x, y, size, lw, rot, note] of labels) {

@@ -472,3 +472,18 @@ CLI 的 PCB API 是最大不确定项。若 PCB 自动布线接口能力不足�
 - **结果**：原理图 4 页 ERC 0 错误/0 警告；PCB 84 个器件、239 焊盘、1270 段走线（顶层 849 / 底层 421）、139 个过孔（12/24mil），底层整板 GND 覆铜，最终 DRC `passed`（0 违规、0 未连通）；原理图/PCB 网表 56 网络 / 231 引脚逐引脚一致；天线禁布区无铜进入；丝印与焊盘/过孔/位号/文字/出板重叠 0。制造文件已重新导出到 `hardware/fabrication/`，证据在 `hardware/evidence_v3/`，工程为 `hardware/light-control-v3.eprj3/`（v2 保留在 `hardware/light-control.eprj3/`）。
 - **与 v2 的偏差/取舍**：C1 由 470µF 降到 220µF（贴片 6.3mm 体积限制）；测试点 6→3；安装孔 4×M3→2×M2.5；外部灯电源端子/跳线取消（LED 改吃电调 BEC）；单路 1~2A 下 AO3400A 用 SOT-23（漏极铺铜散热），如需 2~3A 连续可换 SO-8。选料时 AO4407A/C3019374、RYHV16V470UF6*7、CC1210X5R10V107MN 会触发 `ATTRMATCHCODE` 警告，已换为 AO4407A_C3011194、RVT220UF16V67RV0015、C1210X5R107M100NT。
 - **经验**：删除并重建原理图页后需同步 PCB 的 `Channel ID`（否则 DRC 报 `Import Changes | Netlist Error`）；导出 PDF 卡死时重启客户端单独导出。详见 `.agents/EXPERIENCE.md`。
+
+## 2026-12-30 U5 电源模块改为 LM2596T 降压模块
+
+- **背景**：电调 BEC 默认 >7.4V；U5 原为外置 TPS63070 升降压模块接口（4P 2.54 排针，不集成在 PCB 上）。
+- **改动**：POWER 页 U5 的 `Value` 由 `TPS63070_5V_1A_MODULE` 改为 `LM2596T_5V_BUCK_MODULE`，POWER 页说明文字改为 LM2596T 引脚与 5.0V 调压要求；PCB 仅同步 U5 的 `Value` 属性，封装、布局、走线、网络均不变。
+- **接线/参数**：`U5-1=IN+(V_BEC_LOGIC)`、`U5-2=IN-(GND)`、`U5-3=OUT+(5V_U5)`、`U5-4=OUT-(GND)`，经 4 根杜邦线接外置模块；LM2596T 输出 5V 需输入 ≥6.5V，BEC >7.4V 满足；输入上限受 D10 9.1V TVS 限制（建议 ≤9V）；可调款模块接入前必须先调到 5.0V 并复测。
+- **复验**：4 页 ERC 0 错误/0 警告；PCB DRC `passed`（0 违规）；网表 56 网络 / 231 引脚逐引脚差异 0；重新导出 BOM、网表、原理图 PDF（2026-12-30）与 PCB 制造文件/PDF。
+
+## 2026-12-30 U5 改为板载 LM2596T-5.0 电路（去掉排针，目标全部器件在同一块板）
+
+- **用户确认**：板上集成 LM2596T 电路（不用成品模块）、允许板框适当加大、选固定 5V 版本 LM2596T-5.0。
+- **原理图**：删除 POWER 页旧 U5 SIP4 排针及 4 条 wire/net label；新增 U5=LM2596T-5.0/NOPB（TI，C9714，TO-220-5，1=VIN→V_BEC_LOGIC、2=OUTPUT→U5_SW、3=GND、4=FB→5V_U5、5=ON/OFF→GND）、L1=AGA1040330MTB 33µH/5.5A（U5_SW→5V_U5）、D13=SS56（K=U5_SW、A=GND）、C15=100nF 输入去耦、C16=220µF/16V 输入、C17=220µF/16V 输出；原 C9/C2/C3/C4 保持不变。迁移脚本 `14_onboard_lm2596_sch.js`，生成器 `gen_schematic_js.py` 同步更新。
+- **PCB**：`importChanges` 同步后清除旧走线/过孔/铺铜/板框/孔/禁布区，板框由 1968×1732 加高到 **1968×2205mil（50×56mm）**；原 84 器件位置不变，顶部新增电源区 C16(204,2000)、C15(204,1775)、U5(513.2,1963)、D13(869.5,1963,270°)、L1(1230.5,1963)、C17(1687.5,1860)；安装孔改 (108,93)/(1860,2112)；自动布线后 1458 段走线（顶层 976/底层 482）、147 过孔；新增 U5_SW 归入 POWER_30；GND 铺铜区域更新到 y 20～2185；脚本 `15_pcb_onboard_layout.js`、更新 `06a_start_route.js`/`07_pour_drc.js`/`08b_geometry_check.js`/`11_silkscreen.js`/`11b_silkscreen_check.js`。
+- **天线禁布区**：V_BEC 60mil 主干经禁布区右下角外侧，原外扩矩形近似检查会误报；`08b_geometry_check.js` 改为线段到矩形精确距离校验（铜边距 8.39mil > 0，实际无铜进入）。
+- **复验**：4 页 ERC 0/0；PCB DRC `passed` 0 违规 0 未连通；网表 **57 网络 / 242 引脚 / 89 器件** 逐引脚差异 0；**89 器件 / 250 焊盘 / 1458 走线 / 147 过孔**；丝印 55 条，重叠 0；制造文件全部重导（Gerber、BOM、坐标、STEP、网表、原理图/PCB PDF），PDF 导出卡死时重启客户端重导成功。

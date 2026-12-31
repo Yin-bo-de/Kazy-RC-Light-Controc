@@ -53,3 +53,15 @@
 - 现象：`importChanges` 能删除器件并更新焊盘网络，但 PCB 上旧网络的走线/过孔和旧网络对象仍保留（仍显示 58 网络/旧走线），直接 DRC 会残留；重新自动布线后过孔位置变化，原丝印 `3V3`/`3地线`/`2大灯`/`2电源 3地线` 被新过孔压住。
 - 结论/做法：改网表后清空全部 lines/vias/pours 再跑 `startAutoRouting` + `07_pour_drc`；布线后用 `11b_silkscreen_check.js` 重新检查文字与焊盘/过孔/位号/其他文字重叠，按新过孔位置微调丝印（必要时缩小字号到 20mil）。
 - 验证：`hardware/evidence_v3/12_remove_led_pwr.json`、`07_pour_drc.json`、`11b_silkscreen_check.json`（重叠 0）、`netlist_compare.json`（56 网络/231 引脚）。
+
+### EXP-20261230-01 用 CLI API 改 PCB 器件 Value 必须显式带供应商字段，否则 DRC 报 Import Changes | Netlist Error
+- 模块/场景：LCEDA Pro 4.1.128，仅改 U5 模块型号：`sch_SourcePrimitiveComponent.update` 改 schematic Value，`pcb_PrimitiveComponent.modify(pid,{otherProperty:{Value}})` 同步 PCB 属性。
+- 现象：PCB `Supplier Part` 被清空（supplierId 变 `""`），逐引脚网表其实一致但 `pcb_Drc.check` 报 1 条 `Import Changes | Netlist Error`；另外 `sch_...update` 的 `properties` 是整表覆盖，会把 get() 解析出的继承属性全部落成显式 ATTR（功能不变）。
+- 结论/做法：`pcb_PrimitiveComponent.modify` 同时传入 `supplier/supplierId/manufacturer/manufacturerId/name/uniqueId`（本次 `supplierId='C9900010184'`），改完重跑 `08_verify_pcb.js` 验证 DRC passed 且网表 U5 的 Supplier Part 非空；脚本见 `hardware/scripts/v3/13_u5_lm2596.js`。
+- 验证：`hardware/evidence_v3/08_verify_pcb.json`、`10_workspace_verify.json`（DRC passed 0/0）、`netlist_compare.json`（56 网络/231 引脚差异 0）。
+
+### EXP-20261230-02 多次 close/open 后 PCB 文档 `waitForDocumentReady=false` 时重启客户端；禁布区用精确几何校验
+- 模块/场景：v3 板上化改版，`dmt_EditorControl.openDocument(pcbUuid)` 在旧 session 反复 open/close 后一直返回 false（`pcb_PrimitiveComponent.getAll()` 拿不到器件，`importChanges` 也因此失败）；另自动布线 V_BEC 60mil 贴天线禁布区右下角外侧时，把矩形按半线宽外扩再做 Liang-Barsky 的近似检查会误报。
+- 现象/结论：`LCEDA-Pro stop` → `open -na "/Applications/嘉立创EDA(专业版).app"` → 重新 `open --path` 后 PCB 正常打开（工程已保存，无数据丢失）；禁布区校验改为线段中心线到矩形精确距离（含角点）减半线宽，本次最小铜边距 8.39mil，0 命中；`importChanges` 后旧走线/过孔/铺铜必须清空重布。
+- 附带：`pcb_PrimitiveComponent.modify` 改坐标/旋转后新增器件要同时核对焊盘网络（脚本 `15_pcb_onboard_layout.js`、`14_onboard_lm2596_sch.js`）；`09_pcb_export` 与 `09b_pcb_pdf` 分开 invoke，PDF 卡住重启客户端后重导。
+- 验证：`hardware/evidence_v3/07_pour_drc.json`、`08_verify_pcb.json`、`08b_geometry_check.json`（keepoutHits 0 / minClearance 8.39）、`10_workspace_verify.json`、`netlist_compare.json`（57 网络/242 引脚/89 器件）。

@@ -127,13 +127,13 @@
 
 <header>
   <h1>攀爬车灯控板 v3 · 淘宝采购清单</h1>
-  <p class="sub">依据 <code>hardware/fabrication/light-control-bom.csv</code> 与 <code>docs/hardware/bom.md</code>（v3 50×44mm 贴片版）整理 · 2026-12-28</p>
+  <p class="sub">依据 <code>hardware/fabrication/light-control-bom.csv</code> 与 <code>docs/hardware/bom.md</code>（v3 50×56mm 板上 LM2596T 版）整理 · 2026-12-30</p>
 </header>
 
 <div class="cards">
-  <div class="card"><div class="k">BOM 器件种类</div><div class="v">25 <small>类（按位号归并）</small></div></div>
-  <div class="card"><div class="k">板载器件总数</div><div class="v">84 <small>个（PCB）</small></div></div>
-  <div class="card"><div class="k">另需配套模块</div><div class="v">2 <small>个</small></div></div>
+  <div class="card"><div class="k">BOM 器件种类</div><div class="v">28 <small>类（按位号归并）</small></div></div>
+  <div class="card"><div class="k">板载器件总数</div><div class="v">89 <small>个（PCB）</small></div></div>
+  <div class="card"><div class="k">另需配套模块</div><div class="v">1 <small>个（仅 U1 主控模块）</small></div></div>
   <div class="card"><div class="k">建议备件</div><div class="v">+50% <small>易损/小件</small></div></div>
 </div>
 
@@ -183,7 +183,7 @@
 
 <!-- 逻辑 IC -->
 <section class="group">
-  <h2>二、逻辑 IC <span>2 类 · 贴片 SOIC</span></h2>
+  <h2>二、逻辑 IC 与电源 IC <span>3 类</span></h2>
   <table>
     <thead>
       <tr>
@@ -215,13 +215,22 @@
         <td><span class="kw">CD74HC4050M SOP16</span></td>
         <td class="hide-sm note">5 路 PWM 电平转换；封装 SOP-16/宽体 3.9mm</td>
       </tr>
+      <tr data-id="u5ic">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">U5</td>
+        <td>LM2596T-5.0/NOPB 固定 5V 降压 IC<br><span class="spec">3A，TO-220-5 直插，TI（C9714）</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">2</td>
+        <td><span class="kw">LM2596T-5.0 TO-220 固定5V</span></td>
+        <td class="hide-sm note">必须选 <b>固定 5V 的 LM2596T-5.0</b>（TO-220-5 直插）；不要买成可调版/TO-263 贴片；板载降压不再用外置模块</td>
+      </tr>
     </tbody>
   </table>
 </section>
 
 <!-- 功率器件 -->
 <section class="group">
-  <h2>三、MOS 管与二极管 <span>6 类</span></h2>
+  <h2>三、MOS 管、二极管与功率电感 <span>8 类</span></h2>
   <table>
     <thead>
       <tr>
@@ -288,6 +297,24 @@
         <td class="qty">5～10</td>
         <td><span class="kw">BZX84C12 SOT-23 贴片</span></td>
         <td class="hide-sm note">Q9 栅源 12V 钳位</td>
+      </tr>
+      <tr data-id="d13">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">D13</td>
+        <td>SS56 肖特基二极管<br><span class="spec">5A/60V，SMB（C9900018665）</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">5</td>
+        <td><span class="kw">SS56 SMB 贴片 肖特基</span></td>
+        <td class="hide-sm note">LM2596T 续流二极管（K 接 U5_SW、A 接 GND）</td>
+      </tr>
+      <tr data-id="l1">
+        <td class="check"><input type="checkbox"></td>
+        <td class="ref">L1</td>
+        <td>33µH 5.5A 贴片功率电感<br><span class="spec">AGA1040330MTB，Isat 5.7A，11.6×10.1mm（C54570617）</span></td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">2</td>
+        <td><span class="kw">33uH 5.5A 贴片功率电感 磁胶屏蔽 10×10</span></td>
+        <td class="hide-sm note">LM2596T 储能电感，必须饱和电流 ≥3A、33µH；不要买小尺寸信号电感</td>
       </tr>
     </tbody>
   </table>
@@ -405,12 +432,12 @@
     <tbody>
       <tr data-id="c1">
         <td class="check"><input type="checkbox"></td>
-        <td class="ref">C1</td>
+        <td class="ref">C1, C16, C17</td>
         <td>220µF/16V 贴片电解<br><span class="spec">φ6.3×7.7mm</span></td>
-        <td class="qty"><b>1</b></td>
-        <td class="qty">3～5</td>
+        <td class="qty"><b>3</b></td>
+        <td class="qty">5～8</td>
         <td><span class="kw">贴片电解电容 220uF 16V 6.3*7.7</span></td>
-        <td class="hide-sm note">BEC 入口储能；<span class="warn">注意直径 6.3mm</span>，别买成 8×10</td>
+        <td class="hide-sm note">C1=BEC 入口储能、C16=LM2596T 输入、C17=5V 输出；<span class="warn">注意直径 6.3mm</span>，别买成 8×10</td>
       </tr>
       <tr data-id="c234">
         <td class="check"><input type="checkbox"></td>
@@ -432,12 +459,12 @@
       </tr>
       <tr data-id="c6c9">
         <td class="check"><input type="checkbox"></td>
-        <td class="ref">C6～C9</td>
+        <td class="ref">C6～C9, C15</td>
         <td>100nF 50V X7R 0805</td>
-        <td class="qty"><b>4</b></td>
+        <td class="qty"><b>5</b></td>
         <td class="qty">20～50</td>
         <td><span class="kw">0805 贴片电容 100nF 50V X7R</span></td>
-        <td class="hide-sm note">IC 去耦；104 电容</td>
+        <td class="hide-sm note">IC 去耦 + C9 5V 去耦 + C15 LM2596T 输入去耦；104 电容</td>
       </tr>
       <tr data-id="c10c14">
         <td class="check"><input type="checkbox"></td>
@@ -479,12 +506,12 @@
       </tr>
       <tr data-id="j4p">
         <td class="check"><input type="checkbox"></td>
-        <td class="ref">J_RX_SIG, U5</td>
+        <td class="ref">J_RX_SIG</td>
         <td>1×4P 2.54mm 单排直针<br><span class="spec">HDR-TH_4P-P2.54-V-M</span></td>
-        <td class="qty"><b>2</b></td>
-        <td class="qty">3～5 只<br>或 1 条 40P</td>
+        <td class="qty"><b>1</b></td>
+        <td class="qty">2～3 只<br>或 1 条 40P</td>
         <td><span class="kw">2.54mm 排针 1x4P 直针</span></td>
-        <td class="hide-sm note">J_RX_SIG 接收机信号；U5 是电源模块插座接口</td>
+        <td class="hide-sm note">J_RX_SIG 接收机信号；U5 已改为板载 LM2596T-5.0，不再用 1×4 排针</td>
       </tr>
       <tr data-id="j2p">
         <td class="check"><input type="checkbox"></td>
@@ -510,31 +537,8 @@
 
 <!-- 配套模块 -->
 <section class="group module">
-  <h2>八、配套模块（不在 BOM 器件里，但必须买） <span>1 类</span></h2>
-  <table>
-    <thead>
-      <tr>
-        <th class="check">购</th>
-        <th>位号</th>
-        <th>规格</th>
-        <th class="qty">用量</th>
-        <th class="qty">建议买</th>
-        <th>淘宝搜索关键词</th>
-        <th class="hide-sm">备注</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr data-id="u5mod">
-        <td class="check"><input type="checkbox"></td>
-        <td class="ref">U5 模块</td>
-        <td>TPS63070 5V 升降压模块<br><span class="spec">输出 5V 1A 左右，4 脚接口</span></td>
-        <td class="qty"><b>1</b></td>
-        <td class="qty">1～2</td>
-        <td><span class="kw">TPS63070 5V 升降压模块</span></td>
-        <td class="hide-sm note">必须选 <b>1×4 单排 2.54mm 排针</b>、顺序 1=VIN 2=GND 3=VOUT 4=GND 的版本；<span class="warn">两侧出针（VIN/GND 一边、VOUT/GND 另一边）或带 EN/PS/ADJ 焊盘的款插不上</span></td>
-      </tr>
-    </tbody>
-  </table>
+  <h2>八、配套模块 <span>仅 U1 主控</span></h2>
+  <p style="margin:6px 0 0">U1 仍为外置 ESP32-C3 SuperMini 模块（见第一部分，插在 J1/J2 排母上）；<b>U5 已改为板载 LM2596T-5.0 固定 5V 降压电路</b>（U5 + L1 + D13 + C15/C16/C17 全部焊在主板上），不再需要单独购买/外接 LM2596T 成品模块，也无需 4 根杜邦线或调压电位器。</p>
 </section>
 
 <div class="tips">
@@ -542,11 +546,11 @@
   <ul>
     <li><b>排针/排母合并买：</b>2.54mm 单排直针 40P 买 1～2 条（1×2 / 1×3 / 1×4 都能自己掰），1×8 排母 40P 买 1 条，比按只买省运费。</li>
     <li><b>贴片小件：</b>0805 电阻、0805 电容、AO3400A、SOT-23 这些小件淘宝通常 10 只/包或 50 只/包起卖，按「建议买」列拍即可；电阻电容也可直接搜「0805 电阻电容样品本」一次配齐。</li>
-    <li><b>电解电容尺寸：</b>C1、C5 必须 φ6.3×7.7mm 贴片电解（焊盘是 BD6.3），买 8×10 会放不下。正极是 pin1，丝印有 +。</li>
-    <li><b>IC 封装：</b>U2/U3 要 74HC14<b>D</b>（SOIC-14）、U4 要 CD74HC4050<b>M</b>（SOIC-16），不要买成 DIP 直插。</li>
-    <li><b>U1 与 U5：</b>U1 是 ESP32-C3 SuperMini 模块，J1/J2 排母焊在板上、模块插上去；U5 是 4P 排针，TPS63070 模块插上去。这两处模块不焊死，方便更换。</li>
+    <li><b>电解电容尺寸：</b>C1、C5、C16、C17 必须 φ6.3×7.7mm 贴片电解（焊盘是 BD6.3），买 8×10 会放不下。正极是 pin1，丝印有 +。</li>
+    <li><b>IC 封装：</b>U2/U3 要 74HC14<b>D</b>（SOIC-14）、U4 要 CD74HC4050<b>M</b>（SOIC-16），不要买成 DIP 直插；U5 要 LM2596T-<b>5.0</b> 固定 5V 版、TO-220-5 直插（TI C9714），不要买成可调版 LM2596T-ADJ 或 TO-263 贴片。</li>
+    <li><b>U1 与 U5：</b>U1 是 ESP32-C3 SuperMini 模块，J1/J2 排母焊在板上、模块插上去；U5 已改为<b>板载 LM2596T-5.0 降压电路</b>（U5 + L1 33µH + D13 SS56 + C15/C16/C17 全焊在板上），不再用 U5 排针/外接模块/杜邦线，也不需要调压。</li>
     <li><b>安装孔：</b>H1/H2 是 PCB 上的 2×M2.5 非金属化孔，不用买器件；如需固定，另配 M2.5 螺丝+螺母。</li>
-    <li><b>工具辅料（按需）：</b>贴片焊接建议备 0.8mm 焊锡丝、助焊剂/焊油、镊子、吸锡带；若用锡膏+热风枪更省事。PCB 打板在嘉立创单独下单（50×44mm，1.6mm 板厚）。</li>
+    <li><b>工具辅料（按需）：</b>贴片焊接建议备 0.8mm 焊锡丝、助焊剂/焊油、镊子、吸锡带；若用锡膏+热风枪更省事。PCB 打板在嘉立创单独下单（50×56mm，1.6mm 板厚）。</li>
   </ul>
 </div>
 
