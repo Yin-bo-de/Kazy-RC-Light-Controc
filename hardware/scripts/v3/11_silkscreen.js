@@ -40,12 +40,12 @@ const designatorMoves = [
   ['Q9',  { x: 1839, y: 1410, rotation: 90, fontSize: 24, lineWidth: 3 }],
   ['U3',  { x: 760, y: 1180, rotation: 0, fontSize: 30, lineWidth: 4 }],
   ['U4',  { x: 918, y: 1578, rotation: 90, fontSize: 20, lineWidth: 2 }],
-  ['U5',  { x: 520, y: 1715, rotation: 0, fontSize: 30, lineWidth: 4 }],
+  ['U5',  { x: 535, y: 1865, rotation: 0, fontSize: 30, lineWidth: 4 }],
   ['L1',  { x: 1195, y: 1715, rotation: 0, fontSize: 26, lineWidth: 3 }],
-  ['D13', { x: 850, y: 1785, rotation: 0, fontSize: 24, lineWidth: 3 }],
+  ['D13', { x: 858, y: 1720, rotation: 0, fontSize: 24, lineWidth: 3 }],
   ['C15', { x: 60, y: 1765, rotation: 0, fontSize: 24, lineWidth: 3 }],
-  ['C16', { x: 270, y: 2142, rotation: 0, fontSize: 24, lineWidth: 3 }],
-  ['C17', { x: 1475, y: 1690, rotation: 0, fontSize: 24, lineWidth: 3 }],
+  ['C16', { x: 270, y: 2170, rotation: 0, fontSize: 24, lineWidth: 3 }],
+  ['C17', { x: 1595, y: 1848, rotation: 0, fontSize: 24, lineWidth: 3 }],
   ['TP2', { x: 1583, y: 316, rotation: 0, fontSize: 45, lineWidth: 6 }]
 ];
 out.designators = [];
@@ -74,7 +74,7 @@ try {
 // [text, x, y, fontSize, lineWidth, rotation, note]
 const labels = [
   // 板名（U3 上方空白区）
-  ['攀爬车灯控板V3', 630, 1660, 26, 4, 0, '板名'],
+  ['攀爬车灯控板V3', 646, 1660, 26, 4, 0, '板名'],
   // 供电说明（F2 上方、J_OUT1 下方空隙）
   ['灯电源取电调BEC', 250, 270, 18, 3, 0, '灯电源取电调BEC（J_ESC pin2 供电）'],
 
@@ -127,25 +127,25 @@ const labels = [
 
   // J_RX2：1 油门 / 2 电源 / 3 地线（竖排在排针与 C2~C4 之间）
   ['1油门', 1842, 1084.1, 20, 4, 90, 'J_RX2 pin1 油门'],
-  ['2电源', 1842, 992.1, 20, 4, 90, 'J_RX2 pin2 电源'],
+  ['2电源', 1854, 992.1, 20, 4, 90, 'J_RX2 pin2 电源'],
   ['3地线', 1842, 892.1, 20, 4, 90, 'J_RX2 pin3 地线'],
 
   // J_SERVO：1 转向 / 2 电源 / 3 地线（横排在 D1 与排针之间）
-  ['1转向', 1712, 747.8, 26, 4, 0, 'J_SERVO pin1 转向直通'],
+  ['1转向', 1700, 747.8, 26, 4, 0, 'J_SERVO pin1 转向直通'],
   ['2电源', 1712, 647.8, 26, 4, 0, 'J_SERVO pin2 BEC'],
-  ['3地线', 1712, 547.8, 26, 4, 0, 'J_SERVO pin3 GND'],
+  ['3地线', 1700, 547.8, 26, 4, 0, 'J_SERVO pin3 GND'],
 
   // J_RX_SIG：1 转向 / 2 大灯 / 3 双闪 / 4 DIY（横排在 TP 与排针之间）
   ['1转向', 1762, 375.75, 26, 4, 0, 'J_RX_SIG pin1 CH1 转向'],
   ['2大灯', 1762, 275.75, 26, 4, 0, 'J_RX_SIG pin2 AUX1 大灯模式'],
-  ['3双闪', 1762, 175.75, 26, 4, 0, 'J_RX_SIG pin3 AUX2 双闪'],
+  ['3双闪', 1762, 164.75, 26, 4, 0, 'J_RX_SIG pin3 AUX2 双闪'],
   ['4DIY', 1762, 75.75, 26, 4, 0, 'J_RX_SIG pin4 AUX3 DIY'],
 
   // 电解电容正极 +（放在电容上方、靠近 pin1）
-  ['+', 932, 303, 24, 4, 0, 'C1 正极（pin1）'],
+  ['+', 932, 317, 24, 4, 0, 'C1 正极（pin1）'],
   ['+', 1291, 303, 24, 4, 0, 'C5 正极（pin1）'],
-  ['+', 88, 2142, 24, 4, 0, 'C16 正极（pin1）'],
-  ['+', 1560, 2002, 24, 4, 0, 'C17 正极（pin1）']
+  ['+', 88, 2168, 24, 4, 0, 'C16 正极（pin1）'],
+  ['+', 1650, 2168, 24, 4, 0, 'C17 正极（pin1）']
 ];
 
 for (const [text, x, y, size, lw, rot, note] of labels) {

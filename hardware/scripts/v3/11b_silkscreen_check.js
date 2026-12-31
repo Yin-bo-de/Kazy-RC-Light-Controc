@@ -95,10 +95,10 @@ for (let i = 0; i < strItems.length; i++) {
     if (intersect(strItems[i].bbox, strItems[j].bbox)) out.overlaps.text.push({ a: strItems[i].text, b: strItems[j].text, boxA: strItems[i].bbox, boxB: strItems[j].bbox });
   }
 }
-// 出板检查（板框 1968x2205，50×56mm）
+// 出板检查（板框 1968x2362，50×60mm）
 for (const s of strItems) {
   const b = s.bbox;
-  if (b.x1 < 0 || b.y1 < 0 || b.x2 > 1968 || b.y2 > 2205) out.overlaps.edge.push({ text: s.text, id: s.id, bbox: b });
+  if (b.x1 < 0 || b.y1 < 0 || b.x2 > 1968 || b.y2 > 2362) out.overlaps.edge.push({ text: s.text, id: s.id, bbox: b });
 }
 out.summary = {
   string_count: strItems.length,

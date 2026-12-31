@@ -127,7 +127,7 @@
 
 <header>
   <h1>攀爬车灯控板 v3 · 淘宝采购清单</h1>
-  <p class="sub">依据 <code>hardware/fabrication/light-control-bom.csv</code> 与 <code>docs/hardware/bom.md</code>（v3 50×56mm 板上 LM2596T 版）整理 · 2026-12-30</p>
+  <p class="sub">依据 <code>hardware/fabrication/light-control-bom.csv</code> 与 <code>docs/hardware/bom.md</code>（v3 50×60mm 板上 LM2596T 直插版）整理 · 2026-12-31</p>
 </header>
 
 <div class="cards">
@@ -218,11 +218,11 @@
       <tr data-id="u5ic">
         <td class="check"><input type="checkbox"></td>
         <td class="ref">U5</td>
-        <td>LM2596T-5.0/NOPB 固定 5V 降压 IC<br><span class="spec">3A，TO-220-5 直插，TI（C9714）</span></td>
+        <td>LM2596T-5.0 固定 5V 降压 IC<br><span class="spec">3A，TO-220-5L 直排 5 脚直插，HTC（C126046）</span></td>
         <td class="qty"><b>1</b></td>
         <td class="qty">2</td>
-        <td><span class="kw">LM2596T-5.0 TO-220 固定5V</span></td>
-        <td class="hide-sm note">必须选 <b>固定 5V 的 LM2596T-5.0</b>（TO-220-5 直插）；不要买成可调版/TO-263 贴片；板载降压不再用外置模块</td>
+        <td><span class="kw">LM2596T-5.0 TO-220-5L 直排5脚 固定5V</span></td>
+        <td class="hide-sm note">必须选 <b>固定 5V 的 LM2596T-5.0</b>、<b>TO-220-5L 直排 5 脚</b>（5 个焊盘一字排开）；不要买成错位两排引脚的 TI NOPB 版、可调版或 TO-263 贴片；板载降压不再用外置模块</td>
       </tr>
     </tbody>
   </table>
@@ -301,20 +301,20 @@
       <tr data-id="d13">
         <td class="check"><input type="checkbox"></td>
         <td class="ref">D13</td>
-        <td>SS56 肖特基二极管<br><span class="spec">5A/60V，SMB（C9900018665）</span></td>
+        <td>SB560 肖特基二极管（直插）<br><span class="spec">5A/60V，DO-201AD，Vf 590mV@5A，SMC（C139684）</span></td>
         <td class="qty"><b>1</b></td>
-        <td class="qty">5</td>
-        <td><span class="kw">SS56 SMB 贴片 肖特基</span></td>
-        <td class="hide-sm note">LM2596T 续流二极管（K 接 U5_SW、A 接 GND）</td>
+        <td class="qty">3～5</td>
+        <td><span class="kw">SB560 DO-201AD 直插 肖特基 5A 60V</span></td>
+        <td class="hide-sm note">LM2596T 续流二极管（直插轴向，色环端 K 接 U5_SW、另一端 A 接 GND）；也可用 1N5822/SR560 替代；<b>不要买成 SS56 贴片 SMB</b></td>
       </tr>
       <tr data-id="l1">
         <td class="check"><input type="checkbox"></td>
         <td class="ref">L1</td>
-        <td>33µH 5.5A 贴片功率电感<br><span class="spec">AGA1040330MTB，Isat 5.7A，11.6×10.1mm（C54570617）</span></td>
+        <td>47µH 2.3A 直插工字电感<br><span class="spec">SL1010T-470K-N，φ11.5mm，脚距 5mm，Chilisin 奇力新（C280652）</span></td>
         <td class="qty"><b>1</b></td>
         <td class="qty">2</td>
-        <td><span class="kw">33uH 5.5A 贴片功率电感 磁胶屏蔽 10×10</span></td>
-        <td class="hide-sm note">LM2596T 储能电感，必须饱和电流 ≥3A、33µH；不要买小尺寸信号电感</td>
+        <td><span class="kw">SL1010T-470K-N 47uH 直插 工字电感 2.3A</span></td>
+        <td class="hide-sm note">LM2596T 储能电感（直插 47µH，额定 2.3A）；当前逻辑负载约 0.5A 余量足够；不要买成色环小电感或贴片电感</td>
       </tr>
     </tbody>
   </table>
@@ -547,10 +547,11 @@
     <li><b>排针/排母合并买：</b>2.54mm 单排直针 40P 买 1～2 条（1×2 / 1×3 / 1×4 都能自己掰），1×8 排母 40P 买 1 条，比按只买省运费。</li>
     <li><b>贴片小件：</b>0805 电阻、0805 电容、AO3400A、SOT-23 这些小件淘宝通常 10 只/包或 50 只/包起卖，按「建议买」列拍即可；电阻电容也可直接搜「0805 电阻电容样品本」一次配齐。</li>
     <li><b>电解电容尺寸：</b>C1、C5、C16、C17 必须 φ6.3×7.7mm 贴片电解（焊盘是 BD6.3），买 8×10 会放不下。正极是 pin1，丝印有 +。</li>
-    <li><b>IC 封装：</b>U2/U3 要 74HC14<b>D</b>（SOIC-14）、U4 要 CD74HC4050<b>M</b>（SOIC-16），不要买成 DIP 直插；U5 要 LM2596T-<b>5.0</b> 固定 5V 版、TO-220-5 直插（TI C9714），不要买成可调版 LM2596T-ADJ 或 TO-263 贴片。</li>
-    <li><b>U1 与 U5：</b>U1 是 ESP32-C3 SuperMini 模块，J1/J2 排母焊在板上、模块插上去；U5 已改为<b>板载 LM2596T-5.0 降压电路</b>（U5 + L1 33µH + D13 SS56 + C15/C16/C17 全焊在板上），不再用 U5 排针/外接模块/杜邦线，也不需要调压。</li>
+    <li><b>IC 封装：</b>U2/U3 要 74HC14<b>D</b>（SOIC-14）、U4 要 CD74HC4050<b>M</b>（SOIC-16），不要买成 DIP 直插；U5 要 LM2596T-<b>5.0</b> 固定 5V 版、TO-220-5L 直排 5 脚（HTC C126046），不要买成错位两排引脚的 TI NOPB 版、可调版 LM2596T-ADJ 或 TO-263 贴片。</li>
+    <li><b>U1 与 U5：</b>U1 是 ESP32-C3 SuperMini 模块，J1/J2 排母焊在板上、模块插上去；U5 已改为<b>板载 LM2596T-5.0 降压电路</b>（U5 直排 5 脚 + L1 47µH 直插工字电感 + D13 SB560 直插 + C15/C16/C17 全焊在板上），不再用 U5 排针/外接模块/杜邦线，也不需要调压。</li>
+    <li><b>直插器件：</b>L1（SL1010T-470K-N，φ11.5mm 工字电感）和 D13（SB560，DO-201AD 轴向）都是直插，注意高度和极性；D13 色环端是阴极 K，接 U5_SW。</li>
     <li><b>安装孔：</b>H1/H2 是 PCB 上的 2×M2.5 非金属化孔，不用买器件；如需固定，另配 M2.5 螺丝+螺母。</li>
-    <li><b>工具辅料（按需）：</b>贴片焊接建议备 0.8mm 焊锡丝、助焊剂/焊油、镊子、吸锡带；若用锡膏+热风枪更省事。PCB 打板在嘉立创单独下单（50×56mm，1.6mm 板厚）。</li>
+    <li><b>工具辅料（按需）：</b>贴片焊接建议备 0.8mm 焊锡丝、助焊剂/焊油、镊子、吸锡带；若用锡膏+热风枪更省事。PCB 打板在嘉立创单独下单（50×60mm，1.6mm 板厚）。</li>
   </ul>
 </div>
 

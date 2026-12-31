@@ -1,6 +1,6 @@
 {
- "note": "v3 50×56mm 板上 LM2596T 版丝印/复验汇总（2026-12-30）",
- "changes": "去掉 U5 外置模块排针，改为板载 LM2596T-5.0 固定 5V 降压电路；新增 U5/L1/D13/C15/C16/C17，板框 50×44→50×56mm，84→89 器件",
+ "note": "v3 50×60mm 板上 LM2596T 版（U5 直排 5 脚 + L1 47uH 直插 + D13 SB560 直插），2026-12-31",
+ "changes": "L1 改 SL1010T-470K-N 47uH 直插工字电感；D13 改 SB560 直插 DO-201AD；U5 直排 TO-220-5L；板框 50×56→50×60mm 重排顶部电源区",
  "netlist_vs_schematic": "identical (57 nets / 242 pins, 89 components)",
  "string_count": 55,
  "designator_moves": {
@@ -124,8 +124,8 @@
    "rotation": 90
   },
   "U5": {
-   "x": 520,
-   "y": 1715,
+   "x": 535,
+   "y": 1865,
    "fontSize": 30,
    "lineWidth": 4,
    "rotation": 0
@@ -138,8 +138,8 @@
    "rotation": 0
   },
   "D13": {
-   "x": 850,
-   "y": 1785,
+   "x": 858,
+   "y": 1720,
    "fontSize": 24,
    "lineWidth": 3,
    "rotation": 0
@@ -153,14 +153,14 @@
   },
   "C16": {
    "x": 270,
-   "y": 2142,
+   "y": 2170,
    "fontSize": 24,
    "lineWidth": 3,
    "rotation": 0
   },
   "C17": {
-   "x": 1475,
-   "y": 1690,
+   "x": 1595,
+   "y": 1848,
    "fontSize": 24,
    "lineWidth": 3,
    "rotation": 0
@@ -184,8 +184,8 @@
   "failedItems": 0,
   "compCount": 89,
   "padCount": 250,
-  "lineCount": 1458,
-  "viaCount": 147
+  "lineCount": 1415,
+  "viaCount": 146
  },
  "erc": {
   "POWER": 0,
@@ -194,27 +194,27 @@
   "OUTPUT": 0
  },
  "routing": {
-  "U5_SW_30": 4,
-  "V_BEC_LOGIC_30": 28,
-  "5V_U5_30": 28,
-  "V_BEC_60": 37,
-  "V_LED_60": 26,
-  "lineCount": 1458,
-  "viaCount": 147
+  "U5_SW_30": 11,
+  "V_BEC_LOGIC_30": 18,
+  "5V_U5_30": 26,
+  "V_BEC_60": 53,
+  "V_LED_60": 27,
+  "lineCount": 1415,
+  "viaCount": 146
  },
  "geometry": {
   "lineBBox": [
-   94.4685,
-   56.05800000000001,
+   94.52799999999999,
+   48.112,
    1900,
-   2096.3
+   2290.2335
   ],
   "byLayer": {
-   "1": 976,
-   "2": 482
+   "1": 916,
+   "2": 499
   },
   "keepoutHits": 0,
-  "keepoutMinClearance": 8.39,
+  "keepoutMinClearance": 8.46,
   "keepouts": [
    {
     "layer": 12,
@@ -237,5 +237,5 @@
    }
   ]
  },
- "preview": "11_silkscreen_preview.png (PCB PDF page 5 / 0-based 4, scale 12, 1805×1982)"
+ "preview": "11_silkscreen_preview.png (PCB PDF page 5 / 0-based 4, scale 12, 1805×2118)"
 }

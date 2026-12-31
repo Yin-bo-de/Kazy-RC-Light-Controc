@@ -1001,212 +1001,6 @@ gge103
 ]
 [
 DESIGNATOR
-U5
-FOOTPRINT
-TO-220-5_L10.5-W15.5-P1.70-TL
-PARTTYPE
-LM2596T-5.0/NOPB
-DESCRIPTION
-功能类型:降压型;工作电压:4.5V~40V;输出电压:5V;输出电流:3A;输出类型:固定;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-LM2596T-5.0/NOPB
-PCB Layer
-Default
-Symbol
-LM2596T-5.0/NOPB
-Designator
-U5
-Channel ID
-
-Group ID
-
-Reuse Block
-
-Description
-功能类型:降压型;工作电压:4.5V~40V;输出电压:5V;输出电流:3A;输出类型:固定;
-Name
-LM2596T-5.0/NOPB
-Features
-过流保护
-Output Type
-固定
-Switch tube (built-in/external)
-内置
-Quiescent Current
-5mA
-Topology
-降压式
-Number of Outputs
-1
-Synchronous Rectifier
-否
-Operating Temperature
--40℃~+125℃@(TJ)
-Frequency - Switching
-150kHz
-Output Current
-3A
-Output Voltage
-5V
-Voltage - Supply
-4.5V~40V
-Function
-降压型
-3D Model Title
-TO-220-5_L10.2-W8.5-H14.9-P1.70
-Supplier
-LCSC
-Datasheet
-https://www.ti.com/cn/lit/ds/symlink/lm2596.pdf
-JLCPCB Part Class
-Extended Part
-Supplier Footprint
-TO-220-5
-Manufacturer Part
-LM2596T-5.0/NOPB
-Manufacturer
-TI(德州仪器)
-Supplier Part
-C9714
-LCSC Part Name
-降压型 3A 4.5V~40V
-Unique ID
-gge104
-
-*
-]
-[
-DESIGNATOR
-L1
-FOOTPRINT
-IND-SMD_L11.6-W10.1_CYA1040-33UH
-PARTTYPE
-AGA1040330MTB
-DESCRIPTION
-电感值:33uH;精度:±20%;额定电流:5.5A;饱和电流(Isat):5.7A;类型:磁胶屏蔽电感;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-AGA1040330MTB
-PCB Layer
-Default
-Symbol
-AGA1040330MTB
-Designator
-L1
-Channel ID
-
-Group ID
-
-Reuse Block
-
-Description
-电感值:33uH;精度:±20%;额定电流:5.5A;饱和电流(Isat):5.7A;类型:磁胶屏蔽电感;
-Name
-33uH
-Type
-磁胶屏蔽电感
-DC Resistance(DCR)
-78mΩ
-Current - Saturation(Isat)
-5.7A
-Current Rating
-5.5A
-Tolerance
-±20%
-Value
-33uH
-3D Model Title
-IND-SMD_L11.6-W10.1_CYA1040-33UH
-Supplier
-LCSC
-Datasheet
-https://item.szlcsc.com/datasheet/AGA1040330MTB/57953718.html
-JLCPCB Part Class
-Extended Part
-Supplier Footprint
-SMD,11x10mm
-Manufacturer Part
-AGA1040330MTB
-Manufacturer
-ABC(千如)
-Supplier Part
-C54570617
-LCSC Part Name
-屏蔽式SMD功率电感器；一体成型；合金材；大电流,车规，AEC-Q200
-Unique ID
-gge105
-
-*
-]
-[
-DESIGNATOR
-D13
-FOOTPRINT
-SMB_L4.3-W3.6-LS5.4-RD
-PARTTYPE
-SS56
-DESCRIPTION
-
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-SS56
-PCB Layer
-Default
-Symbol
-SS56_C9900018665
-Designator
-D13
-Channel ID
-
-Group ID
-
-Reuse Block
-
-Description
-
-Name
-SS56
-3D Model Title
-SMB_L4.3-W3.6-LS5.4-RD
-Supplier
-LCSC
-Datasheet
-
-JLCPCB Part Class
-Extended Part
-Supplier Footprint
-SMB
-Manufacturer Part
-SS56
-Manufacturer
-
-Supplier Part
-C9900018665
-LCSC Part Name
-SS56
-Unique ID
-gge106
-
-*
-]
-[
-DESIGNATOR
 C16
 FOOTPRINT
 CAP-SMD_BD6.3-L6.6-W6.6-FD
@@ -1418,6 +1212,224 @@ LCSC Part Name
 100nF ±10% 50V
 Unique ID
 gge109
+
+*
+]
+[
+DESIGNATOR
+U5
+FOOTPRINT
+TO-220-5L_L10.2-W4.5-P1.71-L
+PARTTYPE
+LM2596T-5.0_C126046
+DESCRIPTION
+功能类型:降压型;工作电压:40V;输出电压:5V;输出电流:3A;输出类型:固定;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+LM2596T-5.0_C126046
+PCB Layer
+Default
+Symbol
+LM2596T-5.0
+Designator
+U5
+Unique ID
+gge110
+LCSC Part Name
+降压型 3A 40V
+Supplier Part
+C126046
+Manufacturer
+HTC
+Manufacturer Part
+LM2596T-5.0
+Supplier Footprint
+TO-220-5L
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/LM2596T-5.0/137326.html
+Supplier
+LCSC
+3D Model Title
+TO-220-5_L10.2-W4.5-H14.9-P1.85
+Function
+降压型
+Voltage - Supply
+40V
+Output Voltage
+5V
+Output Current
+3A
+Frequency - Switching
+150kHz
+Operating Temperature
+-40℃~+125℃
+Synchronous Rectifier
+否
+Number of Outputs
+1
+Topology
+降压式
+Quiescent Current
+5mA
+Switch tube (built-in/external)
+内置
+Output Type
+固定
+Features
+过流保护
+Name
+LM2596T-5.0
+Description
+功能类型:降压型;工作电压:40V;输出电压:5V;输出电流:3A;输出类型:固定;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+D13
+FOOTPRINT
+DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD
+PARTTYPE
+SB560
+DESCRIPTION
+二极管配置:1个独立式;正向压降(Vf):590mV@5A;直流反向耐压(Vr):60V;整流电流:5A;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+SB560
+PCB Layer
+Default
+Symbol
+SB560
+Designator
+D13
+Unique ID
+gge112
+LCSC Part Name
+电压:60V 电流:5A
+Supplier Part
+C139684
+Manufacturer
+SMC(桑德斯)
+Manufacturer Part
+SB560
+Supplier Footprint
+DO-201AD
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/SB560/151009.html
+Supplier
+LCSC
+3D Model Title
+DO-201AD_D5.3-L8.4-P13.6
+Diode Configuration
+1个独立式
+Voltage - Forward(Vf@If)
+590mV@5A
+Voltage - DC Reverse(Vr)
+60V
+Current - Rectified
+5A
+Reverse Leakage Current (Ir)
+1mA@60V
+Operating Junction Temperature Range
+-55℃~+150℃
+Non-Repetitive Peak Forward Surge Current
+120A
+Name
+SB560
+Description
+二极管配置:1个独立式;正向压降(Vf):590mV@5A;直流反向耐压(Vr):60V;整流电流:5A;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+L1
+FOOTPRINT
+IND-TH_BD11.5-P5.00-D0.8
+PARTTYPE
+SL1010T-470K-N
+DESCRIPTION
+电感值:47uH;精度:±10%;额定电流:2.3A;类型:工字电感;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+SL1010T-470K-N
+PCB Layer
+Default
+Symbol
+SL1010T-470K-N
+Designator
+L1
+Unique ID
+gge117
+LCSC Part Name
+47uH ±10%
+Supplier Part
+C280652
+Manufacturer
+Chilisin(奇力新)
+Manufacturer Part
+SL1010T-470K-N
+Supplier Footprint
+插件
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/SL1010T-470K-N/267072.html
+Supplier
+LCSC
+3D Model Title
+IND-TH_BD11.5-H14.5-P5.00-D0.8
+Value
+47uH
+Tolerance
+±10%
+Current Rating
+2.3A
+DC Resistance(DCR)
+75mΩ
+Type
+工字电感
+Name
+47uH
+Description
+电感值:47uH;精度:±10%;额定电流:2.3A;类型:工字电感;
+Reuse Block
+
+Group ID
+
+Channel ID
+
 
 *
 ]
@@ -6183,12 +6195,12 @@ C3-2 C1210X5R107M100NT-2 Passive
 C4-2 C1210X5R107M100NT-2 Passive 
 D11-2 SMBJ15A-A Passive 
 C5-2 100UF25V6.3x7.7VT-2 Input   
-U5-5 LM2596T-5.0/NOPB-ON#/OFF Passive 
-U5-3 LM2596T-5.0/NOPB-GND Passive 
-D13-2 SS56-A Passive 
 C16-2 RVT220UF16V67RV0015-2 Input   
 C17-2 RVT220UF16V67RV0015-2 Input   
 C15-2 CC0805X7R50V104KN-2 Passive 
+U5-5 LM2596T-5.0_C126046-ON/OFF Passive 
+U5-3 LM2596T-5.0_C126046-GND Passive 
+D13-2 SB560-A Passive 
 U1-15 ESP32-C3 SuperMini_TH-GND Passive 
 TP3-1 5017-1 Passive 
 J_ESC-3 黄色排针A_HEADER3-3 Passive 
@@ -6235,18 +6247,18 @@ Q8-2 AO3400A_C344010-S Passive
 (
 V_BEC_LOGIC 
 F1-2 1812L110/33MR-2 Passive 
-U5-1 LM2596T-5.0/NOPB-VIN Passive 
 C16-1 RVT220UF16V67RV0015-1 Input   
 C15-1 CC0805X7R50V104KN-1 Passive 
+U5-1 LM2596T-5.0_C126046-VIN Passive 
 )
 (
 5V_U5 
 C9-1 CC0805X7R50V104KN-1 Passive 
 C2-1 C1210X5R107M100NT-1 Passive 
 D1-2 SS34-A Passive 
-U5-4 LM2596T-5.0/NOPB-FB Passive 
-L1-2 AGA1040330MTB-2 Passive 
 C17-1 RVT220UF16V67RV0015-1 Input   
+U5-4 LM2596T-5.0_C126046-FB Passive 
+L1-2 SL1010T-470K-N-2 Passive 
 )
 (
 5V 
@@ -6291,9 +6303,9 @@ J_OUT8-1 HEAD2-1 Passive
 )
 (
 U5_SW 
-U5-2 LM2596T-5.0/NOPB-OUTPUT Passive 
-L1-1 AGA1040330MTB-1 Passive 
-D13-1 SS56-K Passive 
+U5-2 LM2596T-5.0_C126046-OUTPUT Passive 
+D13-1 SB560-K Passive 
+L1-1 SL1010T-470K-N-1 Passive 
 )
 (
 PWM_IN_AUX2 

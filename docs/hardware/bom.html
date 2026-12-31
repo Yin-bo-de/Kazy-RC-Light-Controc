@@ -239,14 +239,14 @@
 
 <header class="hero">
   <h1>攀爬车灯控板 v3 元器件清单（BOM）</h1>
-  <div class="sub">50 × 56 mm 板上 LM2596T 版 · 手焊友好 · 0805 / SOT-23 / SOIC / SMB / 贴片电解 + TO-220-5</div>
+  <div class="sub">50 × 60 mm 板上 LM2596T 直插版 · 手焊友好 · 0805 / SOT-23 / SOIC / SMB / 贴片电解 + TO-220-5L 直排 + 直插电感/二极管</div>
   <div class="meta">
     <span class="chip">硬件：hardware/light-control-v3.eprj3</span>
     <span class="chip">PCB 器件 89 个</span>
     <span class="chip">原理图器件 91 个</span>
     <span class="chip">2×M2.5 NPTH 安装孔</span>
     <a class="chip" href="v3-引脚与接口说明.html">引脚与接口说明 →</a>
-    <span class="chip">2026-12-30</span>
+    <span class="chip">2026-12-31</span>
   </div>
 </header>
 
@@ -281,7 +281,7 @@
   </div>
 
   <div class="callout warn">
-    <strong>版本说明：</strong>2026-12-28 取消外部灯电源 <code>J_LED_PWR</code> 与跳线 <code>JP_LED_SEL</code>，LED 电源直接取电调 BEC，板框由 50×50mm 缩到 50×44mm。2026-12-30 去掉 U5 外置模块排针，改为板载 LM2596T-5.0 固定 5V 降压电路（新增 U5/L1/D13/C15/C16/C17），板框加高到 <strong>50×56mm</strong>，PCB 器件 84→89 个。
+    <strong>版本说明：</strong>2026-12-28 取消外部灯电源 <code>J_LED_PWR</code> 与跳线 <code>JP_LED_SEL</code>，LED 电源直接取电调 BEC，板框由 50×50mm 缩到 50×44mm。2026-12-30 去掉 U5 外置模块排针，改为板载 LM2596T-5.0 固定 5V 降压电路（新增 U5/L1/D13/C15/C16/C17），板框加高到 <strong>50×56mm</strong>，PCB 器件 84→89 个。2026-12-31 U5 换为 HTC C126046 直排 5 脚 TO-220-5L（焊盘一字排开），顶部电源区重排并重布线；同日 L1 改 47µH 直插工字电感 SL1010T-470K-N（C280652）、D13 改 SB560 直插 DO-201AD（C139684），板框加高到 <strong>50×60mm</strong>（1968×2362mil）。
   </div>
 </div>
 
@@ -347,18 +347,18 @@
       <tr data-cat="ic">
         <td class="des">U5</td>
         <td class="qty">1</td>
-        <td>LM2596T-5.0/NOPB（固定 5V/3A，TO-220-5）</td>
-        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C9714" target="_blank" rel="noopener">C9714</a></td>
-        <td><code>TO-220-5_L10.5-W15.5-P1.70-TL</code></td>
-        <td>TI 板载降压：1=VIN(V_BEC_LOGIC) 2=OUTPUT(U5_SW) 3=GND 4=FB(5V_U5) 5=ON/OFF→GND</td>
+        <td>LM2596T-5.0（固定 5V/3A，TO-220-5L 直排 5 脚）</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C126046" target="_blank" rel="noopener">C126046</a></td>
+        <td><code>TO-220-5L_L10.2-W4.5-P1.71-L</code></td>
+        <td>HTC 板载降压（5 脚一字排开不交错）：1=VIN(V_BEC_LOGIC) 2=OUTPUT(U5_SW) 3=GND 4=FB(5V_U5) 5=ON/OFF→GND</td>
       </tr>
       <tr data-cat="ic">
         <td class="des">L1</td>
         <td class="qty">1</td>
-        <td>33µH 5.5A（Isat 5.7A）贴片功率电感 AGA1040330MTB</td>
-        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C54570617" target="_blank" rel="noopener">C54570617</a></td>
-        <td><code>IND-SMD_L11.6-W10.1_CYA1040-33UH</code></td>
-        <td>LM2596T 储能电感，U5_SW→5V_U5</td>
+        <td>47µH ±10% 2.3A 直插工字电感 SL1010T-470K-N（Chilisin 奇力新）</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C280652" target="_blank" rel="noopener">C280652</a></td>
+        <td><code>IND-TH_BD11.5-P5.00-D0.8</code></td>
+        <td>LM2596T 储能电感（直插），U5_SW→5V_U5；当前逻辑负载 ~0.5A，2.3A 额定余量足够</td>
       </tr>
       <tr data-cat="sw">
         <td class="des">Q1～Q8</td>
@@ -411,10 +411,10 @@
       <tr data-cat="sw">
         <td class="des">D13</td>
         <td class="qty">1</td>
-        <td>SS56（5A/60V 肖特基）</td>
-        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C9900018665" target="_blank" rel="noopener">C9900018665</a></td>
-        <td><code>SMB_L4.3-W3.6-LS5.4-RD</code></td>
-        <td>LM2596T 续流二极管，1=K 接 U5_SW，2=A 接 GND</td>
+        <td>SB560（5A/60V 肖特基，Vf 590mV@5A）</td>
+        <td><a class="part" href="https://so.szlcsc.com/global.html?k=C139684" target="_blank" rel="noopener">C139684</a></td>
+        <td><code>DO-201AD_BD5.3-L8.4-P12.50-D1.4-RD</code></td>
+        <td>LM2596T 续流二极管（直插 DO-201AD，SMC 桑德斯）；1=K 接 U5_SW，2=A 接 GND</td>
       </tr>
       <tr data-cat="sw">
         <td class="des">F1</td>
@@ -554,11 +554,11 @@
   <h2><span class="num">2</span>与 v2 的差异</h2>
   <table class="diff-table">
     <thead>
-      <tr><th>项</th><th>v2（直插版）</th><th>v3（50×56 板上 LM2596T 版）</th><th>原因</th></tr>
+      <tr><th>项</th><th>v2（直插版）</th><th>v3（50×60 板上 LM2596T 直插版）</th><th>原因</th></tr>
     </thead>
     <tbody>
-      <tr><td>板尺寸</td><td>92×66mm</td><td><strong>50×56mm</strong>（面积 -54%）</td><td>原 50×44 紧凑版；2026-12-30 为板载 LM2596T 电源区加高 12mm</td></tr>
-      <tr><td>U5 电源</td><td>TPS63070 升降压模块（外置排针接口）</td><td><strong>板载 LM2596T-5.0 固定 5V 电路</strong>（U5 + L1 + D13 + C15/C16/C17）</td><td>2026-12-30 要求所有器件在一块板上，去掉 U5 排针</td></tr>
+      <tr><td>板尺寸</td><td>92×66mm</td><td><strong>50×60mm</strong>（面积 -51%）</td><td>原 50×44 紧凑版；2026-12-30 加高到 50×56，2026-12-31 为 L1/D13 直插再加高 4mm 到 50×60</td></tr>
+      <tr><td>U5 电源</td><td>TPS63070 升降压模块（外置排针接口）</td><td><strong>板载 LM2596T-5.0 固定 5V 电路</strong>（U5 直排 5 脚 + L1 47µH 直插 + D13 SB560 直插 + C15/C16/C17）</td><td>2026-12-30 要求所有器件在一块板上，去掉 U5 排针；2026-12-31 L1/D13 改直插</td></tr>
       <tr><td>电阻 R1～R35</td><td>1/4W 直插轴向</td><td>0805 1/8W ±1%</td><td>面积、贴片化</td></tr>
       <tr><td>Q1～Q8</td><td>IRLZ44N TO-220</td><td>AO3400A SOT-23</td><td>面积；单路 1~2A 足够</td></tr>
       <tr><td>Q9</td><td>IRF9540N TO-220</td><td>AO4407A SOP-8</td><td>面积；SOP-8 留电流余量</td></tr>

@@ -65,3 +65,13 @@
 - 现象/结论：`LCEDA-Pro stop` → `open -na "/Applications/嘉立创EDA(专业版).app"` → 重新 `open --path` 后 PCB 正常打开（工程已保存，无数据丢失）；禁布区校验改为线段中心线到矩形精确距离（含角点）减半线宽，本次最小铜边距 8.39mil，0 命中；`importChanges` 后旧走线/过孔/铺铜必须清空重布。
 - 附带：`pcb_PrimitiveComponent.modify` 改坐标/旋转后新增器件要同时核对焊盘网络（脚本 `15_pcb_onboard_layout.js`、`14_onboard_lm2596_sch.js`）；`09_pcb_export` 与 `09b_pcb_pdf` 分开 invoke，PDF 卡住重启客户端后重导。
 - 验证：`hardware/evidence_v3/07_pour_drc.json`、`08_verify_pcb.json`、`08b_geometry_check.json`（keepoutHits 0 / minClearance 8.39）、`10_workspace_verify.json`、`netlist_compare.json`（57 网络/242 引脚/89 器件）。
+
+### EXP-20261231-01 同设计号换封装：importChanges 会把器件放回默认坐标；改封装后需重布、重查丝印与禁布区
+- 模块/场景：U5 由 TI C9714 错位引脚 TO-220-5 换为 HTC C126046 直排 5 脚 TO-220-5L（`16_u5_inline_sch.js` 原位替换符号 + `pcb_Document.importChanges` 更新封装）。
+- 现象/结论：`importChanges` 会更新 U5 器件/封装/焊盘网络，但位置回到默认坐标 (208.74,-316.38)，必须重新执行布局脚本并清空重布线；自动布线新过孔可能带来新的丝印压字和禁布区角点压边（本次 S_STEER via 仅距禁布区角点 1.4mil，用 `pcb_PrimitiveVia.modify` + `pcb_PrimitiveLine.modify` 微调 6mil 后通过）；改回/换型时既有 U5 导线和网络标签因引脚坐标一致可保留。
+- 验证：`hardware/evidence_v3/07_pour_drc.json`、`08_verify_pcb.json`（1426 段/150 过孔 DRC passed）、`08b_geometry_check.json`（keepoutHits 0 / minClearance 8.57）、`11b_silkscreen_check.json`（重叠 0）、`netlist_compare.json`（57 网络/242 引脚/89 器件差异 0）。
+
+### EXP-20261231-02 换直插 47µH 电感先查 ATTRMATCHCODE；大封装直插件要同步改板框/布局脚本
+- 模块/场景：L1 换 47µH 直插、D13 换 SB560 直插；试了 XR3726T470MVL5（C22447245，2.5A/Isat5A）会触发 `ATTRMATCHCODE`（清属性无效），换 SL1010T-470K-N（C280652，2.3A，`IND-TH_BD11.5-P5.00-D0.8`）后四页 ERC 0。
+- 结论/做法：直插 DO-201AD 竖放占用 234×636mil、直插工字电感占 461×461mil，顶部单排宽度超 50mm 后必须把板框从 50×56 加高到 50×60mm（1968×2362mil），并同步改 `15_pcb_onboard_layout.js`、`07_pour_drc.js`、`11b_silkscreen_check.js` 的板框/铺铜/边界值；换封装后 `importChanges` 会重置 L1/D13 坐标，需重跑布局+重布+重查丝印。
+- 验证：`07_pour_drc.json`、`08_verify_pcb.json`（1415 段/146 过孔 DRC passed 0）、`08b_geometry_check.json`（keepoutHits 0 / minClearance 8.46）、`11b_silkscreen_check.json`（55 条重叠 0）、`netlist_compare.json`（57 网络/242 引脚/89 器件差异 0）。
