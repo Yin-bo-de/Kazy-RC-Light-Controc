@@ -355,7 +355,7 @@ docs/
 | 阶段 | 动作 | 产物 | 验证 |
 | --- | --- | --- | --- |
 | 环境探测 | 运行 `--help`、`doctor`、`doc --help`、`doc api --search`，确认桥接和 API 可用 | `evidence/00_doctor.json`、API 查询记录 | 顶层 `ok` 为真，`doctor.connected` 为真 |
-| 工程创建 | 查询 `DMT_Project` 的创建和打开方法，创建本地 `.eprj3` 工程 | `hardware/light-control.eprj3/` | 工程树能读回，`waitForReady` 完成 |
+| 工程创建 | 查询 `DMT_Project` 的创建和打开方法，创建本地 `.eprj3` 工程 | `hardware/light-control-v2.eprj3/` | 工程树能读回，`waitForReady` 完成 |
 | 原理图 | 分 4 页绘制：电源与保护、主控与 GPIO、PWM 输入与直通、MOSFET 输出 | `.esch2`、原理图 PDF、网表 | 元件、网络、引脚号与本文档一致，ERC 无错误 |
 | PCB | 导入网表，画板框，布局，布线，铺铜，DRC | `.epcb2`、PCB PDF、DRC 报告 | DRC 0 错误，未连通网络 0，网表一致 |
 | 制造文件 | 导出 Gerber、钻孔、BOM、坐标、装配图、STEP | `hardware/fabrication/` | 文件非空，Gerber 能在查看器中打开 |
@@ -437,7 +437,7 @@ CLI 的 PCB API 是最大不确定项。若 PCB 自动布线接口能力不足�
 已按本方案完成固件与硬件实现：
 
 - 固件：`firmware/`（`PROJECT_VER = 0.2.0`），主机单测 20 个用例 / 704 项检查全部通过；`idf.py build`（esp32c3）成功，`light-control.bin` 大小 `0x31570` 字节。
-- 硬件：`hardware/light-control.eprj3/` 包含 4 页原理图（`POWER`、`MCU`、`INPUT`、`OUTPUT`）与 2 层 PCB；原理图 ERC 0 错误/0 警告，PCB 最终 DRC `passed`（0 违规、未连通网络 0）；原理图与 PCB 网表一致（58 网络 / 265 引脚）。
+- 硬件：`hardware/light-control-v2.eprj3/` 包含 4 页原理图（`POWER`、`MCU`、`INPUT`、`OUTPUT`）与 2 层 PCB；原理图 ERC 0 错误/0 警告，PCB 最终 DRC `passed`（0 违规、未连通网络 0）；原理图与 PCB 网表一致（58 网络 / 265 引脚）。
 - 制造文件：`hardware/fabrication/`（Gerber/钻孔、原理图与 PCB BOM、坐标、PDF、STEP、网表）。
 - 文档：`docs/hardware/pinout.md`、`bom.md`、`drc-report.md`、`test-record.md`；CLI 证据在 `hardware/evidence/`。
 
@@ -469,7 +469,7 @@ CLI 的 PCB API 是最大不确定项。若 PCB 自动布线接口能力不足�
 - **连接器与结构**：8 个 `J_OUT` 2pin 2.54 改到左边缘横排（行距 160mil，总长约 43mm）；`J_ESC/J_RX2/J_SERVO` 3pin 与 `J_RX_SIG` 4pin 竖排在右边缘；**取消 `J_LED_PWR` 与 `JP_LED_SEL`**（2026-12-28），LED 电源直接取电调 BEC；测试点由 6 个直插改为 TP1～TP3 三个 5017 贴片（5V/3V3/GND）；安装孔由 4×M3 改为 **2×M2.5 NPTH**（2.7mm 孔/4.0mm 焊盘，左下/右上对角）。板框 1968×1732mil（50×44mm），仍为 2 层、1.6mm、1oz。
 - **布局**：左→右依次为 J_OUT、Q1～Q8、栅极电阻/下拉、U2/U3、U1、右侧列（Q9/C9/C2～C4/D1/TP1～TP3）；U1 通过 2×8 排母架高，U4、5 组输入 RC、C8、R1～R5 等低矮贴片件放在 U1 模块下方（避开 U1 焊盘与天线禁布区 x 1009～1509 / y 330～540mil）；底部中间放 C1/C5、左下放 F2/D11（R8 在 D11 上方）、顶部中间放 F1/U5、左上放 D10/D12/R6/R7；C1/C5 正极 pin1 上方加 `+` 丝印。
 - **2026-12-28 取消外接灯电源**：按用户要求删除 `J_LED_PWR`（外接 5～12V 端子）与 `JP_LED_SEL`（BEC/外接跳线），`F2` 输入由 `V_LED_RAW` 改接 `V_BEC`，LED 直接由电调 BEC 供电；删除 `V_LED_RAW`、`V_LED_EXT` 两个网络；`V_BEC`/`V_BEC_RAW` 主干加宽到 60mil。随后为消除底部空白，将全部 84 器件重新布局并重布线：PCB 84 个器件、239 焊盘、1270 段走线、139 个过孔（12/24mil）；网表 56 网络 / 231 引脚；中文丝印 53 条重新排布。
-- **结果**：原理图 4 页 ERC 0 错误/0 警告；PCB 84 个器件、239 焊盘、1270 段走线（顶层 849 / 底层 421）、139 个过孔（12/24mil），底层整板 GND 覆铜，最终 DRC `passed`（0 违规、0 未连通）；原理图/PCB 网表 56 网络 / 231 引脚逐引脚一致；天线禁布区无铜进入；丝印与焊盘/过孔/位号/文字/出板重叠 0。制造文件已重新导出到 `hardware/fabrication/`，证据在 `hardware/evidence_v3/`，工程为 `hardware/light-control-v3.eprj3/`（v2 保留在 `hardware/light-control.eprj3/`）。
+- **结果**：原理图 4 页 ERC 0 错误/0 警告；PCB 84 个器件、239 焊盘、1270 段走线（顶层 849 / 底层 421）、139 个过孔（12/24mil），底层整板 GND 覆铜，最终 DRC `passed`（0 违规、0 未连通）；原理图/PCB 网表 56 网络 / 231 引脚逐引脚一致；天线禁布区无铜进入；丝印与焊盘/过孔/位号/文字/出板重叠 0。制造文件已重新导出到 `hardware/fabrication/`，证据在 `hardware/evidence_v3/`，工程为 `hardware/light-control-v3.eprj3/`（v2 保留在 `hardware/light-control-v2.eprj3/`）。
 - **与 v2 的偏差/取舍**：C1 由 470µF 降到 220µF（贴片 6.3mm 体积限制）；测试点 6→3；安装孔 4×M3→2×M2.5；外部灯电源端子/跳线取消（LED 改吃电调 BEC）；单路 1~2A 下 AO3400A 用 SOT-23（漏极铺铜散热），如需 2~3A 连续可换 SO-8。选料时 AO4407A/C3019374、RYHV16V470UF6*7、CC1210X5R10V107MN 会触发 `ATTRMATCHCODE` 警告，已换为 AO4407A_C3011194、RVT220UF16V67RV0015、C1210X5R107M100NT。
 - **经验**：删除并重建原理图页后需同步 PCB 的 `Channel ID`（否则 DRC 报 `Import Changes | Netlist Error`）；导出 PDF 卡死时重启客户端单独导出。详见 `.agents/EXPERIENCE.md`。
 

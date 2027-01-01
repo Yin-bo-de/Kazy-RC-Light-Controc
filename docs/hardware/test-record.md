@@ -27,7 +27,7 @@ ctest --test-dir firmware/tests/native/build --output-on-failure
 
 - 环境探测：`doctor` 返回 `connected: true`、`versionMatch: true`，客户端 4.1.128；`mode query = HALF_OFFLINE`；证据 `hardware/evidence/00_doctor.json`。
 - 能力探针：在临时工程验证了工程创建、原理图 Source 器件/导线/网络标签/No-Connect、ERC、网表、PDF、PCB 导入、器件移动、板框、过孔、铺铜、DRC、Gerber/BOM/坐标/PDF/STEP 导出。
-- 正式工程：`hardware/light-control-v3.eprj3/`（v3，50×60mm 板上 LM2596T 直插版；4 页原理图 POWER/MCU/INPUT/OUTPUT、ERC 0 错误/0 警告、PCB 89 个器件、板框 1968×2362mil、最终 DRC 0 违规、制造文件已导出到 `hardware/fabrication/`）。v2 工程保留在 `hardware/light-control.eprj3/`。2026-12-28 取消 `J_LED_PWR`/`JP_LED_SEL`，LED 电源直接取电调 BEC，并重排 84 器件（板高 50→44mm）；2026-12-30 去掉 U5 外置模块排针，改为板载 LM2596T-5.0 固定 5V 降压电路（新增 U5/L1/D13/C15/C16/C17，板框加高到 50×56mm，89 器件）；2026-12-31 U5 换直排 5 脚 TO-220-5L、L1 换 47µH 直插工字电感（SL1010T-470K-N）、D13 换 SB560 直插 DO-201AD，板框加高到 50×60mm。
+- 正式工程：`hardware/light-control-v3.eprj3/`（v3，50×60mm 板上 LM2596T 直插版；4 页原理图 POWER/MCU/INPUT/OUTPUT、ERC 0 错误/0 警告、PCB 89 个器件、板框 1968×2362mil、最终 DRC 0 违规、制造文件已导出到 `hardware/fabrication/`）。v2 工程保留在 `hardware/light-control-v2.eprj3/`。2026-12-28 取消 `J_LED_PWR`/`JP_LED_SEL`，LED 电源直接取电调 BEC，并重排 84 器件（板高 50→44mm）；2026-12-30 去掉 U5 外置模块排针，改为板载 LM2596T-5.0 固定 5V 降压电路（新增 U5/L1/D13/C15/C16/C17，板框加高到 50×56mm，89 器件）；2026-12-31 U5 换直排 5 脚 TO-220-5L、L1 换 47µH 直插工字电感（SL1010T-470K-N）、D13 换 SB560 直插 DO-201AD，板框加高到 50×60mm。
 - 每一步 CLI 返回 JSON 均保存在 `hardware/evidence_v3/`（v2 证据在 `hardware/evidence_v2/`，v1 在 `hardware/evidence/`）。
 - v3 关键校验：原理图/PCB 网表 57 网络 / 242 引脚一致；自动布线 1415 段、146 过孔；GND 底层铺铜；`ANT_KEEPOUT` 无铜进入（最小铜边距 8.46mil）；2×M2.5 安装孔；`Channel ID` 已同步（否则 PCB DRC 会报 1 条 `Import Changes | Netlist Error`）。
 
