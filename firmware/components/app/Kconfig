@@ -1,0 +1,16 @@
+menu "Light Control Web Console"
+
+    config LIGHT_WEB_AP_SSID_PREFIX
+        string "SoftAP SSID prefix"
+        default "LightCtrl"
+        help
+            Phone connects to the ESP32-C3 SoftAP directly.
+            The SSID is generated as "<prefix>-XXXX" from the last two MAC bytes.
+
+    config LIGHT_WEB_AP_PASSWORD
+        string "SoftAP password"
+        default "lightctrl"
+        help
+            WPA2 password, at least 8 characters. Leave empty for an open AP.
+
+endmenu

@@ -23,3 +23,7 @@ CONFIG_FREERTOS_HZ=1000
 
 # 崩溃时把 core dump 写入 Flash 的 coredump 分区，便于事后分析
 CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+
+# 手机直连 C3 的 SoftAP 默认热点名前缀与 WPA2 密码（实际 SSID 为 <前缀>-XXXX），量产前请修改密码
+CONFIG_LIGHT_WEB_AP_SSID_PREFIX="LightCtrl"
+CONFIG_LIGHT_WEB_AP_PASSWORD="lightctrl"

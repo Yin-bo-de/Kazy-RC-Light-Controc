@@ -24,7 +24,7 @@ typedef struct {
 } config_store_blob_t;
 
 /* 字段范围校验：任一字段越界都视为配置不可用 */
-static bool config_is_valid(const light_config_t *cfg)
+bool config_store_validate(const light_config_t *cfg)
 {
     if (cfg->thr_neutral_us < 1000 || cfg->thr_neutral_us > 2000) {
         return false;
@@ -103,7 +103,7 @@ void config_store_load(light_config_t *cfg, const light_config_t *fallback)
                  (unsigned long)blob.magic, (unsigned)blob.version);
         return;
     }
-    if (!config_is_valid(&blob.cfg)) {
+    if (!config_store_validate(&blob.cfg)) {
         ESP_LOGW(TAG, "配置字段校验失败，使用默认配置");
         return;
     }
@@ -117,7 +117,7 @@ esp_err_t config_store_save(const light_config_t *cfg)
     if (!cfg) {
         return ESP_ERR_INVALID_ARG;
     }
-    if (!config_is_valid(cfg)) {
+    if (!config_store_validate(cfg)) {
         ESP_LOGW(TAG, "配置字段越界，拒绝保存");
         return ESP_ERR_INVALID_ARG;
     }

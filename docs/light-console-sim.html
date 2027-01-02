@@ -959,6 +959,7 @@
   <div class="chip"><i>大灯</i><b id="stHl" class="v-dim">灭</b><span class="note" id="stHlMode">自动</span></div>
   <div class="chip"><i>双闪</i><b id="stHaz" class="v-dim">关</b></div>
   <div class="chip"><i>DIY</i><b id="stDiy" class="v-dim">关</b></div>
+  <div class="chip"><i>输入源</i><b id="stSrc" class="v-dim">仿真</b></div>
   <div class="chip" id="chipFs"><i>失效保护</i><b id="stFs" class="v-green">正常</b><span class="note" id="stFsNote"></span></div>
   <div class="chip"><i>闪烁相位</i><span class="phase-dot" id="stPhase"></span><b id="stPhaseTxt">亮</b></div>
   <div class="mask-readout">
@@ -1176,9 +1177,9 @@
         <div class="access-card">
           <h3>手机连接灯控板</h3>
           <ol class="access-steps">
-            <li>手机连接 ESP32-C3 热点（AP 模式，热点名称与密码由固件配置）。</li>
-            <li>浏览器打开设备地址，例如 <code>http://192.168.4.1</code>。</li>
-            <li>本页由设备提供时自动读取 <code>/api/state</code> 进入设备模式；本地打开时默认跑仿真，也可在下方手动填写地址连接。</li>
+            <li>手机连接 ESP32-C3 热点 <code>LightCtrl-XXXX</code>（后缀是 MAC 尾号，默认密码 <code>lightctrl</code>，可在 menuconfig 修改）。</li>
+            <li>浏览器打开 <code>http://192.168.4.1</code>，页面由 C3 直接提供并自动进入设备模式。</li>
+            <li>在“控制”页操作任意输入即接管板载灯控输入，信号经 C3 状态机直接驱动 8 路灯控引脚；点“释放输入”回到接收机真实 PWM。</li>
           </ol>
           <div class="access-form">
             <label for="deviceUrl">设备地址</label>
@@ -1186,6 +1187,7 @@
               <input id="deviceUrl" type="url" value="http://192.168.4.1" spellcheck="false" autocomplete="off" inputmode="url">
               <button type="button" class="tbtn primary" id="btnConnect">连接</button>
               <button type="button" class="tbtn" id="btnDisconnect" hidden>断开</button>
+              <button type="button" class="tbtn" id="btnReleaseInput" hidden title="停止网页覆盖，回到接收机真实 PWM 输入">释放输入</button>
             </div>
             <p class="access-msg" id="accessMsg">当前为本地仿真模式。设备未响应时页面照常离线仿真。</p>
           </div>
@@ -1222,8 +1224,8 @@ GET /api/logs?since=41
 { "seq": 42, "lines": ["I (1234) light_app: 灯控应用启动完成"] }
 
 POST /api/ota        body = firmware.bin（application/octet-stream）
-{ "ok": true, "fw": "0.3.1" }</pre>
-          <p class="access-foot">mask 为 8 位逻辑输出掩码，bit0–bit7 依次是刹车、倒车、左转向、右转向、大灯、DIY1、DIY2、DIY3；config 除 failsafe_enable 外均为整数。/api/logs 按 seq 增量返回；/api/ota 写入成功后设备自行重启，页面会自动等待重新上线并刷新固件版本。当前固件 v0.2.0 尚未启用 WiFi 与 HTTP 服务，页面先以仿真模式运行；接口按此约定预留，固件补齐后手机连 C3 热点即可直接控制、调参、看日志与升级固件。</p>
+{ "ok": true }       升级后设备自动重启，/api/state 返回新 fw 版本</pre>
+          <p class="access-foot">mask 为 8 位逻辑输出掩码，bit0–bit7 依次是刹车、倒车、左转向、右转向、大灯、DIY1、DIY2、DIY3；config 除 failsafe_enable 外均为整数。/api/logs 按 seq 增量返回；/api/ota 写入成功后设备自动重启，页面会等待重新上线并刷新版本号。固件 v0.3.0 已启用 SoftAP 与 HTTP 服务，手机连热点后打开 http://192.168.4.1 即可使用。控制台输入与接收机走同一条链路：/api/input 下发 5 路 RC PWM 脉宽，经 pwm_input 中值滤波与超时判定后进入同一状态机并由 light_output_apply 驱动 8 路引脚；接管期间页面每 100ms 持续下发，停止刷新满 300ms 与接收机丢信号一样进入失效保护，点“释放输入”或“上电复位”回到真实 PWM。</p>
         </div>
       </div>
     </section>
@@ -1615,8 +1617,8 @@ const CONFIG_GROUPS = [
     items: [
       { key: 'thr_neutral_us', label: '油门中位', unit: 'µs', min: 1000, max: 2000, step: 1, hint: 'light_app 上电校准后写入的值' },
       { key: 'steer_neutral_us', label: '转向中位', unit: 'µs', min: 1000, max: 2000, step: 1, hint: 'light_app 上电校准后写入的值' },
-      { key: 'thr_deadband_us', label: '油门死区', unit: 'µs', min: 0, max: 400, step: 1, hint: '中位 ± 死区内视为中位' },
-      { key: 'steer_deadband_us', label: '转向死区', unit: 'µs', min: 0, max: 400, step: 1, hint: '超出 ± 死区才判左转或右转' },
+      { key: 'thr_deadband_us', label: '油门死区', unit: 'µs', min: 0, max: 300, step: 1, hint: '中位 ± 死区内视为中位' },
+      { key: 'steer_deadband_us', label: '转向死区', unit: 'µs', min: 0, max: 300, step: 1, hint: '超出 ± 死区才判左转或右转' },
     ],
   },
   {
@@ -1624,29 +1626,29 @@ const CONFIG_GROUPS = [
     items: [
       { key: 'aux_low_threshold_us', label: '低档阈值', unit: 'µs', min: 1000, max: 2000, step: 1, hint: '脉宽小于此值判低档' },
       { key: 'aux_high_threshold_us', label: '高档阈值', unit: 'µs', min: 1000, max: 2000, step: 1, hint: '脉宽大于此值判高档' },
-      { key: 'aux_debounce_ms', label: '档位去抖', unit: 'ms', min: 0, max: 2000, step: 10, hint: '新档位持续满该时长才提交' },
+      { key: 'aux_debounce_ms', label: '档位去抖', unit: 'ms', min: 0, max: 1000, step: 10, hint: '新档位持续满该时长才提交' },
     ],
   },
   {
     title: '油门与转向时序',
     items: [
       { key: 'forward_hold_ms', label: '前进记忆', unit: 'ms', min: 0, max: 10000, step: 100, hint: '松油后 N ms 内拉低油门仍按刹车' },
-      { key: 'brake_to_reverse_ms', label: '刹车转倒车', unit: 'ms', min: 0, max: 5000, step: 100, hint: '低油门持续满 N ms 切倒车灯' },
+      { key: 'brake_to_reverse_ms', label: '刹车转倒车', unit: 'ms', min: 100, max: 5000, step: 100, hint: '低油门持续满 N ms 切倒车灯' },
       { key: 'turn_off_delay_ms', label: '转向熄灭延时', unit: 'ms', min: 0, max: 3000, step: 100, hint: '转向回中后继续闪烁的时长' },
     ],
   },
   {
     title: '闪烁与大灯',
     items: [
-      { key: 'blink_period_ms', label: '闪烁周期', unit: 'ms', min: 0, max: 3000, step: 1, hint: '前半亮后半灭；667ms 约 1.5Hz，0 为常亮' },
+      { key: 'blink_period_ms', label: '闪烁周期', unit: 'ms', min: 200, max: 2000, step: 1, hint: '前半亮后半灭；667ms 约 1.5Hz' },
       { key: 'headlight_delay_ms', label: '大灯自动延时', unit: 'ms', min: 0, max: 10000, step: 100, hint: '自动档离开前进后保持亮灯的时长' },
     ],
   },
   {
     title: '失效保护',
     items: [
-      { key: 'failsafe_timeout_ms', label: '超时判定', unit: 'ms', min: 50, max: 2000, step: 10, hint: '油门或转向无效超时进入保护' },
-      { key: 'failsafe_recover_ms', label: '恢复确认', unit: 'ms', min: 0, max: 3000, step: 100, hint: '两路连续有效满该时长后退出' },
+      { key: 'failsafe_timeout_ms', label: '超时判定', unit: 'ms', min: 100, max: 2000, step: 10, hint: '油门或转向无效超时进入保护' },
+      { key: 'failsafe_recover_ms', label: '恢复确认', unit: 'ms', min: 100, max: 3000, step: 100, hint: '两路连续有效满该时长后退出' },
       { key: 'failsafe_enable', label: '启用失效保护', unit: '', toggle: true, hint: '关闭后信号丢失不点刹车、不双闪' },
     ],
   },
@@ -1882,6 +1884,7 @@ function initDom() {
   dom.stHlMode = $('#stHlMode');
   dom.stHaz = $('#stHaz');
   dom.stDiy = $('#stDiy');
+  dom.stSrc = $('#stSrc');
   dom.chipFs = $('#chipFs');
   dom.stFs = $('#stFs');
   dom.stFsNote = $('#stFsNote');
@@ -1914,6 +1917,7 @@ function initDom() {
   dom.deviceUrl = $('#deviceUrl');
   dom.btnConnect = $('#btnConnect');
   dom.btnDisconnect = $('#btnDisconnect');
+  dom.btnReleaseInput = $('#btnReleaseInput');
   dom.accessMsg = $('#accessMsg');
   dom.toast = $('#toast');
   /* 维护页：日志与固件 */
@@ -2174,6 +2178,17 @@ function renderLive() {
   if (logic.failsafe) { diyTxt = '关 · 失效'; diyCls = 'v-dim'; }
   dom.stDiy.textContent = diyTxt;
   dom.stDiy.className = diyCls;
+
+  if (dom.stSrc) {
+    if (mode === 'device' && device) {
+      const overridden = !!(device.overrideActive || device.inputOverride);
+      dom.stSrc.textContent = overridden ? '控制台接管' : '真实 PWM';
+      dom.stSrc.className = overridden ? 'v-cyan' : 'v-green';
+    } else {
+      dom.stSrc.textContent = '仿真';
+      dom.stSrc.className = 'v-dim';
+    }
+  }
 
   if (logic.failsafe) {
     dom.chipFs.classList.add('danger');
@@ -2655,6 +2670,7 @@ function setModeUI() {
   dom.btnStep.disabled = isDev;
   dom.speedSel.disabled = isDev;
   dom.btnDisconnect.hidden = !isDev;
+  dom.btnReleaseInput.hidden = !isDev;
   dom.btnConnect.hidden = isDev;
   dom.btnPower.disabled = false;
   dom.scnBtns.forEach(b => { b.disabled = isDev; });
@@ -2729,6 +2745,31 @@ function applyDeviceState(st, initial = false) {
     logic.aux_raw = logic.aux_stable.slice();
     logic.aux_change_ms = [simTime, simTime, simTime];
   }
+  if (device) {
+    device.inputOverride = st.input_override === true;
+    /* 页面已退出接管但设备仍报告接管（释放/复位时在途心跳晚到等）：自动补发一次释放 */
+    if (!initial && !device.overrideActive && device.inputOverride && !device.staleReleaseBusy) {
+      device.staleReleaseBusy = true;
+      fetchJson(device.base + '/api/action', { method: 'POST', body: JSON.stringify({ cmd: 'release_input' }) }, 1200)
+        .then(() => { if (device) { device.inputOverride = false; device.staleReleaseBusy = false; } })
+        .catch(() => { if (device) device.staleReleaseBusy = false; });
+    }
+  }
+  /* 设备未处于控制台接管且本页也未接管时，把真实 PWM 快照同步到界面（只读镜像，不回写） */
+  if (!initial && device && st.inputs && st.input_override === false && !device.overrideActive) {
+    const w = st.inputs.width || {};
+    const v = st.inputs.valid || {};
+    let changed = false;
+    for (const key of ['thr', 'steer', 'aux1', 'aux2', 'aux3']) {
+      const ok = typeof v[key] === 'boolean' ? v[key] : inputs.valid[key];
+      if (inputs.valid[key] !== ok) { inputs.valid[key] = ok; changed = true; }
+      if (ok && typeof w[key] === 'number') {
+        const val = clamp(Math.round(w[key]), 1000, 2000);
+        if (inputs.width[key] !== val) { inputs.width[key] = val; changed = true; }
+      }
+    }
+    if (changed) syncInputsUI();
+  }
   if (st.fw && device) device.fw = String(st.fw);
   /* OTA 上传成功后设备重启，重新拿到 /api/state 即视为升级完成 */
   if (!initial && device && device.rebooting) {
@@ -2773,6 +2814,10 @@ function stopPolling() {
   }
   if (device && device.inputTimer) clearTimeout(device.inputTimer);
   if (device && device.cfgTimer) clearTimeout(device.cfgTimer);
+  if (device && device.streamTimer) {
+    clearInterval(device.streamTimer);
+    device.streamTimer = null;
+  }
 }
 
 function startPolling() {
@@ -2812,12 +2857,25 @@ async function connectDevice() {
   setAccessMsg('正在连接 ' + base + ' …', 'pending');
   dom.btnConnect.disabled = true;
   try {
-    const st = await fetchJson(base + '/api/state', { method: 'GET' }, 2200);
+    let st = await fetchJson(base + '/api/state', { method: 'GET' }, 2200);
     if (!st || typeof st.mask !== 'number') throw new Error('返回内容不是灯控状态');
+    let releasedStaleOverride = false;
+    /* 上一次手机会话遗留的控制台接管：先释放，新会话默认镜像真实 PWM，操作输入时再接管 */
+    if (st.input_override === true) {
+      try {
+        await fetchJson(base + '/api/action', { method: 'POST', body: JSON.stringify({ cmd: 'release_input' }) }, 1200);
+        const fresh = await fetchJson(base + '/api/state', { method: 'GET' }, 2200);
+        if (fresh && typeof fresh.mask === 'number') {
+          st = fresh;
+          releasedStaleOverride = true;
+        }
+      } catch (e) {}
+    }
     device = {
       base, fw: st.fw ? String(st.fw) : '', polling: false, failCount: 0,
       logsAvailable: null, logsFetched: false, logsFetching: false, logTimer: null,
       rebooting: false, rebootFails: 0, rebootGraceUntil: 0, otaXhr: null,
+      overrideActive: false, inputOverride: false, streamTimer: null, streamBusy: false, staleReleaseBusy: false,
     };
     deviceLogs = [];
     deviceLogSeq = 0;
@@ -2845,6 +2903,7 @@ async function connectDevice() {
     renderMaintLogs();
     renderOtaUI();
     log('sys', `已连接设备 ${base}${device.fw ? ' · 固件 ' + device.fw : ''}`);
+    if (releasedStaleOverride) log('sys', '已释放上次会话的控制台输入接管，当前镜像真实 PWM');
     setAccessMsg(`已连接 ${base} · 每 200ms 轮询 /api/state`, 'ok');
     toast('已连接 C3，切换为设备模式');
   } catch (err) {
@@ -2885,13 +2944,53 @@ function disconnectDevice(msg) {
   renderOtaUI();
 }
 
+function postDeviceInputs() {
+  if (mode !== 'device' || !device) return;
+  if (device.streamBusy) return;
+  device.streamBusy = true;
+  fetchJson(device.base + '/api/input', { method: 'POST', body: JSON.stringify(inputs) }, 1200)
+    .then(() => { if (device) device.inputOverride = true; })
+    .catch(() => {})
+    .finally(() => { if (device) device.streamBusy = false; });
+}
+
 function pushDeviceInputs() {
   if (mode !== 'device' || !device) return;
   if (device.inputTimer) clearTimeout(device.inputTimer);
   device.inputTimer = setTimeout(() => {
     if (mode !== 'device' || !device) return;
-    fetchJson(device.base + '/api/input', { method: 'POST', body: JSON.stringify(inputs) }, 1200).catch(() => {});
+    postDeviceInputs();
   }, 60);
+}
+
+/* 控制台接管：首次操作输入时接管 5 路（默认全部有效），并按 100ms 心跳持续下发，
+   与接收机连续 50Hz PWM 等效；设备端 300ms 收不到新样本即按信号丢失处理 */
+function ensureDeviceOverride() {
+  if (mode !== 'device' || !device) return;
+  if (!device.overrideActive) {
+    for (const k of ['thr', 'steer', 'aux1', 'aux2', 'aux3']) inputs.valid[k] = true;
+    device.overrideActive = true;
+    device.inputOverride = true;
+    syncInputsUI();
+    log('sys', '控制台接管输入：按 RC PWM 语义持续下发（100ms 心跳，300ms 无刷新按信号丢失）');
+  }
+  if (!device.streamTimer) {
+    device.streamTimer = setInterval(() => { postDeviceInputs(); }, 100);
+  }
+}
+
+function stopDeviceOverrideStream() {
+  if (!device) return;
+  if (device.streamTimer) {
+    clearInterval(device.streamTimer);
+    device.streamTimer = null;
+  }
+  if (device.inputTimer) {
+    clearTimeout(device.inputTimer);
+    device.inputTimer = null;
+  }
+  device.overrideActive = false;
+  device.streamBusy = false;
 }
 
 function pushDeviceConfig() {
@@ -2899,13 +2998,20 @@ function pushDeviceConfig() {
   if (device.cfgTimer) clearTimeout(device.cfgTimer);
   device.cfgTimer = setTimeout(() => {
     if (mode !== 'device' || !device) return;
-    fetchJson(device.base + '/api/config', { method: 'POST', body: JSON.stringify({ ...config }) }, 1200).catch(() => {});
+    fetchJson(device.base + '/api/config', { method: 'POST', body: JSON.stringify({ ...config }) }, 1200)
+      .catch(() => { toast('设备拒绝了参数修改，请检查参数范围'); });
   }, 120);
 }
 
 /* ======================================================================
  * 14b. 维护：日志查看、日志下载与固件升级（/api/logs、/api/ota）
  * ==================================================================== */
+/* 设备模式下网页操作任意输入即接管输入链路（无接收机时也可直接看板载灯效） */
+function markChannelOverrideValid(ch) {
+  if (mode !== 'device') return;
+  ensureDeviceOverride();
+}
+
 function escapeHtml(s) {
   return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
@@ -3162,8 +3268,13 @@ function bindEvents() {
   /* 顶栏 */
   dom.btnPower.addEventListener('click', () => {
     if (mode === 'device') {
+      stopDeviceOverrideStream();
+      if (device) device.inputOverride = false;
       fetchJson(device.base + '/api/action', { method: 'POST', body: JSON.stringify({ cmd: 'reset' }) }, 1200)
-        .then(() => { log('sys', '已向设备发送上电复位指令'); toast('已发送复位指令'); })
+        .then(() => {
+          log('sys', '已向设备发送上电复位指令，输入接管已清除');
+          toast('已发送复位指令');
+        })
         .catch(() => toast('复位指令发送失败'));
       return;
     }
@@ -3191,6 +3302,7 @@ function bindEvents() {
     const num = dom[ch + 'Num'];
     range.addEventListener('input', () => {
       interruptScenario();
+      markChannelOverrideValid(ch);
       inputs.width[ch] = clamp(parseInt(range.value, 10) || 1500, 1000, 2000);
       syncInputsUI();
       pushDeviceInputs();
@@ -3202,6 +3314,7 @@ function bindEvents() {
       const v = parseInt(num.value, 10);
       if (!Number.isFinite(v)) return;
       interruptScenario();
+      markChannelOverrideValid(ch);
       inputs.width[ch] = clamp(v, 1000, 2000);
       syncInputsUI();
       pushDeviceInputs();
@@ -3210,6 +3323,7 @@ function bindEvents() {
       const v = clamp(parseInt(num.value, 10) || 0, 1000, 2000);
       const before = inputs.width[ch];
       interruptScenario();
+      markChannelOverrideValid(ch);
       inputs.width[ch] = v;
       syncInputsUI({ force: true });
       if (v !== before || num.dataset.start !== String(v)) log('dim', `输入：${INPUT_LABELS[ch]} = ${v}µs`);
@@ -3223,6 +3337,7 @@ function bindEvents() {
     const ch = btn.dataset.quick;
     const modeKey = btn.dataset.mode;
     interruptScenario();
+    markChannelOverrideValid(ch);
     const v = resolveWidth(ch, modeKey);
     inputs.width[ch] = v;
     syncInputsUI({ force: true });
@@ -3238,6 +3353,7 @@ function bindEvents() {
     dom.auxSegs[i].forEach((btn, band) => btn.addEventListener('click', () => {
       const v = [1000, 1500, 2000][band];
       interruptScenario();
+      markChannelOverrideValid(row.key);
       inputs.width[row.key] = v;
       syncInputsUI({ force: true });
       log('dim', `输入：${row.name} = ${v}µs（${AUX_NAMES[band]}）`);
@@ -3247,6 +3363,7 @@ function bindEvents() {
       const v = parseInt(num.value, 10);
       if (!Number.isFinite(v)) return;
       interruptScenario();
+      markChannelOverrideValid(row.key);
       inputs.width[row.key] = clamp(v, 1000, 2000);
       syncInputsUI();
       pushDeviceInputs();
@@ -3255,6 +3372,7 @@ function bindEvents() {
       const v = clamp(parseInt(num.value, 10) || 0, 1000, 2000);
       const before = inputs.width[row.key];
       interruptScenario();
+      markChannelOverrideValid(row.key);
       inputs.width[row.key] = v;
       syncInputsUI({ force: true });
       if (v !== before || num.dataset.start !== String(v)) log('dim', `输入：${row.name} = ${v}µs`);
@@ -3268,7 +3386,18 @@ function bindEvents() {
   dom.sigBtns.forEach(btn => btn.addEventListener('click', () => {
     const key = btn.dataset.sig;
     interruptScenario();
-    inputs.valid[key] = !inputs.valid[key];
+    const wasValid = inputs.valid[key];
+    if (mode === 'device') {
+      if (!device || !device.overrideActive) {
+        /* 首次接管默认 5 路有效：点击原本有效的通道表示模拟丢失，点击原本无效的通道表示恢复 */
+        ensureDeviceOverride();
+        if (wasValid) inputs.valid[key] = false;
+      } else {
+        inputs.valid[key] = !wasValid;
+      }
+    } else {
+      inputs.valid[key] = !wasValid;
+    }
     syncInputsUI();
     if (inputs.valid[key]) log('sys', `信号恢复：${INPUT_LABELS[key]}`);
     else log('warn', `信号丢失：${INPUT_LABELS[key]}`);
@@ -3380,6 +3509,17 @@ function bindEvents() {
   /* 接入 */
   dom.btnConnect.addEventListener('click', connectDevice);
   dom.btnDisconnect.addEventListener('click', () => disconnectDevice());
+  dom.btnReleaseInput.addEventListener('click', () => {
+    if (mode !== 'device' || !device) return;
+    stopDeviceOverrideStream();
+    fetchJson(device.base + '/api/action', { method: 'POST', body: JSON.stringify({ cmd: 'release_input' }) }, 1200)
+      .then(() => {
+        if (device) device.inputOverride = false;
+        log('sys', '已释放控制台输入接管，恢复真实 PWM 输入');
+        toast('已释放输入接管');
+      })
+      .catch(() => toast('释放输入失败'));
+  });
   dom.deviceUrl.addEventListener('keydown', e => { if (e.key === 'Enter') connectDevice(); });
   dom.modeBadge.addEventListener('click', () => switchTab('access'));
 
