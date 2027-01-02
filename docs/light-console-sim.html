@@ -393,6 +393,8 @@
     padding: 3px; border-radius: 11px;
     background: #0a1424; border: 1px solid var(--line-soft);
   }
+  .aux-block .seg.modes button { min-height: 42px; padding: 3px 2px; font-size: 11.5px; }
+  .aux-block .seg.modes button small { font-size: 10px; }
   .seg button {
     min-height: 42px; padding: 4px 4px;
     border: 0; border-radius: 8px;
@@ -577,6 +579,69 @@
     width: 1px; height: 1px; padding: 0; border: 0;
     opacity: 0; pointer-events: none;
   }
+  /* ---------- DIY 模式亮灯顺序编辑器 ---------- */
+  .diy-pattern-box { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line-soft); }
+  .diy-pattern-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .diy-pattern-head h3 { margin: 0; font-size: 12.5px; color: #dbe9fb; font-weight: 700; letter-spacing: .2px; }
+  .diy-pattern-head .tbtn { height: 30px; padding: 0 9px; font-size: 11px; }
+  .diy-pat-card {
+    border: 1px solid var(--line-soft);
+    border-radius: 11px;
+    padding: 9px 10px;
+    margin-top: 9px;
+    background: rgba(10,20,36,.55);
+  }
+  .diy-pat-card.mod { border-color: rgba(251,191,36,.38); }
+  .diy-pat-card.mod .mod-dot { display: inline-block; }
+  .diy-pat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .diy-pat-title { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #cfe0f7; }
+  .diy-pat-title code { font-size: 9.5px; font-weight: 500; color: var(--dim); }
+  .diy-pat-seq { font-size: 10px; color: var(--dim); font-family: var(--mono); text-align: right; }
+  .diy-step { border: 1px solid var(--line-soft); border-radius: 9px; padding: 6px 7px; margin-top: 6px; background: #081120; }
+  .diy-step-top { display: flex; align-items: center; gap: 4px; margin-bottom: 5px; }
+  .diy-step-no { font-size: 10px; color: var(--dim); font-family: var(--mono); margin-right: auto; }
+  .diy-step-btns { display: inline-flex; gap: 4px; }
+  .diy-step-btns button {
+    width: 28px; height: 26px; padding: 0;
+    border-radius: 7px;
+    border: 1px solid var(--line-soft);
+    background: #0d1930;
+    color: var(--muted);
+    font-size: 11px; line-height: 1;
+    cursor: pointer;
+  }
+  .diy-step-btns button:active { background: #16263f; }
+  .diy-step-btns button:disabled { opacity: .32; cursor: not-allowed; }
+  .diy-combo { display: flex; gap: 5px; }
+  .diy-combo button {
+    flex: 1; height: 34px; padding: 0;
+    border-radius: 8px;
+    border: 1px solid var(--line-soft);
+    background: #0b172b;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 11.5px; font-weight: 600;
+    cursor: pointer;
+    transition: border-color .12s, background .12s, color .12s, box-shadow .12s;
+  }
+  .diy-combo button.on {
+    border-color: var(--c);
+    color: #f8fbff;
+    background: #10233d;
+    box-shadow: inset 0 0 12px -6px var(--c), 0 0 10px -6px var(--c);
+  }
+  .diy-combo button.on::before { content: "● "; color: var(--c); font-size: 9px; }
+  .diy-add {
+    width: 100%; height: 32px; margin-top: 7px;
+    border-radius: 8px;
+    border: 1px dashed var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px; font-weight: 600;
+    cursor: pointer;
+  }
+  .diy-add:hover { border-color: #2d466f; color: #cfe0f7; }
+  .diy-add:disabled { opacity: .4; cursor: not-allowed; }
   .switch { position: relative; width: 46px; height: 28px; flex: none; display: block; cursor: pointer; }
   .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
   .switch span {
@@ -1073,7 +1138,7 @@
           <div class="row-label">信号有效性 <em>模拟接收机掉线</em></div>
         </div>
         <div class="sig-toggles" id="sigToggles"></div>
-        <p class="note">油门或转向丢失满 <b id="fsTimeoutHint">300</b> ms 触发失效保护。AUX 丢失立即回落默认档（大灯自动、双闪关、DIY 关），不触发失效保护。</p>
+        <p class="note">油门或转向丢失满 <b id="fsTimeoutHint">300</b> ms 触发失效保护。AUX1/AUX2 丢失立即回落默认档（大灯自动、双闪关）；AUX3 按键丢失不计反转，DIY 档位保持。</p>
       </div>
     </section>
 
@@ -1118,11 +1183,15 @@
           </div>
           <div class="rule">
             <b>大灯与 AUX 档位</b>
-            AUX1 低档关、中档自动（前进亮，离开前进 3s 后灭）、高档常亮。AUX 档位变化去抖 100ms 才提交。AUX3 低档全关、中档 DIY1、高档 DIY1 + DIY2 + DIY3。
+            AUX1 低档关、中档自动（前进亮，离开前进 3s 后灭）、高档常亮。AUX1/AUX2 档位变化去抖 100ms 才提交。
+          </div>
+          <div class="rule">
+            <b>DIY 按键反转与模式直选</b>
+            AUX3 作为 DIY 按键：上电 DIY 全灭，首次稳定电平只作基线；之后按键每反转一次（稳定档位变化，去抖 100ms）切一档：1～5 次依次为模式1～模式5，6 次全灭，再反转循环回模式1。默认序列为模式1=DIY1、模式2=DIY2、模式3=DIY3、模式4=DIY1→DIY2→DIY3 每步 1s、模式5=DIY1+2→DIY2+3→DIY3+1 每步 1s；模式1～5 的亮灯组合与顺序可在“参数”页自由调整（每步可选 DIY1/DIY2/DIY3 任意非空组合，1～6 步，单步常亮、多步每步 1s 循环）。AUX3 信号丢失不计反转，模式保持。控制台 AUX3 行直接列出全灭与模式1～模式5，点击即切到该模式（设备模式经 /api/action diy_mode 下发，后续按键反转从所选模式继续累加）。
           </div>
           <div class="rule">
             <b>失效保护</b>
-            油门或转向信号丢失满 300ms 进入失效保护：双闪 + 刹车灯，大灯锁存，倒车灯与 DIY 全灭；两路信号连续有效 500ms 后退出。AUX 丢失只回落默认档。
+            油门或转向信号丢失满 300ms 进入失效保护：双闪 + 刹车灯，大灯锁存，倒车灯与 DIY 全灭；两路信号连续有效 500ms 后退出。AUX1/AUX2 丢失回落默认档，AUX3 丢失保持 DIY 档位。
           </div>
         </div>
         <p class="rules-foot">以上文字对应默认参数，实际行为以“参数”页当前设置为准。状态机与固件 firmware/components/app/src/light_logic.c 逐 tick 对齐，默认值取自 s_default_config。GPIO 为低有效开漏输出：逻辑点亮时 GPIO 为低电平，界面同时显示反相后的电平与开关状态。</p>
@@ -1143,6 +1212,15 @@
         <div id="cfgGroups"></div>
         <button type="submit" class="cfg-submit-proxy" tabindex="-1" aria-hidden="true">提交</button>
       </form>
+
+      <div class="diy-pattern-box">
+        <div class="diy-pattern-head">
+          <h3>DIY 模式亮灯顺序（AUX3）</h3>
+          <button type="button" class="tbtn" id="btnResetDiy" title="恢复默认的 DIY1/2/3 组合与顺序">恢复默认顺序</button>
+        </div>
+        <p class="hint" style="margin:0 0 4px;">模式 1～5 可自由调整每步点亮 DIY1、DIY2、DIY3 的哪种组合（至少一盏）以及步骤顺序；多步按顺序每步亮 1s 循环，单步则常亮。改动即时生效并同步到 C3。</p>
+        <div id="diyPatternList"></div>
+      </div>
     </section>
   </div>
 
@@ -1207,14 +1285,14 @@
           <div class="api-list">
             <div class="api-row"><span class="method get">GET</span><code>/api/state</code><span>读取灯控状态，每 200 ms 轮询一次</span></div>
             <div class="api-row"><span class="method post">POST</span><code>/api/input</code><span>覆盖 5 路输入脉宽与有效位（台架调试用）</span></div>
-            <div class="api-row"><span class="method post">POST</span><code>/api/config</code><span>下发 light_config_t 全部参数</span></div>
-            <div class="api-row"><span class="method post">POST</span><code>/api/action</code><span>执行动作：<code>{"cmd":"reset"}</code> 上电复位</span></div>
+            <div class="api-row"><span class="method post">POST</span><code>/api/config</code><span>下发 light_config_t 全部参数（含 5 个 DIY 模式的亮灯序列 <code>diy_patterns</code>）</span></div>
+            <div class="api-row"><span class="method post">POST</span><code>/api/action</code><span>动作：reset 上电复位、release_input 释放输入、<code>{"cmd":"diy_mode","mode":0..5}</code> 直接选 DIY 模式</span></div>
             <div class="api-row"><span class="method get">GET</span><code>/api/logs?since=&lt;seq&gt;</code><span>增量读取设备日志，返回 <code>{"seq":42,"lines":[...]}</code></span></div>
             <div class="api-row"><span class="method post">POST</span><code>/api/ota</code><span>上传原始 .bin 固件（application/octet-stream），成功后设备重启</span></div>
           </div>
           <pre class="api-sample">GET /api/state
 {
-  "fw": "0.3.0",
+  "fw": "0.6.0",
   "uptime_ms": 123456,
   "mask": 37,
   "thr_state": 1,
@@ -1222,19 +1300,29 @@
   "headlight": true,
   "failsafe": false,
   "aux_stable": [1, 0, 0],
+  "diy_mode": 0,
   "inputs": {
     "width": { "thr": 1800, "steer": 1500, "aux1": 1500, "aux2": 1000, "aux3": 1000 },
     "valid": { "thr": true, "steer": true, "aux1": true, "aux2": true, "aux3": true }
   },
-  "config": { "thr_neutral_us": 1500, "failsafe_enable": true }
+  "config": {
+    "thr_neutral_us": 1500, "failsafe_enable": true,
+    "diy_patterns": [[1], [2], [4], [1,2,4], [3,6,5]]
+  }
 }
+
+POST /api/action    { "cmd": "diy_mode", "mode": 4 }
+{ "ok": true }       立即切到 DIY 模式（0 全灭，1~5 模式1~5，默认依次 DIY1/DIY2/DIY3/交替/两两）
+
+POST /api/config    { "diy_patterns": [[1,4], [2], [4], [4,2,1], [3,6,5]], ... }
+{ "ok": true }       每个模式 1..6 步，每步 3-bit 组合 1..7（bit0=DIY1 bit1=DIY2 bit2=DIY3）
 
 GET /api/logs?since=41
 { "seq": 42, "lines": ["I (1234) light_app: 灯控应用启动完成"] }
 
 POST /api/ota        body = firmware.bin（application/octet-stream）
 { "ok": true }       升级后设备自动重启，/api/state 返回新 fw 版本</pre>
-          <p class="access-foot">mask 为 8 位逻辑输出掩码，bit0–bit7 依次是刹车、倒车、左转向、右转向、大灯、DIY1、DIY2、DIY3；config 除 failsafe_enable 外均为整数。/api/logs 按 seq 增量返回；/api/ota 写入成功后设备自动重启，页面会等待重新上线并刷新版本号。固件 v0.3.0 已启用 SoftAP 与 HTTP 服务，手机连热点后打开 http://192.168.4.1 即可使用。控制台输入与接收机走同一条链路：/api/input 下发 5 路 RC PWM 脉宽，经 pwm_input 中值滤波与超时判定后进入同一状态机并由 light_output_apply 驱动 8 路引脚；接管期间页面每 100ms 持续下发，停止刷新满 300ms 与接收机丢信号一样进入失效保护，点“释放输入”或“上电复位”回到真实 PWM。</p>
+          <p class="access-foot">mask 为 8 位逻辑输出掩码，bit0–bit7 依次是刹车、倒车、左转向、右转向、大灯、DIY1、DIY2、DIY3；config 除 failsafe_enable 外均为整数。/api/logs 按 seq 增量返回；/api/ota 写入成功后设备自动重启，页面会等待重新上线并刷新版本号。当前固件已启用 SoftAP 与 HTTP 服务，手机连热点后打开 http://192.168.4.1 即可使用。DIY 模式 1～5 的亮灯组合与顺序在“参数”页编辑，随 /api/config 同步并写入 NVS。控制台输入与接收机走同一条链路：/api/input 下发 5 路 RC PWM 脉宽，经 pwm_input 中值滤波与超时判定后进入同一状态机并由 light_output_apply 驱动 8 路引脚；接管期间页面每 100ms 持续下发，停止刷新满 300ms 与接收机丢信号一样进入失效保护，点“释放输入”或“上电复位”回到真实 PWM。</p>
         </div>
       </div>
     </section>
@@ -1336,6 +1424,13 @@ const THR = { NEUTRAL: 0, FORWARD: 1, BRAKE: 2, REVERSE: 3 };
 const TURN = { NONE: 0, LEFT: 1, RIGHT: 2 };
 /* AUX 档位 light_aux_pos_t */
 const AUX = { LOW: 0, MID: 1, HIGH: 2 };
+/* DIY 按键反转档位 light_diy_mode_t：0 全灭，1/2/3 单灯，4 三灯交替，5 两两依次，下一反转循环回 0 */
+const DIY = { OFF: 0, SINGLE1: 1, SINGLE2: 2, SINGLE3: 3, ALTERNATE: 4, PAIR: 5, COUNT: 6 };
+const DIY_STEP_MS = 1000;
+
+/* DIY 模式 1..5 的默认亮灯序列（每步 3-bit 组合掩码：bit0=DIY1 bit1=DIY2 bit2=DIY3） */
+const DIY_MAX_STEPS = 6;
+const DIY_DEFAULT_PATTERNS = [[1], [2], [4], [1, 2, 4], [3, 6, 5]];
 
 /* 默认配置，对应 light_logic.c 的 s_default_config */
 const DEFAULT_CONFIG = Object.freeze({
@@ -1354,6 +1449,7 @@ const DEFAULT_CONFIG = Object.freeze({
   failsafe_timeout_ms: 300,
   failsafe_recover_ms: 500,
   failsafe_enable: true,
+  diy_patterns: [[1], [2], [4], [1, 2, 4], [3, 6, 5]],
 });
 
 /* 全局闪烁相位：周期前半段亮，时间基用绝对毫秒 */
@@ -1378,6 +1474,12 @@ function logicInit(logic, cfg, now) {
   logic.aux_stable = [AUX.MID, AUX.LOW, AUX.LOW];
   logic.aux_change_ms = [now, now, now];
 
+  /* 上电 DIY 全灭；AUX3 首次稳定档位只作基线 */
+  logic.diy_mode = DIY.OFF;
+  logic.diy_btn_seen = false;
+  logic.diy_btn_pos = AUX.LOW;
+  logic.diy_pattern_start_ms = now;
+
   logic.headlight_on = false;
   logic.auto_last_forward_ms = now;
 
@@ -1389,9 +1491,32 @@ function logicInit(logic, cfg, now) {
   logic.recover_start_ms = now;
 }
 
+/* 直接设置 DIY 档位（控制台模式按钮），mode 非法忽略；进入图案档位从第 1 步重新计时 */
+function diySetMode(logic, mode, now) {
+  if (!Number.isFinite(mode)) return;
+  mode = Math.trunc(mode);
+  if (mode < 0 || mode >= DIY.COUNT) return;
+  logic.diy_mode = mode;
+  logic.diy_pattern_start_ms = now;
+}
+
+/* AUX3 作为 DIY 按键：首次稳定位置仅作基线，之后每次稳定反转切一档（0..5 循环） */
+function diyNoteButtonStable(logic, pos, now) {
+  if (!logic.diy_btn_seen) {
+    logic.diy_btn_seen = true;
+    logic.diy_btn_pos = pos;
+    return;
+  }
+  if (pos === logic.diy_btn_pos) return;
+  logic.diy_btn_pos = pos;
+  logic.diy_mode = (logic.diy_mode + 1) % DIY.COUNT;
+  logic.diy_pattern_start_ms = now;
+}
+
 /* AUX 三档输入与去抖；输入丢失立即回落默认档，不走去抖 */
 function updateAux(logic, inSnap, now) {
   const c = logic.cfg;
+  const aux3Idx = 2;
   for (let i = 0; i < 3; i++) {
     const ch = IN_CH.AUX1 + i;
     if (inSnap && inSnap.valid[ch]) {
@@ -1408,12 +1533,23 @@ function updateAux(logic, inSnap, now) {
       if (logic.aux_stable[i] !== logic.aux_raw[i] &&
           (now - logic.aux_change_ms[i]) >= c.aux_debounce_ms) {
         logic.aux_stable[i] = logic.aux_raw[i];
+        if (i === aux3Idx) {
+          diyNoteButtonStable(logic, logic.aux_stable[i], now);
+        }
+      } else if (i === aux3Idx && !logic.diy_btn_seen &&
+                 logic.aux_stable[i] === logic.aux_raw[i]) {
+        /* 上电首次收到就是稳定有效档位：记为基线，不当作反转 */
+        diyNoteButtonStable(logic, logic.aux_stable[i], now);
       }
     } else {
       const def = i === 0 ? AUX.MID : AUX.LOW;
       logic.aux_raw[i] = def;
       logic.aux_stable[i] = def;
       logic.aux_change_ms[i] = now;
+      if (i === aux3Idx) {
+        /* AUX3 丢失不算反转，档位保持不变；恢复后首个稳定位置重新作基线 */
+        logic.diy_btn_seen = false;
+      }
     }
   }
 }
@@ -1505,6 +1641,34 @@ function updateHeadlight(logic, now) {
   }
 }
 
+/* 某档位当前生效的亮灯序列：优先取运行配置，非法时回落默认序列 */
+function diyStepsForMode(mode, cfg = null) {
+  const m = mode | 0;
+  if (m <= 0 || m >= DIY.COUNT) return [];
+  const source = cfg || (typeof config !== 'undefined' ? config : DEFAULT_CONFIG);
+  const pats = source && source.diy_patterns;
+  const raw = pats && Array.isArray(pats[m - 1]) ? pats[m - 1] : null;
+  if (raw && raw.length) return raw;
+  return DIY_DEFAULT_PATTERNS[m - 1];
+}
+
+function diyComboToMask(combo) {
+  let m = 0;
+  if (combo & 1) m |= 1 << OUT_BIT.DIY1;
+  if (combo & 2) m |= 1 << OUT_BIT.DIY2;
+  if (combo & 4) m |= 1 << OUT_BIT.DIY3;
+  return m;
+}
+
+/* DIY 输出：由 AUX3 档位与配置的组合序列决定；多步按 1s 步进循环，单步常亮 */
+function diyOutputs(logic, now) {
+  const mode = logic.diy_mode | 0;
+  const steps = diyStepsForMode(mode, logic.cfg);
+  if (!steps.length) return 0;
+  const stepIdx = Math.floor(Math.max(0, now - logic.diy_pattern_start_ms) / DIY_STEP_MS) % steps.length;
+  return diyComboToMask((steps[stepIdx] | 0) & 7);
+}
+
 function normalTick(logic, inSnap, now) {
   const c = logic.cfg;
   updateAux(logic, inSnap, now);
@@ -1527,17 +1691,8 @@ function normalTick(logic, inSnap, now) {
     else if (logic.turn_dir === TURN.RIGHT) mask |= 1 << OUT_BIT.TURN_R;
   }
 
-  /* DIY 场景：低=全灭、中=DIY1、高=DIY1+DIY2+DIY3 */
-  switch (logic.aux_stable[2]) {
-    case AUX.MID:
-      mask |= 1 << OUT_BIT.DIY1;
-      break;
-    case AUX.HIGH:
-      mask |= (1 << OUT_BIT.DIY1) | (1 << OUT_BIT.DIY2) | (1 << OUT_BIT.DIY3);
-      break;
-    default:
-      break;
-  }
+  /* DIY 场景：由 AUX3 按键反转次数决定 */
+  mask |= diyOutputs(logic, now);
   return mask;
 }
 
@@ -1613,11 +1768,19 @@ const AUX_KEYS = ['aux1', 'aux2', 'aux3'];
 const THR_NAMES = ['中位', '前进', '刹车', '倒车'];
 const TURN_NAMES = ['无', '左转', '右转'];
 const AUX_NAMES = ['低档', '中档', '高档'];
+/* DIY 档位：0 全灭，1..5 为模式1..5（默认序列见 DEFAULT_CONFIG.diy_patterns，可在参数页调整） */
+const DIY_NAMES = ['全灭', '模式1', '模式2', '模式3', '模式4', '模式5'];
+const DIY_COMBO_NAMES = ['全灭', 'DIY1', 'DIY2', 'DIY1+DIY2', 'DIY3', 'DIY1+DIY3', 'DIY2+DIY3', 'DIY1+DIY2+DIY3'];
+const DIY_COMBO_SHORT = ['-', '1', '2', '12', '3', '13', '23', '123'];
 
 const AUX_ROWS = [
   { key: 'aux1', ch: 'CH3', gpio: 'GPIO3', name: 'AUX1 大灯', segs: [['低', '灭'], ['中', '自动'], ['高', '常亮']], modeNames: ['灭', '自动', '常亮'] },
   { key: 'aux2', ch: 'CH4', gpio: 'GPIO4', name: 'AUX2 双闪', segs: [['低', '关'], ['中', '仅失效'], ['高', '常开']], modeNames: ['关', '仅失效时双闪', '常开双闪'] },
-  { key: 'aux3', ch: 'CH5', gpio: 'GPIO5', name: 'AUX3 DIY', segs: [['低', '全关'], ['中', 'DIY1'], ['高', '全亮']], modeNames: ['全关', 'DIY1', 'DIY1+2+3'] },
+  {
+    key: 'aux3', ch: 'CH5', gpio: 'GPIO5', name: 'AUX3 DIY 模式',
+    segs: [['全灭', '关'], ['模式1', ''], ['模式2', ''], ['模式3', ''], ['模式4', ''], ['模式5', '']],
+    modeNames: ['全灭', '模式1', '模式2', '模式3', '模式4', '模式5'], diyButtons: true,
+  },
 ];
 
 const CONFIG_GROUPS = [
@@ -1722,11 +1885,14 @@ const SCENARIOS = [
     ],
   },
   {
-    id: 'diy', name: 'DIY 三档切换', duration: 2800,
+    id: 'diy', name: 'DIY 按键反转 6 次', duration: 9600,
     events: [
-      { t: 200, in: { aux3: 'mid' } },
-      { t: 900, in: { aux3: 'high' } },
-      { t: 1700, in: { aux3: 'low' } },
+      { t: 200, in: { aux3: 'high' } },  /* 反转 1 → DIY1 */
+      { t: 900, in: { aux3: 'low' } },   /* 反转 2 → DIY2 */
+      { t: 1600, in: { aux3: 'high' } }, /* 反转 3 → DIY3 */
+      { t: 2500, in: { aux3: 'low' } },  /* 反转 4 → 三灯交替，看 3s */
+      { t: 5800, in: { aux3: 'high' } }, /* 反转 5 → 两两依次，看 3s */
+      { t: 9100, in: { aux3: 'low' } },  /* 反转 6 → 全灭 */
     ],
   },
   {
@@ -1738,12 +1904,13 @@ const SCENARIOS = [
     ],
   },
   {
-    id: 'aux-loss', name: 'AUX 丢失回落默认档', duration: 3600,
+    id: 'aux-loss', name: 'AUX3 丢失不计反转、档位保持', duration: 3800,
     events: [
-      { t: 200, in: { aux3: 'high' } },
-      { t: 1000, valid: { aux3: false } },
-      { t: 1200, in: { aux1: 'high' } },
-      { t: 2000, valid: { aux1: false } },
+      { t: 200, in: { aux3: 'high' } },                 /* 反转 1 → DIY1 */
+      { t: 800, in: { aux3: 'low' } },                  /* 反转 2 → DIY2 */
+      { t: 1600, valid: { aux3: false } },              /* 按键丢失：不计数，DIY2 保持 */
+      { t: 2300, in: { aux3: 'low' }, valid: { aux3: true } }, /* 恢复：首个稳定位置重新作基线 */
+      { t: 2900, in: { aux3: 'high' } },                /* 反转 3 → DIY3 */
     ],
   },
 ];
@@ -1752,7 +1919,23 @@ const SCENARIOS = [
  * 3. 运行时状态
  * ==================================================================== */
 const WINDOW_MS = 10000;
-const config = { ...DEFAULT_CONFIG };
+function cloneDiyPatterns(src) {
+  return (src || DEFAULT_CONFIG.diy_patterns).map(steps => Array.isArray(steps) ? steps.slice() : []);
+}
+function normalizeDiyPatterns(src) {
+  const out = [];
+  for (let i = 0; i < DIY.COUNT - 1; i++) {
+    let steps = Array.isArray(src) && Array.isArray(src[i]) ? src[i] : null;
+    if (steps) {
+      steps = steps.map(v => Math.trunc(Number(v)))
+        .filter(v => Number.isFinite(v) && v >= 1 && v <= 7)
+        .slice(0, DIY_MAX_STEPS);
+    }
+    out.push(steps && steps.length ? steps : DEFAULT_CONFIG.diy_patterns[i].slice());
+  }
+  return out;
+}
+const config = { ...DEFAULT_CONFIG, diy_patterns: cloneDiyPatterns(DEFAULT_CONFIG.diy_patterns) };
 const logic = {};
 let inputs = {
   width: { thr: 1500, steer: 1500, aux1: 1500, aux2: 1000, aux3: 1000 },
@@ -1918,6 +2101,8 @@ function initDom() {
   dom.cfgGroups = $('#cfgGroups');
   dom.cfgAuxWarn = $('#cfgAuxWarn');
   dom.btnResetCfg = $('#btnResetCfg');
+  dom.btnResetDiy = $('#btnResetDiy');
+  dom.diyPatternList = $('#diyPatternList');
   dom.logList = $('#logList');
   dom.btnClearLog = $('#btnClearLog');
   dom.scopeCanvas = $('#scope');
@@ -1975,8 +2160,8 @@ function buildAuxRows() {
           <span>µs</span>
         </div>
       </div>
-      <div class="seg">
-        ${row.segs.map((s, i) => `<button type="button" data-band="${i}">${s[0]}<small>${s[1]}</small></button>`).join('')}
+      <div class="seg${row.diyButtons ? ' modes' : ''}">
+        ${row.segs.map((s, i) => `<button type="button" data-band="${i}"${row.diyButtons ? ` data-diy-mode="${i}" aria-label="DIY 模式 ${s[0]}"` : ''}>${s[0]}<small>${s[1]}</small></button>`).join('')}
       </div>
       <div class="aux-cap" data-auxcap="${row.key}">—</div>
     </div>`).join('');
@@ -2051,11 +2236,15 @@ function syncConfigUI() {
 function syncConfigModifiedUI() {
   let anyMod = false;
   for (const key of Object.keys(DEFAULT_CONFIG)) {
+    if (key === 'diy_patterns') continue;
     const changed = config[key] !== DEFAULT_CONFIG[key];
     if (changed) anyMod = true;
     const row = dom.cfgRows[key];
     if (row) row.classList.toggle('mod', changed);
   }
+  const diyMod = JSON.stringify(config.diy_patterns) !== JSON.stringify(DEFAULT_CONFIG.diy_patterns);
+  if (diyMod) anyMod = true;
+  if (dom.btnResetDiy) dom.btnResetDiy.disabled = !diyMod;
   dom.btnResetCfg.disabled = !anyMod;
   dom.cfgAuxWarn.hidden = !(config.aux_low_threshold_us >= config.aux_high_threshold_us);
 }
@@ -2098,8 +2287,9 @@ function onConfigChanged() {
 }
 
 function resetConfig() {
-  Object.assign(config, DEFAULT_CONFIG);
+  Object.assign(config, DEFAULT_CONFIG, { diy_patterns: cloneDiyPatterns(DEFAULT_CONFIG.diy_patterns) });
   syncConfigUI();
+  buildDiyPatternUI();
   onConfigChanged();
   log('sys', '参数已恢复默认值（s_default_config）');
 }
@@ -2119,8 +2309,11 @@ function syncInputsUI(opts = {}) {
     const key = row.key;
     const num = dom.auxNums[i];
     if (force || document.activeElement !== num) num.value = inputs.width[key];
-    const band = auxBand(inputs.width[key]);
-    dom.auxSegs[i].forEach((btn, b) => btn.classList.toggle('active', b === band));
+    if (!row.diyButtons) {
+      const band = auxBand(inputs.width[key]);
+      dom.auxSegs[i].forEach((btn, b) => btn.classList.toggle('active', b === band));
+    }
+    /* DIY 模式按钮的选中态由 renderAuxCaptions 按 logic.diy_mode 同步 */
   });
   dom.sigBtns.forEach(btn => {
     const key = btn.dataset.sig;
@@ -2132,18 +2325,127 @@ function syncInputsUI(opts = {}) {
   renderAuxCaptions();
 }
 
+/* DIY 模式展示辅助 */
+function diyComboName(mask) {
+  return DIY_COMBO_NAMES[(mask | 0) & 7] || '全灭';
+}
+function diyModeDesc(mode) {
+  const m = mode | 0;
+  if (m <= 0 || m >= DIY.COUNT) return '三盏全灭';
+  const steps = diyStepsForMode(m);
+  if (steps.length === 1) return `常亮：${diyComboName(steps[0])}`;
+  return `循环：${steps.map(x => diyComboName(x)).join(' → ')}，每步 1s`;
+}
+function diySeqShort(steps) {
+  if (!steps || !steps.length) return '—';
+  if (steps.length === 1) return diyComboName(steps[0]);
+  return steps.map(x => DIY_COMBO_SHORT[(x | 0) & 7] || '?').join('→');
+}
+
+function buildDiyPatternUI() {
+  const list = dom.diyPatternList;
+  if (!list) return;
+  const lightNames = ['DIY1', 'DIY2', 'DIY3'];
+  const lightColors = ['#5eead4', '#60a5fa', '#c084fc'];
+  const cards = [];
+  for (let mode = 1; mode < DIY.COUNT; mode++) {
+    const steps = diyStepsForMode(mode);
+    const def = DEFAULT_CONFIG.diy_patterns[mode - 1];
+    const mod = JSON.stringify(steps) !== JSON.stringify(def);
+    const rows = steps.map((mask, si) => `
+      <div class="diy-step" data-diy-step="${si}">
+        <div class="diy-step-top">
+          <span class="diy-step-no">步骤 ${si + 1} · 亮 1s</span>
+          <div class="diy-step-btns">
+            <button type="button" data-diy-act="up" data-mode="${mode}" data-step="${si}"${si === 0 ? ' disabled' : ''} aria-label="上移">↑</button>
+            <button type="button" data-diy-act="down" data-mode="${mode}" data-step="${si}"${si === steps.length - 1 ? ' disabled' : ''} aria-label="下移">↓</button>
+            <button type="button" data-diy-act="del" data-mode="${mode}" data-step="${si}"${steps.length <= 1 ? ' disabled' : ''} aria-label="删除步骤">✕</button>
+          </div>
+        </div>
+        <div class="diy-combo">
+          ${[0, 1, 2].map(li => `<button type="button" data-diy-act="light" data-mode="${mode}" data-step="${si}" data-light="${li}" class="${mask & (1 << li) ? 'on' : ''}" style="--c:${lightColors[li]}" aria-pressed="${mask & (1 << li) ? 'true' : 'false'}">${lightNames[li]}</button>`).join('')}
+        </div>
+      </div>`).join('');
+    cards.push(`<div class="diy-pat-card${mod ? ' mod' : ''}" data-diy-card="${mode}">
+      <div class="diy-pat-top">
+        <span class="diy-pat-title">${DIY_NAMES[mode]}<i class="mod-dot" title="已改动"></i><code>mode ${mode}</code></span>
+        <span class="diy-pat-seq">${diySeqShort(steps)}</span>
+      </div>
+      ${rows}
+      <button type="button" class="diy-add" data-diy-act="add" data-mode="${mode}"${steps.length >= DIY_MAX_STEPS ? ' disabled' : ''}>＋ 添加步骤（${steps.length}/${DIY_MAX_STEPS}）</button>
+    </div>`);
+  }
+  list.innerHTML = cards.join('');
+  refreshDiyModeButtons();
+}
+
+function refreshDiyModeButtons() {
+  const aux3Idx = AUX_ROWS.findIndex(r => r.diyButtons);
+  if (aux3Idx < 0 || !dom.auxSegs[aux3Idx]) return;
+  dom.auxSegs[aux3Idx].forEach((btn, mode) => {
+    const small = btn.querySelector('small');
+    if (!small) return;
+    if (mode === 0) { small.textContent = '关'; return; }
+    small.textContent = diySeqShort(diyStepsForMode(mode));
+  });
+}
+
+function applyDiyPatternEdit(mode, steps) {
+  if (mode < 1 || mode >= DIY.COUNT) return;
+  config.diy_patterns[mode - 1] = steps.slice(0, DIY_MAX_STEPS);
+  buildDiyPatternUI();
+  syncConfigModifiedUI();
+  onConfigChanged();
+  log('dim', `参数：${DIY_NAMES[mode]} 顺序 = ${diyModeDesc(mode)}`);
+}
+
+function resetDiyPatterns() {
+  config.diy_patterns = cloneDiyPatterns(DEFAULT_CONFIG.diy_patterns);
+  buildDiyPatternUI();
+  syncConfigModifiedUI();
+  onConfigChanged();
+  log('sys', 'DIY 模式亮灯顺序已恢复默认');
+  toast('已恢复默认顺序');
+}
+
 function renderAuxCaptions() {
   AUX_ROWS.forEach((row, i) => {
     const key = row.key;
     const raw = logic.aux_raw ? logic.aux_raw[i] : AUX.LOW;
     const stable = logic.aux_stable ? logic.aux_stable[i] : AUX.LOW;
-    let txt = `稳定档：${AUX_NAMES[stable]} · ${row.modeNames[stable]}`;
-    if (!inputs.valid[key]) {
-      txt += ' · 信号丢失，回落默认档';
-    } else if (raw !== stable) {
-      const elapsed = Math.max(0, simTime - (logic.aux_change_ms ? logic.aux_change_ms[i] : simTime));
-      const remain = Math.max(0, config.aux_debounce_ms - elapsed);
-      txt += ` ｜ 去抖中 → ${AUX_NAMES[raw]}（${remain}ms）`;
+    let txt;
+    if (row.diyButtons) {
+      const dm = clamp(logic.diy_mode | 0, 0, DIY.COUNT - 1);
+      dom.auxSegs[i].forEach((btn, idx) => btn.classList.toggle('active', idx === dm));
+      if (dm === DIY.OFF) {
+        txt = 'DIY 模式：全灭';
+      } else {
+        const steps = diyStepsForMode(dm);
+        const multi = steps.length > 1;
+        txt = `DIY 模式：${DIY_NAMES[dm]} · ${multi ? '循环 ' + steps.map(x => diyComboName(x)).join(' → ') : '常亮 ' + diyComboName(steps[0])}`;
+        if (mode === 'device') {
+          if (multi) txt += ' · 图案由设备实际输出';
+        } else if (multi) {
+          const idx = Math.floor(Math.max(0, simTime - logic.diy_pattern_start_ms) / DIY_STEP_MS) % steps.length;
+          txt += ` · 当前 ${diyComboName(steps[idx])}（每步 1s）`;
+        }
+      }
+      if (!inputs.valid[key]) {
+        txt += ' · 按键信号丢失，档位保持';
+      } else if (raw !== stable) {
+        const elapsed = Math.max(0, simTime - (logic.aux_change_ms ? logic.aux_change_ms[i] : simTime));
+        const remain = Math.max(0, config.aux_debounce_ms - elapsed);
+        txt += ` ｜ 去抖中 → ${AUX_NAMES[raw]}（${remain}ms）`;
+      }
+    } else {
+      txt = `稳定档：${AUX_NAMES[stable]} · ${row.modeNames[stable]}`;
+      if (!inputs.valid[key]) {
+        txt += ' · 信号丢失，回落默认档';
+      } else if (raw !== stable) {
+        const elapsed = Math.max(0, simTime - (logic.aux_change_ms ? logic.aux_change_ms[i] : simTime));
+        const remain = Math.max(0, config.aux_debounce_ms - elapsed);
+        txt += ` ｜ 去抖中 → ${AUX_NAMES[raw]}（${remain}ms）`;
+      }
     }
     const el = dom.auxCaps[i];
     if (el.textContent !== txt) el.textContent = txt;
@@ -2183,8 +2485,9 @@ function renderLive() {
   dom.stHaz.textContent = hazTxt;
   dom.stHaz.className = hazCls;
 
-  let diyTxt = ['关', 'DIY1', 'DIY1+2+3'][logic.aux_stable[2]] || '—';
-  let diyCls = logic.aux_stable[2] === AUX.LOW ? 'v-dim' : 'v-cyan';
+  const diyMode = clamp(logic.diy_mode | 0, 0, DIY.COUNT - 1);
+  let diyTxt = DIY_NAMES[diyMode] || '—';
+  let diyCls = diyMode === DIY.OFF ? 'v-dim' : 'v-cyan';
   if (logic.failsafe) { diyTxt = '关 · 失效'; diyCls = 'v-dim'; }
   dom.stDiy.textContent = diyTxt;
   dom.stDiy.className = diyCls;
@@ -2269,6 +2572,7 @@ function renderStateStrip() {
       ['固件版本', device.fw || '—'],
       ['状态刷新', '200ms 轮询 /api/state'],
       ['输出掩码', `0x${hex2(lastMask)}`],
+      ['DIY 模式', `${logic.diy_mode | 0} · ${DIY_NAMES[logic.diy_mode | 0] || '—'}`],
     ];
   } else {
     const ago = t => simTime >= t ? `${simTime - t}ms` : '—';
@@ -2281,6 +2585,15 @@ function renderStateStrip() {
       ['大灯自动', logic.auto_last_forward_ms > 0 ? `距最后前进 ${ago(logic.auto_last_forward_ms)}` : '未记录'],
       ['AUX 原始档', logic.aux_raw.map(x => AUX_NAMES[x][0]).join(' / ')],
       ['AUX 稳定档', logic.aux_stable.map(x => AUX_NAMES[x][0]).join(' / ')],
+      ['DIY 模式', `${logic.diy_mode | 0} · ${DIY_NAMES[logic.diy_mode | 0] || '—'}`],
+      ['DIY 图案步进', (() => {
+        const dm = logic.diy_mode | 0;
+        if (dm <= 0) return logic.diy_btn_seen ? `按键基线：${AUX_NAMES[logic.diy_btn_pos]}` : '等待按键基线';
+        const steps = diyStepsForMode(dm);
+        const elapsed = Math.max(0, simTime - logic.diy_pattern_start_ms);
+        if (steps.length <= 1) return `单步常亮 ${diyComboName(steps[0])}`;
+        return `${Math.floor(elapsed / DIY_STEP_MS) % steps.length + 1}/${steps.length} · ${elapsed}ms`;
+      })()],
       ['失效恢复计时', logic.failsafe ? (logic.recover_timing ? `${simTime - logic.recover_start_ms} / ${config.failsafe_recover_ms} ms` : '未开始') : '—'],
     ];
   }
@@ -2479,6 +2792,7 @@ function captureState() {
     hl: logic.headlight_on,
     auxRaw: logic.aux_raw.slice(),
     auxStable: logic.aux_stable.slice(),
+    diy: logic.diy_mode,
     mask: lastMask,
   };
 }
@@ -2506,8 +2820,12 @@ function detectChanges(prev, mask) {
     }
     if (logic.aux_stable[i] !== prev.auxStable[i]) {
       const lost = !inputs.valid[key];
-      log('state', `AUX${i + 1} 稳定档：${AUX_NAMES[prev.auxStable[i]]} → ${AUX_NAMES[logic.aux_stable[i]]}${lost ? '（信号丢失回落默认档）' : ''}`);
+      const note = lost ? (i === 2 ? '（按键信号丢失，不计反转）' : '（信号丢失回落默认档）') : '';
+      log('state', `AUX${i + 1} 稳定档：${AUX_NAMES[prev.auxStable[i]]} → ${AUX_NAMES[logic.aux_stable[i]]}${note}`);
     }
+  }
+  if (logic.diy_mode !== prev.diy) {
+    log('state', `DIY 模式：${DIY_NAMES[prev.diy]} → ${DIY_NAMES[logic.diy_mode]}（${diyModeDesc(logic.diy_mode)}）`);
   }
 
   if (logic.headlight_on !== prev.hl) {
@@ -2720,9 +3038,14 @@ async function fetchJson(url, opts = {}, timeout = 1800) {
 function applyInitialDeviceConfig(cfg) {
   if (!cfg || typeof cfg !== 'object') return;
   for (const key of Object.keys(DEFAULT_CONFIG)) {
+    if (key === 'diy_patterns') continue;
     if (typeof cfg[key] === typeof DEFAULT_CONFIG[key]) config[key] = cfg[key];
   }
+  if (Array.isArray(cfg.diy_patterns)) {
+    config.diy_patterns = normalizeDiyPatterns(cfg.diy_patterns);
+  }
   syncConfigUI();
+  buildDiyPatternUI();
   renderZones();
 }
 
@@ -2754,6 +3077,13 @@ function applyDeviceState(st, initial = false) {
     logic.aux_stable = st.aux_stable.slice(0, 3).map(x => clamp(x | 0, 0, 2));
     logic.aux_raw = logic.aux_stable.slice();
     logic.aux_change_ms = [simTime, simTime, simTime];
+  }
+  if (typeof st.diy_mode === 'number') {
+    const prevDm = logic.diy_mode;
+    logic.diy_mode = clamp(st.diy_mode | 0, 0, DIY.COUNT - 1);
+    if (!initial && logic.diy_mode !== prevDm) {
+      log('state', `DIY 模式：${DIY_NAMES[prevDm] || '—'} → ${DIY_NAMES[logic.diy_mode]}（${diyModeDesc(logic.diy_mode)}）`);
+    }
   }
   if (device) {
     device.inputOverride = st.input_override === true;
@@ -2987,6 +3317,28 @@ function ensureDeviceOverride() {
   if (!device.streamTimer) {
     device.streamTimer = setInterval(() => { postDeviceInputs(); }, 100);
   }
+}
+
+/* 控制台直接选中 DIY 模式：仿真直接写入状态机档位；设备模式经 /api/action diy_mode 下发，
+   不改变遥控 AUX3 按键反转逻辑，后续按键反转仍从所选模式继续累加 */
+function triggerDiyMode(target) {
+  target = clamp(target | 0, 0, DIY.COUNT - 1);
+  if (mode === 'device' && device) {
+    ensureDeviceOverride();
+    pushDeviceInputs();
+    fetchJson(device.base + '/api/action', { method: 'POST', body: JSON.stringify({ cmd: 'diy_mode', mode: target }) }, 1200)
+      .then(() => {
+        if (!device) return;
+        diySetMode(logic, target, simTime);
+        log('state', `DIY 模式：${DIY_NAMES[target]}（已下发到设备）`);
+        renderLive();
+      })
+      .catch(() => toast('设备拒绝了 DIY 模式切换'));
+    return;
+  }
+  diySetMode(logic, target, simTime);
+  log('state', `DIY 模式：${DIY_NAMES[target]}（${diyModeDesc(target)}）`);
+  renderLive();
 }
 
 function stopDeviceOverrideStream() {
@@ -3356,19 +3708,26 @@ function bindEvents() {
     pushDeviceInputs();
   }));
 
-  /* AUX 三档 */
+  /* AUX 三档 / DIY 模式直选 */
   AUX_ROWS.forEach((row, i) => {
     const block = dom.auxBlocks[i];
     const num = dom.auxNums[i];
-    dom.auxSegs[i].forEach((btn, band) => btn.addEventListener('click', () => {
-      const v = [1000, 1500, 2000][band];
-      interruptScenario();
-      markChannelOverrideValid(row.key);
-      inputs.width[row.key] = v;
-      syncInputsUI({ force: true });
-      log('dim', `输入：${row.name} = ${v}µs（${AUX_NAMES[band]}）`);
-      pushDeviceInputs();
-    }));
+    if (row.diyButtons) {
+      dom.auxSegs[i].forEach((btn, modeIdx) => btn.addEventListener('click', () => {
+        interruptScenario();
+        triggerDiyMode(modeIdx);
+      }));
+    } else {
+      dom.auxSegs[i].forEach((btn, band) => btn.addEventListener('click', () => {
+        const v = [1000, 1500, 2000][band];
+        interruptScenario();
+        markChannelOverrideValid(row.key);
+        inputs.width[row.key] = v;
+        syncInputsUI({ force: true });
+        log('dim', `输入：${row.name} = ${v}µs（${AUX_NAMES[band]}）`);
+        pushDeviceInputs();
+      }));
+    }
     num.addEventListener('input', () => {
       const v = parseInt(num.value, 10);
       if (!Number.isFinite(v)) return;
@@ -3502,6 +3861,43 @@ function bindEvents() {
   });
   dom.btnResetCfg.addEventListener('click', resetConfig);
 
+  /* DIY 模式亮灯顺序编辑（事件委托） */
+  dom.diyPatternList.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-diy-act]');
+    if (!btn || btn.disabled) return;
+    const act = btn.dataset.diyAct;
+    const mode = parseInt(btn.dataset.mode, 10);
+    if (mode < 1 || mode >= DIY.COUNT) return;
+    if (act === 'add') {
+      const steps = diyStepsForMode(mode).slice();
+      if (steps.length >= DIY_MAX_STEPS) return;
+      steps.push(1); /* 新步骤默认点亮 DIY1 */
+      applyDiyPatternEdit(mode, steps);
+      return;
+    }
+    const steps = diyStepsForMode(mode).slice();
+    const si = parseInt(btn.dataset.step, 10);
+    if (act === 'up' && si > 0) {
+      [steps[si - 1], steps[si]] = [steps[si], steps[si - 1]];
+    } else if (act === 'down' && si < steps.length - 1) {
+      [steps[si], steps[si + 1]] = [steps[si + 1], steps[si]];
+    } else if (act === 'del' && steps.length > 1) {
+      steps.splice(si, 1);
+    } else if (act === 'light') {
+      const li = parseInt(btn.dataset.light, 10);
+      const next = steps[si] ^ (1 << li);
+      if (!next) {
+        toast('每步至少亮一盏灯；全灭请用“全灭”模式');
+        return;
+      }
+      steps[si] = next;
+    } else {
+      return;
+    }
+    applyDiyPatternEdit(mode, steps);
+  });
+  dom.btnResetDiy.addEventListener('click', resetDiyPatterns);
+
   /* 日志清空 */
   dom.btnClearLog.addEventListener('click', () => {
     logs = [];
@@ -3605,6 +4001,7 @@ function boot() {
   buildAuxRows();
   buildSignalToggles();
   buildConfigPanel();
+  buildDiyPatternUI();
   buildScenarioButtons();
   bindEvents();
   syncConfigUI();

@@ -16,6 +16,7 @@ typedef struct {
     bool headlight_on;
     bool failsafe;
     light_aux_pos_t aux_stable[LIGHT_AUX_COUNT];
+    uint8_t diy_mode; /* DIY 按键反转档位 0..5，见 light_diy_mode_t */
     light_input_snapshot_t inputs; /* 当前生效的输入（真实 PWM 或网页覆盖） */
     light_config_t config;
     uint32_t uptime_ms;
@@ -35,6 +36,9 @@ esp_err_t light_app_set_config(const light_config_t *cfg);
  * 中值滤波、有效性与超时链路，再统一进入 light_logic_update → light_output_apply */
 esp_err_t light_app_set_input_override(const light_input_snapshot_t *snap);
 void light_app_clear_input_override(void);
+
+/* 直接设置 DIY 档位（控制台模式按钮），mode 取值 0..5，见 light_diy_mode_t */
+esp_err_t light_app_set_diy_mode(uint8_t mode);
 
 /* 逻辑上电复位：状态机回到初始状态，并清除输入接管 */
 esp_err_t light_app_reset(void);

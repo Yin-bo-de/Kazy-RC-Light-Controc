@@ -172,6 +172,7 @@ esp_err_t light_app_get_status(light_app_status_t *out)
     for (int i = 0; i < LIGHT_AUX_COUNT; i++) {
         out->aux_stable[i] = s_logic.aux_stable[i];
     }
+    out->diy_mode = (uint8_t)s_logic.diy_mode;
     out->inputs = s_last_inputs;
     out->config = s_cfg;
     out->input_override = pwm_input_override_active();
@@ -216,6 +217,24 @@ esp_err_t light_app_set_input_override(const light_input_snapshot_t *snap)
 void light_app_clear_input_override(void)
 {
     pwm_input_override_clear();
+}
+
+esp_err_t light_app_set_diy_mode(uint8_t mode)
+{
+    if (mode >= (uint8_t)LIGHT_DIY_MODE_COUNT) {
+        return ESP_ERR_INVALID_ARG;
+    }
+    if (!s_lock) {
+        return ESP_ERR_INVALID_STATE;
+    }
+
+    uint32_t now_ms = (uint32_t)(esp_timer_get_time() / 1000);
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    light_logic_set_diy_mode(&s_logic, (light_diy_mode_t)mode, now_ms);
+    xSemaphoreGive(s_lock);
+
+    ESP_LOGI(TAG, "DIY 档位已直接切换为 %u", (unsigned)mode);
+    return ESP_OK;
 }
 
 esp_err_t light_app_reset(void)

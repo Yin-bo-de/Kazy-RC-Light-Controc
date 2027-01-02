@@ -42,7 +42,7 @@
 #define WEB_LOG_LINE_LEN  160
 
 /* JSON 请求体与 OTA 写入块大小 */
-#define WEB_JSON_MAX_LEN 1024
+#define WEB_JSON_MAX_LEN 1536
 #define WEB_OTA_CHUNK    2048
 #define WEB_REBOOT_DELAY_US (900 * 1000)
 
@@ -215,6 +215,23 @@ static cJSON *config_to_json(const light_config_t *c)
     cJSON_AddNumberToObject(o, "failsafe_timeout_ms", c->failsafe_timeout_ms);
     cJSON_AddNumberToObject(o, "failsafe_recover_ms", c->failsafe_recover_ms);
     cJSON_AddBoolToObject(o, "failsafe_enable", c->failsafe_enable);
+
+    cJSON *pats = cJSON_AddArrayToObject(o, "diy_patterns");
+    for (int i = 0; pats && i < LIGHT_DIY_PATTERN_COUNT; i++) {
+        cJSON *arr = cJSON_CreateArray();
+        if (!arr) {
+            continue;
+        }
+        const light_diy_pattern_t *pat = &c->diy_patterns[i];
+        int cnt = pat->step_count;
+        if (cnt < 0 || cnt > LIGHT_DIY_MAX_STEPS) {
+            cnt = 0;
+        }
+        for (int s = 0; s < cnt; s++) {
+            cJSON_AddItemToArray(arr, cJSON_CreateNumber((double)pat->steps[s]));
+        }
+        cJSON_AddItemToArray(pats, arr);
+    }
     return o;
 }
 
@@ -236,6 +253,7 @@ static esp_err_t state_get_handler(httpd_req_t *req)
     cJSON_AddNumberToObject(root, "turn", (double)st.turn_dir);
     cJSON_AddBoolToObject(root, "headlight", st.headlight_on);
     cJSON_AddBoolToObject(root, "failsafe", st.failsafe);
+    cJSON_AddNumberToObject(root, "diy_mode", (double)st.diy_mode);
     cJSON_AddBoolToObject(root, "input_override", st.input_override);
 
     cJSON *aux = cJSON_AddArrayToObject(root, "aux_stable");
@@ -408,6 +426,40 @@ static esp_err_t config_post_handler(httpd_req_t *req)
     if (take_u32(root, "failsafe_recover_ms", &u32)) { cfg.failsafe_recover_ms = u32; updated = true; }
     bool en = false;
     if (take_bool(root, "failsafe_enable", &en)) { cfg.failsafe_enable = en; updated = true; }
+
+    cJSON *pats = cJSON_GetObjectItemCaseSensitive(root, "diy_patterns");
+    if (pats) {
+        if (!cJSON_IsArray(pats) || cJSON_GetArraySize(pats) != LIGHT_DIY_PATTERN_COUNT) {
+            cJSON_Delete(root);
+            return send_json_error(req, "400 Bad Request", "diy_patterns 需包含 5 个模式序列");
+        }
+        for (int mi = 0; mi < LIGHT_DIY_PATTERN_COUNT; mi++) {
+            cJSON *arr = cJSON_GetArrayItem(pats, mi);
+            int cnt = cJSON_IsArray(arr) ? cJSON_GetArraySize(arr) : 0;
+            if (cnt < 1 || cnt > LIGHT_DIY_MAX_STEPS) {
+                cJSON_Delete(root);
+                return send_json_error(req, "400 Bad Request", "每个 DIY 模式需 1..6 步");
+            }
+            light_diy_pattern_t pat;
+            memset(&pat, 0, sizeof(pat));
+            pat.step_count = (uint8_t)cnt;
+            for (int s = 0; s < cnt; s++) {
+                cJSON *it = cJSON_GetArrayItem(arr, s);
+                if (!cJSON_IsNumber(it)) {
+                    cJSON_Delete(root);
+                    return send_json_error(req, "400 Bad Request", "DIY 步骤需为数字组合掩码");
+                }
+                int mask = (int)(it->valuedouble + 0.5);
+                if (mask < 0x01 || mask > 0x07) {
+                    cJSON_Delete(root);
+                    return send_json_error(req, "400 Bad Request", "DIY 每步组合需为 1..7");
+                }
+                pat.steps[s] = (uint8_t)mask;
+            }
+            cfg.diy_patterns[mi] = pat;
+            updated = true;
+        }
+    }
     cJSON_Delete(root);
 
     if (!updated) {
@@ -445,6 +497,18 @@ static esp_err_t action_post_handler(httpd_req_t *req)
         light_app_clear_input_override();
         ESP_LOGI(TAG, "已释放输入覆盖，恢复真实 PWM 输入");
         err = ESP_OK;
+    } else if (strcmp(cmd->valuestring, "diy_mode") == 0) {
+        cJSON *mode_item = cJSON_GetObjectItemCaseSensitive(root, "mode");
+        if (!cJSON_IsNumber(mode_item)) {
+            cJSON_Delete(root);
+            return send_json_error(req, "400 Bad Request", "缺少 mode 字段");
+        }
+        int mode = (int)(mode_item->valuedouble + 0.5);
+        if (mode < 0 || mode >= (int)LIGHT_DIY_MODE_COUNT) {
+            cJSON_Delete(root);
+            return send_json_error(req, "400 Bad Request", "mode 超出范围 0..5");
+        }
+        err = light_app_set_diy_mode((uint8_t)mode);
     } else {
         cJSON_Delete(root);
         return send_json_error(req, "400 Bad Request", "未知动作");

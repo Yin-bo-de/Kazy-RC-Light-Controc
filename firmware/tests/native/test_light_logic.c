@@ -293,13 +293,13 @@ static void test_failsafe_trigger_and_recover(void)
     light_logic_t logic;
     light_logic_init(&logic, NULL, 0);
 
-    /* t=20 记录 AUX3 高档变化，t=120 提交，DIY 全亮；最后一次有效输入在 t=120 */
-    light_input_snapshot_t valid = snap(1500, 1500, 1500, 1000, 2000);
-    for (uint32_t t = 20; t <= 100; t += 20) {
-        light_logic_update(&logic, &valid, t);
+    /* 默认输入稳定有效，无输出；最后一次有效输入在 t=120 */
+    light_input_snapshot_t valid = snap_def(1500, 1500);
+    light_output_mask_t m = 0;
+    for (uint32_t t = 20; t <= 120; t += 20) {
+        m = light_logic_update(&logic, &valid, t);
+        CHECK_MASK(m, 0);
     }
-    light_output_mask_t m = light_logic_update(&logic, &valid, 120);
-    CHECK_MASK(m, B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY2) | B(LIGHT_OUT_DIY3));
 
     /* 从 t=140 起全部输入无效：120+300=420 时进入失效保护 */
     light_input_snapshot_t lost = snap_none();
@@ -407,78 +407,179 @@ static void test_headlight_modes(void)
     CHECK_MASK(light_logic_update(&logic, &back_low, 4120), 0);
 }
 
-/* 13. DIY 低/中/高：全关 / DIY1 / DIY1~DIY3 */
-static void test_diy_scenes(void)
+/* 13. DIY 按键反转：1 次 DIY1、2 次 DIY2、3 次 DIY3、4 次交替 1s、5 次两两 1s、6 次全灭并循环 */
+static void test_diy_button_cycle(void)
 {
     light_logic_t logic;
     light_logic_init(&logic, NULL, 0);
 
-    light_input_snapshot_t low = snap(1500, 1500, 1500, 1000, 1000);
+    light_input_snapshot_t low = snap_def(1500, 1500);
+    light_input_snapshot_t high = snap(1500, 1500, 1500, 1000, 2000);
+
+    /* 上电低档：首次稳定有效只记基线，不计数，DIY 全灭 */
     for (uint32_t t = 20; t <= 120; t += 20) {
         CHECK_MASK(light_logic_update(&logic, &low, t), 0);
     }
+    CHECK(logic.diy_mode == LIGHT_DIY_OFF);
 
-    /* AUX3 切中档：t=140 记录变化，t=240 提交 */
-    light_input_snapshot_t mid = snap(1500, 1500, 1500, 1000, 1500);
-    light_logic_update(&logic, &mid, 140);
-    CHECK_MASK(light_logic_update(&logic, &mid, 220), 0); /* 80 < 100 */
-    CHECK_MASK(light_logic_update(&logic, &mid, 240), B(LIGHT_OUT_DIY1)); /* 100 >= 100 */
+    /* 第 1 次反转：低→高，t=140 变化，t=240 满 100ms 提交 → DIY1 */
+    light_logic_update(&logic, &high, 140);
+    CHECK_MASK(light_logic_update(&logic, &high, 220), 0); /* 80 < 100 */
+    CHECK_MASK(light_logic_update(&logic, &high, 240), B(LIGHT_OUT_DIY1));
+    CHECK(logic.diy_mode == LIGHT_DIY_SINGLE1);
+    CHECK_MASK(light_logic_update(&logic, &high, 500), B(LIGHT_OUT_DIY1));
 
-    /* AUX3 切高档：t=260 记录变化，t=360 提交 */
-    light_input_snapshot_t high = snap(1500, 1500, 1500, 1000, 2000);
-    light_logic_update(&logic, &high, 260);
-    CHECK_MASK(light_logic_update(&logic, &high, 340), B(LIGHT_OUT_DIY1)); /* 80 < 100 */
-    CHECK_MASK(light_logic_update(&logic, &high, 360),
-               B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY2) | B(LIGHT_OUT_DIY3));
+    /* 第 2 次反转：高→低，t=520 变化，t=620 提交 → DIY2 */
+    light_logic_update(&logic, &low, 520);
+    CHECK_MASK(light_logic_update(&logic, &low, 600), B(LIGHT_OUT_DIY1));
+    CHECK_MASK(light_logic_update(&logic, &low, 620), B(LIGHT_OUT_DIY2));
+    CHECK(logic.diy_mode == LIGHT_DIY_SINGLE2);
 
-    /* AUX3 切回低档：t=380 记录变化，t=480 提交 */
-    light_input_snapshot_t low2 = snap(1500, 1500, 1500, 1000, 1000);
-    light_logic_update(&logic, &low2, 380);
-    CHECK_MASK(light_logic_update(&logic, &low2, 460),
-               B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY2) | B(LIGHT_OUT_DIY3)); /* 80 < 100 */
-    CHECK_MASK(light_logic_update(&logic, &low2, 480), 0); /* 100 >= 100 */
+    /* 第 3 次反转：低→高，t=640 变化，t=740 提交 → DIY3 */
+    light_logic_update(&logic, &high, 640);
+    CHECK_MASK(light_logic_update(&logic, &high, 720), B(LIGHT_OUT_DIY2));
+    CHECK_MASK(light_logic_update(&logic, &high, 740), B(LIGHT_OUT_DIY3));
+    CHECK(logic.diy_mode == LIGHT_DIY_SINGLE3);
+
+    /* 第 4 次反转：高→低，t=760 变化，t=860 提交 → 三灯交替，每盏 1s，从 DIY1 起 */
+    light_logic_update(&logic, &low, 760);
+    CHECK_MASK(light_logic_update(&logic, &low, 840), B(LIGHT_OUT_DIY3));
+    CHECK_MASK(light_logic_update(&logic, &low, 860), B(LIGHT_OUT_DIY1));
+    CHECK_MASK(light_logic_update(&logic, &low, 1859), B(LIGHT_OUT_DIY1));
+    CHECK_MASK(light_logic_update(&logic, &low, 1860), B(LIGHT_OUT_DIY2));
+    CHECK_MASK(light_logic_update(&logic, &low, 2859), B(LIGHT_OUT_DIY2));
+    CHECK_MASK(light_logic_update(&logic, &low, 2860), B(LIGHT_OUT_DIY3));
+    CHECK_MASK(light_logic_update(&logic, &low, 3859), B(LIGHT_OUT_DIY3));
+    CHECK_MASK(light_logic_update(&logic, &low, 3860), B(LIGHT_OUT_DIY1)); /* 第二轮 */
+    CHECK(logic.diy_mode == LIGHT_DIY_ALTERNATE);
+
+    /* 第 5 次反转：低→高，t=4000 变化，t=4100 提交 → 两两依次 1s：1+2 → 2+3 → 3+1 */
+    CHECK_MASK(light_logic_update(&logic, &high, 4000), B(LIGHT_OUT_DIY1));
+    CHECK_MASK(light_logic_update(&logic, &high, 4099), B(LIGHT_OUT_DIY1));
+    CHECK_MASK(light_logic_update(&logic, &high, 4100), B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY2));
+    CHECK_MASK(light_logic_update(&logic, &high, 5099), B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY2));
+    CHECK_MASK(light_logic_update(&logic, &high, 5100), B(LIGHT_OUT_DIY2) | B(LIGHT_OUT_DIY3));
+    CHECK_MASK(light_logic_update(&logic, &high, 6099), B(LIGHT_OUT_DIY2) | B(LIGHT_OUT_DIY3));
+    CHECK_MASK(light_logic_update(&logic, &high, 6100), B(LIGHT_OUT_DIY3) | B(LIGHT_OUT_DIY1));
+    CHECK_MASK(light_logic_update(&logic, &high, 7100), B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY2));
+    CHECK(logic.diy_mode == LIGHT_DIY_PAIR);
+
+    /* 第 6 次反转：高→低，t=7200 变化，t=7300 提交 → 三灯全灭 */
+    light_logic_update(&logic, &low, 7200);
+    CHECK_MASK(light_logic_update(&logic, &low, 7280), B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY2));
+    CHECK_MASK(light_logic_update(&logic, &low, 7300), 0);
+    CHECK(logic.diy_mode == LIGHT_DIY_OFF);
+    CHECK_MASK(light_logic_update(&logic, &low, 7600), 0);
+
+    /* 第 7 次反转：低→高，t=7700 变化，t=7800 提交 → 循环回 DIY1 */
+    light_logic_update(&logic, &high, 7700);
+    CHECK_MASK(light_logic_update(&logic, &high, 7799), 0);
+    CHECK_MASK(light_logic_update(&logic, &high, 7800), B(LIGHT_OUT_DIY1));
+    CHECK(logic.diy_mode == LIGHT_DIY_SINGLE1);
+
+    /* 上电时 AUX3 已处于高档：首次稳定只作基线，不算反转 */
+    light_logic_init(&logic, NULL, 0);
+    for (uint32_t t = 20; t <= 120; t += 20) {
+        CHECK_MASK(light_logic_update(&logic, &high, t), 0);
+    }
+    CHECK(logic.diy_mode == LIGHT_DIY_OFF);
+    /* 高→低 反转 1 次 → DIY1 */
+    light_logic_update(&logic, &low, 140);
+    CHECK_MASK(light_logic_update(&logic, &low, 240), B(LIGHT_OUT_DIY1));
+
+    /* AUX3 丢失：不计反转、档位保持；恢复后首个稳定位置重新作基线 */
+    light_input_snapshot_t aux3_lost = low;
+    aux3_lost.valid[LIGHT_IN_AUX3] = false;
+    CHECK_MASK(light_logic_update(&logic, &aux3_lost, 260), B(LIGHT_OUT_DIY1));
+    CHECK_MASK(light_logic_update(&logic, &aux3_lost, 500), B(LIGHT_OUT_DIY1));
+    CHECK(logic.diy_mode == LIGHT_DIY_SINGLE1);
+    for (uint32_t t = 520; t <= 620; t += 20) {
+        CHECK_MASK(light_logic_update(&logic, &high, t), B(LIGHT_OUT_DIY1));
+    }
+    CHECK(logic.diy_mode == LIGHT_DIY_SINGLE1);
+    light_logic_update(&logic, &low, 640);
+    CHECK_MASK(light_logic_update(&logic, &low, 740), B(LIGHT_OUT_DIY2));
+    CHECK(logic.diy_mode == LIGHT_DIY_SINGLE2);
+
+    /* 失效保护期间 DIY 全灭；恢复后保持原档位（DIY1） */
+    light_logic_init(&logic, NULL, 0);
+    light_input_snapshot_t neu = snap_def(1500, 1500);
+    light_logic_update(&logic, &neu, 20); /* 低档基线 */
+    light_logic_update(&logic, &high, 40); /* 反转开始，t=140 提交 → DIY1 */
+    for (uint32_t t = 60; t <= 140; t += 20) {
+        light_logic_update(&logic, &high, t);
+    }
+    CHECK_MASK(light_logic_update(&logic, &high, 140), B(LIGHT_OUT_DIY1));
+    light_input_snapshot_t lost = snap_none();
+    for (uint32_t t = 160; t <= 420; t += 20) {
+        CHECK_MASK(light_logic_update(&logic, &lost, t), B(LIGHT_OUT_DIY1)); /* 未到 300ms */
+    }
+    /* t=440 = 140+300：进入失效保护，刹车亮、DIY 灭 */
+    CHECK_MASK(light_logic_update(&logic, &lost, 440), B(LIGHT_OUT_BRAKE));
+    CHECK_MASK(light_logic_update(&logic, &lost, 667),
+               B(LIGHT_OUT_BRAKE) | B(LIGHT_OUT_TURN_L) | B(LIGHT_OUT_TURN_R));
+    /* 恢复输入，t=680 开始计时；满 500ms 后 t=1180 退出失效保护并恢复 DIY1 */
+    CHECK_MASK(light_logic_update(&logic, &high, 680),
+               B(LIGHT_OUT_BRAKE) | B(LIGHT_OUT_TURN_L) | B(LIGHT_OUT_TURN_R)); /* 680%667=13 相位亮 */
+    for (uint32_t t = 700; t <= 1160; t += 20) {
+        CHECK((light_logic_update(&logic, &high, t) & B(LIGHT_OUT_DIY1)) == 0);
+    }
+    CHECK_MASK(light_logic_update(&logic, &high, 1180), B(LIGHT_OUT_DIY1));
+    CHECK(logic.diy_mode == LIGHT_DIY_SINGLE1);
 }
 
-/* 14. AUX 去抖：中途改档重新计时，满 100ms 才提交 */
+/* 14. AUX 去抖：中途改档重新计时，满 100ms 才提交（计数一次反转） */
 static void test_aux_debounce_reset(void)
 {
     light_logic_t logic;
     light_logic_init(&logic, NULL, 0);
 
+    light_input_snapshot_t low = snap_def(1500, 1500);
     light_input_snapshot_t high = snap(1500, 1500, 1500, 1000, 2000);
-    light_logic_update(&logic, &high, 20); /* 记录高档变化 */
     light_input_snapshot_t mid = snap(1500, 1500, 1500, 1000, 1500);
-    light_logic_update(&logic, &mid, 80); /* 中途改回中档，重新计时 */
-    CHECK_MASK(light_logic_update(&logic, &mid, 120), 0); /* 40 < 100 */
-    CHECK_MASK(light_logic_update(&logic, &mid, 160), 0); /* 80 < 100 */
-    CHECK_MASK(light_logic_update(&logic, &mid, 180), B(LIGHT_OUT_DIY1)); /* 100 >= 100 */
+    CHECK_MASK(light_logic_update(&logic, &low, 20), 0); /* 低档基线 */
+    light_logic_update(&logic, &high, 40); /* 记录高档变化 */
+    light_logic_update(&logic, &mid, 100); /* 中途改中档，重新计时 */
+    CHECK_MASK(light_logic_update(&logic, &mid, 160), 0); /* 60 < 100 */
+    CHECK_MASK(light_logic_update(&logic, &mid, 180), 0); /* 80 < 100 */
+    CHECK_MASK(light_logic_update(&logic, &mid, 200), B(LIGHT_OUT_DIY1)); /* 100 >= 100 */
 }
 
-/* 15+16. AUX 丢失立即回落默认档，且不触发失效保护 */
+/* 15+16. AUX2 丢失回落默认档、AUX3 丢失档位保持，且都不触发失效保护 */
 static void test_aux_loss_fallback_no_failsafe(void)
 {
     light_logic_t logic;
     light_logic_init(&logic, NULL, 0);
 
-    light_input_snapshot_t in = snap(1500, 1500, 1500, 2000, 2000);
-    CHECK_MASK(light_logic_update(&logic, &in, 20), 0);  /* 记录变化 */
+    /* AUX3 低档基线 + AUX2 高档变化 */
+    light_input_snapshot_t in = snap(1500, 1500, 1500, 2000, 1000);
+    CHECK_MASK(light_logic_update(&logic, &in, 20), 0);
     CHECK_MASK(light_logic_update(&logic, &in, 100), 0); /* 80 < 100 未提交 */
-    /* t=120 提交 AUX2 高（双闪）和 AUX3 高（DIY 全亮），相位亮 */
+    /* t=120 提交 AUX2 高（双闪），相位亮 */
     CHECK_MASK(light_logic_update(&logic, &in, 120),
-               B(LIGHT_OUT_TURN_L) | B(LIGHT_OUT_TURN_R) | B(LIGHT_OUT_DIY1) |
-                   B(LIGHT_OUT_DIY2) | B(LIGHT_OUT_DIY3));
+               B(LIGHT_OUT_TURN_L) | B(LIGHT_OUT_TURN_R));
 
-    /* AUX2/AUX3 丢失：立即回落默认档，不走去抖；油门/转向仍有效，不触发失效保护 */
-    light_input_snapshot_t lost = in;
+    /* AUX3 反转 1 次：t=140 变高，t=240 提交 → DIY1 */
+    light_input_snapshot_t in2 = snap(1500, 1500, 1500, 2000, 2000);
+    light_logic_update(&logic, &in2, 140);
+    CHECK_MASK(light_logic_update(&logic, &in2, 220),
+               B(LIGHT_OUT_TURN_L) | B(LIGHT_OUT_TURN_R)); /* 220 < 333 相位亮 */
+    CHECK_MASK(light_logic_update(&logic, &in2, 240),
+               B(LIGHT_OUT_TURN_L) | B(LIGHT_OUT_TURN_R) | B(LIGHT_OUT_DIY1));
+
+    /* AUX2/AUX3 丢失：立即回落默认档；AUX3 丢失不计反转、DIY1 保持；不触发失效保护 */
+    light_input_snapshot_t lost = in2;
     lost.valid[LIGHT_IN_AUX2] = false;
     lost.valid[LIGHT_IN_AUX3] = false;
-    CHECK_MASK(light_logic_update(&logic, &lost, 140), 0);
-    for (uint32_t t = 160; t <= 460; t += 20) {
-        CHECK_MASK(light_logic_update(&logic, &lost, t), 0); /* 无刹车、无双闪 */
+    CHECK_MASK(light_logic_update(&logic, &lost, 260), B(LIGHT_OUT_DIY1));
+    for (uint32_t t = 280; t <= 460; t += 20) {
+        CHECK_MASK(light_logic_update(&logic, &lost, t), B(LIGHT_OUT_DIY1)); /* 无刹车、无双闪 */
     }
-    CHECK_MASK(light_logic_update(&logic, &lost, 667), 0); /* 相位亮也没有双闪 */
+    CHECK_MASK(light_logic_update(&logic, &lost, 667), B(LIGHT_OUT_DIY1)); /* 相位亮也没有双闪 */
+    CHECK(logic.diy_mode == LIGHT_DIY_SINGLE1);
 
-    /* AUX1 高档常亮：t=680 记录变化，t=780 提交 */
+    /* AUX1 高档常亮与丢失回落（用新实例避免 DIY 干扰）：t=780 提交，t=800 丢失 */
+    light_logic_init(&logic, NULL, 0);
     light_input_snapshot_t a1_high = snap(1500, 1500, 2000, 1000, 1000);
     light_logic_update(&logic, &a1_high, 680);
     CHECK_MASK(light_logic_update(&logic, &a1_high, 760), 0); /* 80 < 100 */
@@ -612,6 +713,94 @@ static void test_forward_hold_boundary(void)
     CHECK((m & B(LIGHT_OUT_REVERSE)) != 0);
 }
 
+/* 21. 控制台直接设置 DIY 档位：立即生效、图案从第 1 步开始、后续按键反转在该档位基础上累加 */
+static void test_diy_direct_mode_set(void)
+{
+    light_logic_t logic;
+    light_logic_init(&logic, NULL, 0);
+    light_input_snapshot_t low = snap_def(1500, 1500);
+    light_input_snapshot_t high = snap(1500, 1500, 1500, 1000, 2000);
+    light_logic_update(&logic, &low, 20); /* 低档基线 */
+
+    light_logic_set_diy_mode(&logic, LIGHT_DIY_SINGLE2, 30);
+    CHECK_MASK(light_logic_update(&logic, &low, 40), B(LIGHT_OUT_DIY2));
+
+    /* 直接切到交替档：从 DIY1 开始按 1s 步进 */
+    light_logic_set_diy_mode(&logic, LIGHT_DIY_ALTERNATE, 100);
+    CHECK_MASK(light_logic_update(&logic, &low, 100), B(LIGHT_OUT_DIY1));
+    CHECK_MASK(light_logic_update(&logic, &low, 1099), B(LIGHT_OUT_DIY1));
+    CHECK_MASK(light_logic_update(&logic, &low, 1100), B(LIGHT_OUT_DIY2));
+
+    /* 直接切到两两档：从 DIY1+2 开始按 1s 步进 */
+    light_logic_set_diy_mode(&logic, LIGHT_DIY_PAIR, 2000);
+    CHECK_MASK(light_logic_update(&logic, &low, 2000), B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY2));
+    CHECK_MASK(light_logic_update(&logic, &low, 3000), B(LIGHT_OUT_DIY2) | B(LIGHT_OUT_DIY3));
+
+    /* 直接切全灭 */
+    light_logic_set_diy_mode(&logic, LIGHT_DIY_OFF, 3500);
+    CHECK_MASK(light_logic_update(&logic, &low, 3500), 0);
+
+    /* 非法档位忽略 */
+    light_logic_set_diy_mode(&logic, (light_diy_mode_t)9, 3600);
+    CHECK(logic.diy_mode == LIGHT_DIY_OFF);
+
+    /* 直接设 DIY3 后再用按键反转：在所选档位基础上 +1 → 交替档（从 DIY1 开始） */
+    light_logic_set_diy_mode(&logic, LIGHT_DIY_SINGLE3, 4000);
+    CHECK_MASK(light_logic_update(&logic, &low, 4020), B(LIGHT_OUT_DIY3));
+    light_logic_update(&logic, &high, 4100); /* 高电平变化，100ms 后提交 */
+    CHECK_MASK(light_logic_update(&logic, &high, 4199), B(LIGHT_OUT_DIY3));
+    CHECK_MASK(light_logic_update(&logic, &high, 4200), B(LIGHT_OUT_DIY1));
+    CHECK(logic.diy_mode == LIGHT_DIY_ALTERNATE);
+}
+
+/* 22. DIY 模式亮灯顺序可配置：组合、步数与循环顺序按配置执行 */
+static void test_diy_custom_patterns(void)
+{
+    light_config_t cfg = *light_config_defaults();
+    /* 默认值校验：模式 4 = DIY1→DIY2→DIY3，模式 5 = 1+2 → 2+3 → 3+1 */
+    CHECK(cfg.diy_patterns[3].step_count == 3);
+    CHECK(cfg.diy_patterns[3].steps[0] == 0x01 && cfg.diy_patterns[3].steps[1] == 0x02 &&
+          cfg.diy_patterns[3].steps[2] == 0x04);
+    CHECK(cfg.diy_patterns[4].step_count == 3);
+    CHECK(cfg.diy_patterns[4].steps[0] == 0x03 && cfg.diy_patterns[4].steps[1] == 0x06 &&
+          cfg.diy_patterns[4].steps[2] == 0x05);
+
+    /* 模式 1 改为两步循环：DIY1+DIY2 亮 1s → DIY3 亮 1s */
+    cfg.diy_patterns[0].step_count = 2;
+    cfg.diy_patterns[0].steps[0] = 0x03;
+    cfg.diy_patterns[0].steps[1] = 0x04;
+    /* 模式 4 改为逆序：DIY3 → DIY2 → DIY1 */
+    cfg.diy_patterns[3].step_count = 3;
+    cfg.diy_patterns[3].steps[0] = 0x04;
+    cfg.diy_patterns[3].steps[1] = 0x02;
+    cfg.diy_patterns[3].steps[2] = 0x01;
+    /* 模式 5 改为单步常亮 DIY1+DIY3 */
+    cfg.diy_patterns[4].step_count = 1;
+    cfg.diy_patterns[4].steps[0] = 0x05;
+
+    light_logic_t logic;
+    light_logic_init(&logic, &cfg, 0);
+    light_input_snapshot_t low = snap_def(1500, 1500);
+    light_logic_update(&logic, &low, 20);
+
+    light_logic_set_diy_mode(&logic, LIGHT_DIY_SINGLE1, 100);
+    CHECK_MASK(light_logic_update(&logic, &low, 100), B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY2));
+    CHECK_MASK(light_logic_update(&logic, &low, 1099), B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY2));
+    CHECK_MASK(light_logic_update(&logic, &low, 1100), B(LIGHT_OUT_DIY3));
+    CHECK_MASK(light_logic_update(&logic, &low, 2099), B(LIGHT_OUT_DIY3));
+    CHECK_MASK(light_logic_update(&logic, &low, 2100), B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY2));
+
+    light_logic_set_diy_mode(&logic, LIGHT_DIY_ALTERNATE, 3000);
+    CHECK_MASK(light_logic_update(&logic, &low, 3000), B(LIGHT_OUT_DIY3));
+    CHECK_MASK(light_logic_update(&logic, &low, 4000), B(LIGHT_OUT_DIY2));
+    CHECK_MASK(light_logic_update(&logic, &low, 5000), B(LIGHT_OUT_DIY1));
+    CHECK_MASK(light_logic_update(&logic, &low, 6000), B(LIGHT_OUT_DIY3));
+
+    light_logic_set_diy_mode(&logic, LIGHT_DIY_PAIR, 7000);
+    CHECK_MASK(light_logic_update(&logic, &low, 7000), B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY3));
+    CHECK_MASK(light_logic_update(&logic, &low, 9500), B(LIGHT_OUT_DIY1) | B(LIGHT_OUT_DIY3)); /* 单步常亮 */
+}
+
 int main(void)
 {
     test_defaults_and_poweron_neutral();
@@ -627,13 +816,15 @@ int main(void)
     test_failsafe_trigger_and_recover();
     test_failsafe_latches_headlight();
     test_headlight_modes();
-    test_diy_scenes();
+    test_diy_button_cycle();
     test_aux_debounce_reset();
     test_aux_loss_fallback_no_failsafe();
     test_turn_direct_switch();
     test_config_switch_and_failsafe_disable();
     test_throttle_deadband_boundary();
     test_forward_hold_boundary();
+    test_diy_direct_mode_set();
+    test_diy_custom_patterns();
 
     printf("test_light_logic: %d checks, %d failures\n", g_checks, g_failures);
     return g_failures ? 1 : 0;
