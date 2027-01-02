@@ -571,6 +571,12 @@
   }
   .cfg-input > span { font-size: 10.5px; color: var(--dim); width: 18px; }
   .cfg-row.mod .cfg-input input[type=number] { border-color: rgba(251,191,36,.45); }
+  /* 隐藏的提交代理：让手机输入法的“确认/完成”键能触发表单隐式提交，从而提交并收起键盘 */
+  .cfg-submit-proxy {
+    position: absolute; left: -9999px; top: 0;
+    width: 1px; height: 1px; padding: 0; border: 0;
+    opacity: 0; pointer-events: none;
+  }
   .switch { position: relative; width: 46px; height: 28px; flex: none; display: block; cursor: pointer; }
   .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
   .switch span {
@@ -1028,7 +1034,7 @@
         <div class="row-top">
           <div class="row-label"><span class="tag">CH2</span> 油门 <em>THR · GPIO0</em></div>
           <div class="val-wrap">
-            <input id="thrNum" type="number" min="1000" max="2000" step="1" inputmode="numeric" aria-label="油门脉宽">
+            <input id="thrNum" type="number" min="1000" max="2000" step="1" inputmode="numeric" enterkeyhint="done" aria-label="油门脉宽">
             <span>µs</span>
           </div>
         </div>
@@ -1046,7 +1052,7 @@
         <div class="row-top">
           <div class="row-label"><span class="tag">CH1</span> 转向 <em>STEER · GPIO1</em></div>
           <div class="val-wrap">
-            <input id="steerNum" type="number" min="1000" max="2000" step="1" inputmode="numeric" aria-label="转向脉宽">
+            <input id="steerNum" type="number" min="1000" max="2000" step="1" inputmode="numeric" enterkeyhint="done" aria-label="转向脉宽">
             <span>µs</span>
           </div>
         </div>
@@ -1133,7 +1139,10 @@
       </div>
       <p class="hint" style="margin:-4px 0 10px;">改动即时生效，同 light_logic_set_config，不重置当前状态。</p>
       <p class="cfg-warn" id="cfgAuxWarn" hidden>低档阈值应小于高档阈值，否则中档区间为空。</p>
-      <div id="cfgGroups"></div>
+      <form id="cfgForm" novalidate autocomplete="off">
+        <div id="cfgGroups"></div>
+        <button type="submit" class="cfg-submit-proxy" tabindex="-1" aria-hidden="true">提交</button>
+      </form>
     </section>
   </div>
 
@@ -1905,6 +1914,7 @@ function initDom() {
   dom.btnStopScn = $('#btnStopScn');
   dom.outGrid = $('#outGrid');
   dom.stateStrip = $('#stateStrip');
+  dom.cfgForm = $('#cfgForm');
   dom.cfgGroups = $('#cfgGroups');
   dom.cfgAuxWarn = $('#cfgAuxWarn');
   dom.btnResetCfg = $('#btnResetCfg');
@@ -1961,7 +1971,7 @@ function buildAuxRows() {
       <div class="row-top">
         <div class="row-label"><span class="tag">${row.ch}</span> ${row.name} <em>${row.gpio}</em></div>
         <div class="val-wrap">
-          <input class="aux-num" type="number" min="1000" max="2000" step="1" inputmode="numeric" aria-label="${row.name} 脉宽">
+          <input class="aux-num" type="number" min="1000" max="2000" step="1" inputmode="numeric" enterkeyhint="done" aria-label="${row.name} 脉宽">
           <span>µs</span>
         </div>
       </div>
@@ -2004,7 +2014,7 @@ function buildConfigPanel() {
         <p class="cfg-hint">${it.hint} <span class="cfg-def">默认 ${def}${it.unit}</span></p>
       </div>
       <div class="cfg-input">
-        <input id="cfg-${it.key}" type="number" data-cfg="${it.key}" min="${it.min}" max="${it.max}" step="${it.step}" inputmode="decimal">
+        <input id="cfg-${it.key}" type="number" data-cfg="${it.key}" min="${it.min}" max="${it.max}" step="${it.step}" inputmode="numeric" enterkeyhint="done">
         <span>${it.unit}</span>
       </div>
     </div>`;
@@ -3417,6 +3427,56 @@ function bindEvents() {
   });
 
   /* 参数面板 */
+  /* 提交参数输入框：夹紧到允许范围、同步界面并记录日志（change 与键盘确认共用） */
+  function commitCfgInput(el) {
+    if (!el || !el.matches || !el.matches('input[data-cfg]')) return;
+    const key = el.dataset.cfg;
+    const spec = CFG_SPEC[key];
+    if (el.type === 'checkbox') {
+      const start = el.dataset.start === '1';
+      config[key] = el.checked;
+      el.dataset.start = el.checked ? '1' : '0';
+      onConfigChanged();
+      if (el.checked !== start) log('dim', `参数：${CFG_LABELS[key]} = ${el.checked ? '开' : '关'}`);
+      return;
+    }
+    let v = parseInt(el.value, 10);
+    if (!Number.isFinite(v)) v = DEFAULT_CONFIG[key];
+    v = clamp(v, spec.min, spec.max);
+    el.value = v;
+    config[key] = v;
+    syncConfigUI();
+    onConfigChanged();
+    if (String(v) !== el.dataset.start) log('dim', `参数：${CFG_LABELS[key]} = ${v}${spec.unit}`);
+    el.dataset.start = String(v);
+  }
+  /* 手机数字键盘的“确认/完成”键：部分输入法只触发 submit 或回车键，
+     这里统一收键盘并显式提交一次，保证越界值也能被夹紧保存 */
+  dom.cfgForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const ae = document.activeElement;
+    if (ae && ae.matches && ae.matches('input[data-cfg]')) {
+      ae.blur();
+      commitCfgInput(ae);
+    }
+  });
+  dom.cfgGroups.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    const el = e.target;
+    if (!el.matches || !el.matches('input[data-cfg]')) return;
+    e.preventDefault();
+    el.blur();
+    commitCfgInput(el);
+  });
+  /* 控制页等其它数值输入框同样支持键盘“确认/完成”键收键盘并提交 */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing || e.defaultPrevented) return;
+    const el = e.target;
+    if (el && el.matches && el.matches('input[type="number"]')) {
+      e.preventDefault();
+      el.blur();
+    }
+  });
   dom.cfgGroups.addEventListener('focusin', e => {
     const el = e.target;
     if (!el.matches('input[data-cfg]')) return;
@@ -3438,25 +3498,7 @@ function bindEvents() {
     onConfigChanged();
   });
   dom.cfgGroups.addEventListener('change', e => {
-    const el = e.target;
-    if (!el.matches('input[data-cfg]')) return;
-    const key = el.dataset.cfg;
-    const spec = CFG_SPEC[key];
-    if (el.type === 'checkbox') {
-      const start = el.dataset.start === '1';
-      config[key] = el.checked;
-      onConfigChanged();
-      if (el.checked !== start) log('dim', `参数：${CFG_LABELS[key]} = ${el.checked ? '开' : '关'}`);
-      return;
-    }
-    let v = parseInt(el.value, 10);
-    if (!Number.isFinite(v)) v = DEFAULT_CONFIG[key];
-    v = clamp(v, spec.min, spec.max);
-    el.value = v;
-    config[key] = v;
-    syncConfigUI();
-    onConfigChanged();
-    if (String(v) !== el.dataset.start) log('dim', `参数：${CFG_LABELS[key]} = ${v}${spec.unit}`);
+    commitCfgInput(e.target);
   });
   dom.btnResetCfg.addEventListener('click', resetConfig);
 
