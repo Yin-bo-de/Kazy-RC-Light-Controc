@@ -1,0 +1,4035 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c16">
+<title>灯控台 · ESP32-C3 灯控逻辑仿真</title>
+<style>
+  :root {
+    --bg: #070c16;
+    --panel: #0e182b;
+    --panel2: #101d33;
+    --line: #1c2c48;
+    --line-soft: #15233c;
+    --ink: #e8eefb;
+    --muted: #8a9bb8;
+    --dim: #5f7292;
+    --accent: #38bdf8;
+    --cyan: #22d3ee;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --orange: #fb923c;
+    --red: #f87171;
+    --violet: #c084fc;
+    --c-brake: #ff4d5e;
+    --c-reverse: #e2f1ff;
+    --c-turn: #ffb020;
+    --c-headlight: #ffe08a;
+    --c-diy1: #5eead4;
+    --c-diy2: #60a5fa;
+    --c-diy3: #c084fc;
+    --radius: 14px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    background:
+      radial-gradient(900px 480px at 12% -8%, rgba(56,189,248,.10), transparent 60%),
+      radial-gradient(820px 420px at 96% 0%, rgba(168,85,247,.08), transparent 55%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, input, select { font-family: inherit; }
+  code { font-family: var(--mono); }
+  [hidden] { display: none !important; }
+
+  /* ---------- 顶栏 ---------- */
+  .topbar {
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 14px 16px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 38px; height: 38px; flex: none;
+    border-radius: 11px;
+    display: grid; place-items: center;
+    color: #fff;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    box-shadow: 0 6px 18px rgba(14,165,233,.28);
+  }
+  .brand-text { min-width: 0; }
+  .brand h1 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.2;
+    letter-spacing: .3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .brand h1 .ver {
+    font-size: 10.5px; font-weight: 600;
+    padding: 2px 6px; border-radius: 6px;
+    background: rgba(56,189,248,.14);
+    color: #7dd3fc;
+    border: 1px solid rgba(56,189,248,.25);
+    letter-spacing: .2px;
+  }
+  .brand p { margin: 3px 0 0; font-size: 11.5px; color: var(--dim); }
+  .mode-badge {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 9px; border-radius: 99px;
+    border: 1px solid rgba(148,163,184,.3);
+    background: rgba(148,163,184,.08);
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    white-space: nowrap;
+  }
+  .mode-badge::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 6px rgba(52,211,153,.7);
+  }
+  .mode-badge.device {
+    border-color: rgba(56,189,248,.45);
+    background: rgba(56,189,248,.12);
+    color: #7dd3fc;
+  }
+  .mode-badge.device::before { background: var(--accent); box-shadow: 0 0 6px rgba(56,189,248,.8); }
+
+  .transport { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .tbtn {
+    height: 36px; padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #0f1a2e;
+    color: var(--ink);
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, transform .08s;
+  }
+  .tbtn:hover { border-color: #2d466f; background: #12203a; }
+  .tbtn:active { transform: scale(.97); }
+  .tbtn.primary {
+    background: linear-gradient(180deg, #0ea5e9, #0284c7);
+    border-color: #0ea5e9;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(14,165,233,.25);
+  }
+  .tbtn.primary.paused {
+    background: linear-gradient(180deg, #10b981, #059669);
+    border-color: #10b981;
+    box-shadow: 0 4px 14px rgba(16,185,129,.25);
+  }
+  .tbtn:disabled, select:disabled {
+    opacity: .42; cursor: not-allowed; transform: none;
+  }
+  .tbtn .narrow { display: none; }
+  .speed-wrap select {
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #0f1a2e;
+    color: var(--ink);
+    padding: 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .clock {
+    display: flex; flex-direction: column; align-items: flex-end;
+    padding: 2px 4px 2px 10px;
+    border-left: 1px solid var(--line-soft);
+    line-height: 1.2;
+  }
+  .clock span { font-family: var(--mono); font-size: 16px; font-weight: 600; letter-spacing: .5px; color: #dbeafe; }
+  .clock small { font-size: 10.5px; color: var(--dim); }
+  .clock small b { font-weight: 600; color: var(--muted); }
+
+  /* ---------- 状态条 ---------- */
+  .statusbar {
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 0 16px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 30px; padding: 0 10px;
+    border-radius: 9px;
+    background: rgba(14,24,43,.9);
+    border: 1px solid var(--line-soft);
+    font-size: 12px;
+    white-space: nowrap;
+    flex: none;
+  }
+  .chip i { font-style: normal; color: var(--dim); }
+  .chip b { font-weight: 600; }
+  .chip .note { color: var(--dim); font-size: 11px; }
+  .chip.danger { border-color: rgba(248,113,113,.45); background: rgba(248,113,113,.1); }
+  .chip.danger i { color: #fca5a5; }
+  .phase-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #253a5a;
+    display: inline-block;
+  }
+  .phase-dot.on { background: var(--amber); box-shadow: 0 0 7px rgba(251,191,36,.8); }
+  .v-dim { color: var(--dim) !important; }
+  .v-neutral { color: var(--muted) !important; }
+  .v-forward { color: var(--green) !important; }
+  .v-brake { color: var(--orange) !important; }
+  .v-reverse { color: var(--violet) !important; }
+  .v-amber { color: var(--amber) !important; }
+  .v-cyan { color: var(--cyan) !important; }
+  .v-green { color: var(--green) !important; }
+  .v-red { color: var(--red) !important; }
+  .mask-readout {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--dim);
+    flex: none;
+  }
+  .mask-readout code {
+    font-size: 11.5px; font-weight: 600; color: #bae6fd;
+    background: rgba(10,20,36,.85);
+    border: 1px solid var(--line-soft);
+    border-radius: 7px;
+    padding: 3px 7px;
+    letter-spacing: .3px;
+  }
+
+  /* ---------- 主区域与面板 ---------- */
+  .console {
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 0 16px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tab-panel { display: none; flex-direction: column; gap: 12px; }
+  .tab-panel.active { display: flex; }
+  .panel {
+    background: linear-gradient(180deg, rgba(16,29,51,.92), rgba(12,21,39,.94));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    min-width: 0;
+  }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .panel-head h2 {
+    margin: 0;
+    font-size: 14px; font-weight: 600; letter-spacing: .3px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .panel-head h2::before {
+    content: "";
+    width: 3px; height: 13px; border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent), #6366f1);
+  }
+  .hint { font-size: 11.5px; color: var(--dim); font-weight: 400; }
+
+  /* ---------- 车辆灯位 ---------- */
+  .car-stage {
+    display: flex; justify-content: center;
+    padding: 4px 0 2px;
+    border-radius: 12px;
+    background:
+      radial-gradient(rgba(56,189,248,.09) 1px, transparent 1px) 0 0 / 18px 18px,
+      linear-gradient(180deg, rgba(8,15,28,.5), rgba(8,15,28,0));
+  }
+  #carSvg { width: 100%; max-width: 330px; height: auto; display: block; }
+  #carSvg .body { fill: #14213a; stroke: #2b4468; stroke-width: 1.5; }
+  #carSvg .roof { fill: #0f1a2d; stroke: #223758; }
+  #carSvg .glass { fill: #0a1424; stroke: #203350; }
+  #carSvg .tire { fill: #060b14; stroke: #1b2a44; }
+  #carSvg .svg-cap { fill: #6d82a4; font-size: 10.5px; text-anchor: middle; letter-spacing: 1.2px; }
+  #carSvg .svg-cap.small { font-size: 9px; letter-spacing: .2px; }
+  #carSvg .lamp-shape {
+    fill: #1c2c46;
+    stroke: #33496e;
+    stroke-width: 1;
+    transition: fill .07s, stroke .07s, filter .07s;
+  }
+  #carSvg .lamp-shape.lit {
+    fill: var(--c);
+    stroke: var(--c);
+    filter: drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 12px var(--c));
+  }
+  .ch-brake { --c: var(--c-brake); }
+  .ch-reverse { --c: var(--c-reverse); }
+  .ch-turn-l, .ch-turn-r { --c: var(--c-turn); }
+  .ch-headlight { --c: var(--c-headlight); }
+  .ch-diy1 { --c: var(--c-diy1); }
+  .ch-diy2 { --c: var(--c-diy2); }
+  .ch-diy3 { --c: var(--c-diy3); }
+  .lit-summary {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 11.5px; color: var(--dim);
+  }
+  .lit-summary i { font-style: normal; margin-right: 2px; }
+  .lit-summary .none { color: var(--dim); }
+  .lit-tag {
+    font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 99px;
+    color: var(--c);
+    background: rgba(255,255,255,.04);
+    border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  }
+
+  /* ---------- 输入台 ---------- */
+  .input-block { padding: 12px 0; border-top: 1px solid var(--line-soft); }
+  .input-block:first-of-type { border-top: 0; padding-top: 2px; }
+  .row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .row-label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; min-width: 0; flex-wrap: wrap; }
+  .row-label .tag {
+    font-size: 10px; font-weight: 700;
+    padding: 1px 5px; border-radius: 5px;
+    background: rgba(56,189,248,.12);
+    color: #7dd3fc;
+    border: 1px solid rgba(56,189,248,.2);
+    letter-spacing: .3px;
+  }
+  .row-label em { font-style: normal; font-size: 10.5px; color: var(--dim); font-weight: 500; font-family: var(--mono); }
+  .val-wrap { display: flex; align-items: center; gap: 4px; flex: none; }
+  .val-wrap input {
+    width: 74px; height: 34px;
+    background: #0a1424;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink);
+    text-align: right;
+    padding: 0 6px;
+    font-family: var(--mono);
+    font-size: 13.5px; font-weight: 600;
+  }
+  .val-wrap input:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56,189,248,.14);
+  }
+  .val-wrap span { font-size: 11px; color: var(--dim); }
+
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 34px;
+    background: transparent;
+    cursor: pointer;
+    margin: 0; display: block;
+    touch-action: pan-y;
+  }
+  input[type=range]:focus { outline: none; }
+  input[type=range]::-webkit-slider-runnable-track {
+    height: 8px; border-radius: 99px;
+    background: linear-gradient(90deg, #16253f, #1b2d4d);
+    border: 1px solid #223958;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px; height: 26px; margin-top: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #bae6fd, #38bdf8 55%, #0369a1);
+    border: 2px solid #0b1526;
+    box-shadow: 0 0 0 3px rgba(56,189,248,.18), 0 4px 10px rgba(0,0,0,.45);
+  }
+  input[type=range]::-moz-range-track {
+    height: 8px; border-radius: 99px; background: #16253f; border: 1px solid #223958;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #38bdf8; border: 2px solid #0b1526;
+  }
+  .zones { display: flex; height: 6px; border-radius: 99px; overflow: hidden; background: #13203a; margin-top: 2px; gap: 1px; }
+  .zones .z { display: block; height: 100%; }
+  .zones .z-mid { background: #3d557a; }
+  .zones.thr .z-low { background: #fb923c; }
+  .zones.thr .z-high { background: #34d399; }
+  .zones.steer .z-low, .zones.steer .z-high { background: #fbbf24; }
+  .zone-cap { margin-top: 5px; font-size: 10.5px; color: var(--dim); font-family: var(--mono); }
+  .quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .qbtn {
+    height: 36px; padding: 0 11px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: #0d1930;
+    color: #cfe0f7;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: border-color .15s, background .15s, transform .08s;
+  }
+  .qbtn small { color: var(--dim); font-family: var(--mono); font-size: 10.5px; font-weight: 500; }
+  .qbtn:hover { border-color: #2d466f; background: #12203a; }
+  .qbtn:active { transform: scale(.96); }
+
+  .aux-block .seg {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    padding: 3px; border-radius: 11px;
+    background: #0a1424; border: 1px solid var(--line-soft);
+  }
+  .aux-block .seg.modes button { min-height: 42px; padding: 3px 2px; font-size: 11.5px; }
+  .aux-block .seg.modes button small { font-size: 10px; }
+  .seg button {
+    min-height: 42px; padding: 4px 4px;
+    border: 0; border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px; font-weight: 600; line-height: 1.2;
+    cursor: pointer;
+    transition: background .15s, color .15s, box-shadow .15s;
+  }
+  .seg button small { display: block; font-weight: 500; font-size: 10.5px; color: var(--dim); margin-top: 1px; }
+  .seg button.active {
+    background: linear-gradient(180deg, rgba(56,189,248,.24), rgba(56,189,248,.12));
+    color: #e0f2fe;
+    box-shadow: inset 0 0 0 1px rgba(56,189,248,.38);
+  }
+  .seg button.active small { color: #7dd3fc; }
+  .aux-cap { margin-top: 6px; font-size: 10.5px; color: var(--dim); min-height: 16px; }
+  .aux-cap.warn { color: var(--amber); }
+
+  .signal-box { padding-top: 12px; border-top: 1px solid var(--line-soft); }
+  .sig-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sig-btn {
+    height: 34px; padding: 0 11px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: #0d1930;
+    color: var(--muted);
+    font-size: 11.5px; font-weight: 600;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: border-color .15s, background .15s;
+  }
+  .sig-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px rgba(52,211,153,.6); }
+  .sig-btn.lost { border-color: rgba(248,113,113,.45); background: rgba(248,113,113,.08); color: #fca5a5; }
+  .sig-btn.lost .dot { background: var(--red); box-shadow: 0 0 6px rgba(248,113,113,.7); }
+  .note { margin: 9px 0 0; font-size: 10.5px; color: var(--dim); line-height: 1.6; }
+  .note b { color: var(--muted); font-weight: 600; }
+
+  /* ---------- 场景脚本 ---------- */
+  .scn-list { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .scn-list::-webkit-scrollbar { display: none; }
+  .scn-btn {
+    flex: none; height: 36px; padding: 0 12px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: #0d1930;
+    color: #cfe0f7;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    transition: border-color .15s, background .15s;
+  }
+  .scn-btn.active {
+    border-color: var(--accent);
+    background: rgba(56,189,248,.16);
+    color: #e0f2fe;
+    box-shadow: inset 0 0 0 1px rgba(56,189,248,.25);
+  }
+  .scn-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .scn-foot { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .scn-meta { flex: 1; min-width: 0; }
+  #scnStatus { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scn-progress { height: 3px; border-radius: 99px; background: #13213a; margin-top: 5px; overflow: hidden; }
+  .scn-progress i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #818cf8); }
+
+  /* ---------- 输出卡 ---------- */
+  .out-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .out-card {
+    --c: #94a3b8;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 9px 10px;
+    background: rgba(10,20,36,.75);
+    transition: border-color .12s, box-shadow .12s;
+    min-width: 0;
+  }
+  .out-card.lit {
+    border-color: var(--c);
+    box-shadow: 0 0 18px -6px var(--c), inset 0 0 22px -16px var(--c);
+  }
+  .oc-top {
+    display: flex; justify-content: space-between; gap: 6px;
+    font-family: var(--mono); font-size: 10px; color: var(--dim);
+    letter-spacing: .2px;
+  }
+  .oc-mid { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+  .led {
+    width: 28px; height: 28px; border-radius: 50%; flex: none;
+    background: radial-gradient(circle at 36% 32%, #24344f, #101b2e 66%);
+    border: 1px solid #2a3d5e;
+    transition: background .07s, box-shadow .07s, border-color .07s;
+  }
+  .out-card.lit .led {
+    background: radial-gradient(circle at 34% 30%, #ffffff 0%, var(--c) 48%, #0b1220 135%);
+    border-color: var(--c);
+    box-shadow: 0 0 10px var(--c), 0 0 22px -2px var(--c);
+  }
+  .oc-name { font-size: 12.5px; font-weight: 600; line-height: 1.25; min-width: 0; }
+  .oc-name small { display: block; font-weight: 500; font-size: 9.5px; color: var(--dim); font-family: var(--mono); letter-spacing: .2px; margin-top: 2px; }
+  .oc-state {
+    margin-left: auto; flex: none;
+    font-size: 11px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    background: #13213a; color: var(--dim);
+  }
+  .out-card.lit .oc-state { background: rgba(255,255,255,.08); color: var(--c); }
+  .oc-bot {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    font-size: 10px; color: var(--dim);
+    border-top: 1px dashed var(--line-soft);
+    padding-top: 7px;
+  }
+  .oc-lvl { font-family: var(--mono); font-size: 9.5px; white-space: nowrap; }
+  .out-card.lit .oc-bot { color: var(--muted); }
+
+  .state-strip {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 12px;
+    margin-top: 12px; padding-top: 11px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .kv { display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: 10.5px; color: var(--dim); }
+  .kv b { font-weight: 600; font-size: 11.5px; color: #cbd9ee; font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ---------- 参数面板 ---------- */
+  .cfg-warn {
+    margin: 0 0 10px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(251,191,36,.35);
+    background: rgba(251,191,36,.08);
+    color: #fcd34d;
+    font-size: 11.5px;
+  }
+  .cfg-group { margin-top: 14px; padding-top: 2px; }
+  .cfg-group:first-child { margin-top: 0; }
+  .cfg-group h3 {
+    margin: 0 0 4px;
+    font-size: 11px; font-weight: 700; color: #7dd3fc;
+    letter-spacing: .8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cfg-group h3::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+  .cfg-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 0;
+    border-bottom: 1px dashed var(--line-soft);
+  }
+  .cfg-row:last-child { border-bottom: 0; }
+  .cfg-info { min-width: 0; }
+  .cfg-info label {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 12.5px; font-weight: 600; color: #dbe6f7;
+    cursor: pointer;
+  }
+  .cfg-info code { font-size: 9.5px; font-weight: 500; color: var(--dim); letter-spacing: .1px; }
+  .mod-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 6px rgba(251,191,36,.6); display: none; flex: none; }
+  .cfg-row.mod .mod-dot { display: inline-block; }
+  .cfg-hint { margin: 2px 0 0; font-size: 10.5px; color: var(--dim); line-height: 1.45; }
+  .cfg-def { color: var(--amber); display: none; font-family: var(--mono); }
+  .cfg-row.mod .cfg-def { display: inline; }
+  .cfg-input { display: flex; align-items: center; gap: 4px; flex: none; }
+  .cfg-input input[type=number] {
+    width: 78px; height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: #0a1424;
+    color: var(--ink);
+    text-align: right;
+    padding: 0 7px;
+    font-family: var(--mono);
+    font-size: 13px; font-weight: 600;
+  }
+  .cfg-input input[type=number]:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56,189,248,.14);
+  }
+  .cfg-input > span { font-size: 10.5px; color: var(--dim); width: 18px; }
+  .cfg-row.mod .cfg-input input[type=number] { border-color: rgba(251,191,36,.45); }
+  /* 隐藏的提交代理：让手机输入法的“确认/完成”键能触发表单隐式提交，从而提交并收起键盘 */
+  .cfg-submit-proxy {
+    position: absolute; left: -9999px; top: 0;
+    width: 1px; height: 1px; padding: 0; border: 0;
+    opacity: 0; pointer-events: none;
+  }
+  /* ---------- DIY 模式亮灯顺序编辑器 ---------- */
+  .diy-pattern-box { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line-soft); }
+  .diy-pattern-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .diy-pattern-head h3 { margin: 0; font-size: 12.5px; color: #dbe9fb; font-weight: 700; letter-spacing: .2px; }
+  .diy-pattern-head .tbtn { height: 30px; padding: 0 9px; font-size: 11px; }
+  .diy-pat-card {
+    border: 1px solid var(--line-soft);
+    border-radius: 11px;
+    padding: 9px 10px;
+    margin-top: 9px;
+    background: rgba(10,20,36,.55);
+  }
+  .diy-pat-card.mod { border-color: rgba(251,191,36,.38); }
+  .diy-pat-card.mod .mod-dot { display: inline-block; }
+  .diy-pat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .diy-pat-title { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #cfe0f7; }
+  .diy-pat-title code { font-size: 9.5px; font-weight: 500; color: var(--dim); }
+  .diy-pat-seq { font-size: 10px; color: var(--dim); font-family: var(--mono); text-align: right; }
+  .diy-step { border: 1px solid var(--line-soft); border-radius: 9px; padding: 6px 7px; margin-top: 6px; background: #081120; }
+  .diy-step-top { display: flex; align-items: center; gap: 4px; margin-bottom: 5px; }
+  .diy-step-no { font-size: 10px; color: var(--dim); font-family: var(--mono); margin-right: auto; }
+  .diy-step-btns { display: inline-flex; gap: 4px; }
+  .diy-step-btns button {
+    width: 28px; height: 26px; padding: 0;
+    border-radius: 7px;
+    border: 1px solid var(--line-soft);
+    background: #0d1930;
+    color: var(--muted);
+    font-size: 11px; line-height: 1;
+    cursor: pointer;
+  }
+  .diy-step-btns button:active { background: #16263f; }
+  .diy-step-btns button:disabled { opacity: .32; cursor: not-allowed; }
+  .diy-combo { display: flex; gap: 5px; }
+  .diy-combo button {
+    flex: 1; height: 34px; padding: 0;
+    border-radius: 8px;
+    border: 1px solid var(--line-soft);
+    background: #0b172b;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 11.5px; font-weight: 600;
+    cursor: pointer;
+    transition: border-color .12s, background .12s, color .12s, box-shadow .12s;
+  }
+  .diy-combo button.on {
+    border-color: var(--c);
+    color: #f8fbff;
+    background: #10233d;
+    box-shadow: inset 0 0 12px -6px var(--c), 0 0 10px -6px var(--c);
+  }
+  .diy-combo button.on::before { content: "● "; color: var(--c); font-size: 9px; }
+  .diy-add {
+    width: 100%; height: 32px; margin-top: 7px;
+    border-radius: 8px;
+    border: 1px dashed var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px; font-weight: 600;
+    cursor: pointer;
+  }
+  .diy-add:hover { border-color: #2d466f; color: #cfe0f7; }
+  .diy-add:disabled { opacity: .4; cursor: not-allowed; }
+  .switch { position: relative; width: 46px; height: 28px; flex: none; display: block; cursor: pointer; }
+  .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .switch span {
+    position: absolute; inset: 0;
+    border-radius: 99px;
+    background: #16243d;
+    border: 1px solid var(--line);
+    transition: background .18s, border-color .18s;
+  }
+  .switch span::after {
+    content: "";
+    position: absolute; width: 20px; height: 20px; border-radius: 50%;
+    top: 3px; left: 3px;
+    background: #8ea2c0;
+    transition: transform .18s, background .18s;
+  }
+  .switch input:checked + span { background: rgba(56,189,248,.25); border-color: rgba(56,189,248,.55); }
+  .switch input:checked + span::after { transform: translateX(18px); background: #38bdf8; box-shadow: 0 0 8px rgba(56,189,248,.6); }
+
+  /* ---------- 时序图 ---------- */
+  .scope-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: -4px 0 8px; font-size: 10.5px; color: var(--dim); }
+  .scope-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .scope-legend i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+  .scope-wrap { width: 100%; }
+  #scope { display: block; width: 100%; border-radius: 10px; background: rgba(7,13,24,.55); border: 1px solid var(--line-soft); }
+
+  /* ---------- 事件日志 ---------- */
+  .log-list {
+    height: 310px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 1px;
+    font-size: 11.5px;
+    padding-right: 2px;
+    scrollbar-width: thin; scrollbar-color: #243a5e transparent;
+  }
+  .log-empty { color: var(--dim); font-size: 11.5px; padding: 12px 4px; }
+  .log-item { display: flex; gap: 8px; padding: 4px 6px; border-radius: 6px; line-height: 1.45; }
+  .log-item:hover { background: rgba(255,255,255,.02); }
+  .log-t {
+    flex: none; width: 56px; text-align: right;
+    color: var(--dim); font-family: var(--mono); font-size: 10.5px;
+    padding-top: 1px;
+  }
+  .log-msg { color: #c7d5ea; word-break: break-word; min-width: 0; }
+  .log-item.k-sys .log-msg { color: #93c5fd; }
+  .log-item.k-state .log-msg { color: #a5f3fc; }
+  .log-item.k-out .log-msg { color: #86efac; }
+  .log-item.k-warn .log-msg { color: #fcd34d; }
+  .log-item.k-dim .log-msg { color: var(--dim); }
+
+  /* ---------- 规则速查 ---------- */
+  .rules-panel summary {
+    cursor: pointer; list-style: none;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13.5px; font-weight: 600;
+  }
+  .rules-panel summary::-webkit-details-marker { display: none; }
+  .rules-panel summary::after {
+    content: "展开";
+    margin-left: auto;
+    font-size: 11px; font-weight: 500; color: var(--dim);
+    padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px;
+  }
+  .rules-panel[open] summary::after { content: "收起"; }
+  .rules-body { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .rule {
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 9px 11px;
+    background: rgba(9,17,31,.55);
+    font-size: 11.5px; color: var(--muted); line-height: 1.65;
+  }
+  .rule b { display: block; color: #dbe6f7; font-size: 12px; margin-bottom: 2px; }
+  .rules-foot { margin: 11px 0 0; font-size: 10.5px; color: var(--dim); line-height: 1.6; }
+
+  /* ---------- C3 接入 ---------- */
+  .mode-pill {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 9px; border-radius: 99px;
+    border: 1px solid rgba(52,211,153,.35);
+    background: rgba(52,211,153,.1);
+    color: #6ee7b7;
+  }
+  .mode-pill.device { border-color: rgba(56,189,248,.45); background: rgba(56,189,248,.12); color: #7dd3fc; }
+  .access-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .access-card {
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 12px 13px;
+    background: rgba(9,17,31,.6);
+    min-width: 0;
+  }
+  .access-card h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+  .access-steps { margin: 0 0 10px 18px; padding: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .access-steps code, .access-card p code {
+    font-size: 11px; color: #bae6fd;
+    background: rgba(10,20,36,.8);
+    border: 1px solid var(--line-soft);
+    border-radius: 5px; padding: 1px 5px;
+  }
+  .access-form label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 5px; }
+  .url-row { display: flex; gap: 7px; flex-wrap: wrap; }
+  .url-row input {
+    flex: 1; min-width: 150px; height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #0a1424;
+    color: var(--ink);
+    padding: 0 10px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  .url-row input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,.14); }
+  .access-msg { margin: 9px 0 0; font-size: 11.5px; color: var(--dim); line-height: 1.55; }
+  .access-msg.ok { color: #6ee7b7; }
+  .access-msg.error { color: #fca5a5; }
+  .access-msg.pending { color: #fcd34d; }
+  .api-list { display: flex; flex-direction: column; gap: 6px; margin: 9px 0; }
+  .api-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 11.5px; }
+  .method { font-size: 9.5px; font-weight: 700; padding: 2px 5px; border-radius: 5px; letter-spacing: .4px; font-family: var(--mono); }
+  .method.get { background: rgba(52,211,153,.14); color: #6ee7b7; border: 1px solid rgba(52,211,153,.25); }
+  .method.post { background: rgba(251,191,36,.12); color: #fcd34d; border: 1px solid rgba(251,191,36,.25); }
+  .api-row code { font-size: 11px; color: #dbeafe; }
+  .api-row span { color: var(--dim); font-size: 11px; }
+  .api-sample {
+    background: #081120;
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 10px 11px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: #9fb4d4;
+    overflow-x: auto;
+    margin: 8px 0 4px;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .access-foot { margin: 10px 0 0; font-size: 10.5px; color: var(--dim); line-height: 1.65; }
+
+  /* ---------- 维护：日志与固件 ---------- */
+  .maint-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 10px; }
+  .maint-meta { margin-left: auto; font-size: 11px; color: var(--dim); font-family: var(--mono); white-space: nowrap; }
+  .auto-scroll {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; color: var(--muted); cursor: pointer; user-select: none;
+    margin-left: 2px;
+  }
+  .auto-scroll input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+  .maint-log {
+    height: 350px; overflow-y: auto;
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    background: #081120;
+    padding: 8px 10px;
+    font-family: var(--mono);
+    font-size: 11px; line-height: 1.65;
+    color: #a9bcd8;
+    white-space: pre-wrap; word-break: break-word;
+    scrollbar-width: thin; scrollbar-color: #243a5e transparent;
+  }
+  .maint-line { padding: 1px 0; }
+  .maint-line.k-sys { color: #93c5fd; }
+  .maint-line.k-state { color: #a5f3fc; }
+  .maint-line.k-out { color: #86efac; }
+  .maint-line.k-warn, .maint-line.lv-warn { color: #fcd34d; }
+  .maint-line.k-dim { color: var(--dim); }
+  .maint-line.lv-err { color: #fca5a5; }
+  .maint-t { display: inline-block; width: 56px; color: var(--dim); }
+  .maint-empty { color: var(--dim); font-family: inherit; font-size: 11.5px; padding: 8px 2px; line-height: 1.7; }
+  .maint-empty code { font-family: var(--mono); color: #bae6fd; }
+
+  .ota-card {
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 4px 13px 13px;
+    background: rgba(9,17,31,.6);
+  }
+  .ota-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line-soft);
+    font-size: 12px; color: var(--muted);
+  }
+  .ota-row b { color: var(--ink); font-family: var(--mono); font-size: 11.5px; font-weight: 600; text-align: right; word-break: break-all; }
+  .ota-file-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 46px;
+    margin-top: 12px; padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px dashed var(--line);
+    background: #0a1424;
+    color: #cfe0f7;
+    font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-align: center;
+    transition: border-color .15s, background .15s;
+  }
+  .ota-file-btn:hover { border-color: #2d466f; background: #0d1930; }
+  .ota-file-btn input { display: none; }
+  .ota-file-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ota-file-info { margin: 8px 0 0; font-size: 11px; color: var(--dim); font-family: var(--mono); word-break: break-all; line-height: 1.55; }
+  .ota-file-info.warn { color: var(--amber); }
+  .ota-progress { height: 8px; border-radius: 99px; background: #13213a; overflow: hidden; margin: 12px 0 7px; }
+  .ota-progress i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #818cf8); transition: width .12s linear; }
+  .ota-progress.ok i { background: linear-gradient(90deg, #10b981, #34d399); }
+  .ota-progress.err i { background: linear-gradient(90deg, #ef4444, #f87171); }
+  .ota-status { margin: 0 0 11px; font-size: 11.5px; color: var(--dim); min-height: 17px; line-height: 1.55; }
+  .ota-status.ok { color: #6ee7b7; }
+  .ota-status.error { color: #fca5a5; }
+  .ota-status.pending { color: #fcd34d; }
+  .ota-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ota-card .note { margin-top: 12px; }
+
+  /* ---------- 底部导航（移动端） ---------- */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    background: rgba(8,14,26,.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .nav-item {
+    appearance: none; border: 0; background: none;
+    color: var(--dim);
+    font-size: 10.5px; font-weight: 600;
+    padding: 8px 2px 7px;
+    min-height: 56px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    cursor: pointer;
+    position: relative;
+  }
+  .nav-item svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-item.active { color: var(--accent); }
+  .nav-item.active::before {
+    content: "";
+    position: absolute; top: 0; left: 28%; right: 28%; height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 10px);
+    opacity: 0; pointer-events: none;
+    background: #12233f;
+    border: 1px solid #2b466e;
+    color: #e2e8f0;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45);
+    transition: opacity .2s, transform .2s;
+    z-index: 80;
+    max-width: 86vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 移动端适配（默认手机优先） ---------- */
+  .console { padding-bottom: 84px; }
+  @media (max-width: 720px) {
+    .topbar { padding: 10px 12px 8px; gap: 8px 10px; }
+    .brand p { display: none; }
+    .brand h1 { font-size: 16px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+    .transport { width: 100%; gap: 6px; justify-content: space-between; }
+    .tbtn { height: 36px; padding: 0 10px; font-size: 12.5px; }
+    .tbtn .wide { display: none; }
+    .tbtn .narrow { display: inline; }
+    .speed-wrap select { height: 36px; font-size: 12.5px; padding: 0 6px; }
+    .clock { border-left: 0; padding: 0 0 0 2px; margin-left: auto; align-items: flex-end; }
+    .clock span { font-size: 14.5px; }
+    .clock small { display: none; }
+    .statusbar {
+      padding: 0 12px 10px;
+      flex-wrap: nowrap; overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .statusbar::-webkit-scrollbar { display: none; }
+    .console { padding: 0 12px 84px; }
+    .panel { padding: 13px 12px; border-radius: 13px; }
+    .out-grid { gap: 8px; }
+    .cfg-input input[type=number] { height: 40px; }
+    .log-list { height: 46vh; min-height: 240px; max-height: 420px; }
+    .maint-log { height: 300px; }
+    .maint-meta { margin-left: 0; width: 100%; white-space: normal; }
+    .toast { bottom: calc(72px + env(safe-area-inset-bottom)); }
+  }
+  @media (max-width: 380px) {
+    .out-card { padding: 8px; }
+    .led { width: 24px; height: 24px; }
+    .oc-name { font-size: 12px; }
+    .oc-bot { font-size: 9.5px; }
+  }
+  @media (min-width: 700px) {
+    .out-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .state-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) {
+    .access-grid { grid-template-columns: 1fr 1.15fr; }
+    .rules-body { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ---------- 桌面端控制台布局 ---------- */
+  @media (min-width: 1180px) {
+    .console {
+      display: grid;
+      grid-template-columns: 352px minmax(0, 1fr) 392px;
+      grid-template-areas:
+        "inputs car config"
+        "inputs outputs config"
+        "inputs scenarios config"
+        "scope scope log"
+        "logs logs ota"
+        "access access access"
+        "rules rules rules";
+      gap: 16px;
+      align-items: start;
+      padding-bottom: 40px;
+    }
+    .tab-panel, .tab-panel.active { display: contents; }
+    #secInputs { grid-area: inputs; }
+    #secCar { grid-area: car; }
+    #secOutputs { grid-area: outputs; }
+    #secConfig { grid-area: config; }
+    #secScenarios { grid-area: scenarios; }
+    #secScope { grid-area: scope; }
+    #secLog { grid-area: log; }
+    #secLogs { grid-area: logs; }
+    #secOta { grid-area: ota; }
+    #secAccess { grid-area: access; }
+    #secRules { grid-area: rules; }
+    .bottom-nav { display: none; }
+    .scn-list { flex-wrap: wrap; overflow: visible; }
+    .log-list { height: 296px; }
+    .toast { bottom: 28px; }
+    .topbar { padding: 16px 16px 10px; }
+    .brand p { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="4"/>
+        <circle cx="9" cy="9" r="1.15" fill="currentColor" stroke="none"/>
+        <circle cx="15" cy="9" r="1.15" fill="currentColor" stroke="none"/>
+        <circle cx="9" cy="15" r="1.15" fill="currentColor" stroke="none"/>
+        <circle cx="15" cy="15" r="1.15" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>灯控台 <span class="ver">模拟器</span> <button type="button" class="mode-badge" id="modeBadge" title="点击查看 C3 WiFi 接入">本地仿真</button></h1>
+      <p>ESP32-C3 灯控板 · light_logic.c 状态机镜像 · 20 ms tick · 8 路低有效输出</p>
+    </div>
+  </div>
+  <div class="transport">
+    <button type="button" class="tbtn" id="btnPower" title="回到 T=0 上电状态，保留当前参数">
+      <span class="wide">上电复位</span><span class="narrow">复位</span>
+    </button>
+    <button type="button" class="tbtn primary" id="btnRun" title="暂停 / 继续仿真">暂停</button>
+    <button type="button" class="tbtn" id="btnStep" title="暂停并前进一个 20ms tick">单步 20ms</button>
+    <div class="speed-wrap">
+      <select id="speedSel" aria-label="仿真速度">
+        <option value="0.25">0.25×</option>
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+    </div>
+    <div class="clock">
+      <span id="simTime">00:00.000</span>
+      <small><b id="tickCount">0</b> ticks</small>
+    </div>
+  </div>
+</header>
+
+<div class="statusbar" id="statusbar">
+  <div class="chip"><i>油门</i><b id="stThr" class="v-neutral">中位</b></div>
+  <div class="chip"><i>转向</i><b id="stTurn" class="v-dim">无</b><span class="note" id="stTurnNote"></span></div>
+  <div class="chip"><i>大灯</i><b id="stHl" class="v-dim">灭</b><span class="note" id="stHlMode">自动</span></div>
+  <div class="chip"><i>双闪</i><b id="stHaz" class="v-dim">关</b></div>
+  <div class="chip"><i>DIY</i><b id="stDiy" class="v-dim">关</b></div>
+  <div class="chip"><i>输入源</i><b id="stSrc" class="v-dim">仿真</b></div>
+  <div class="chip" id="chipFs"><i>失效保护</i><b id="stFs" class="v-green">正常</b><span class="note" id="stFsNote"></span></div>
+  <div class="chip"><i>闪烁相位</i><span class="phase-dot" id="stPhase"></span><b id="stPhaseTxt">亮</b></div>
+  <div class="mask-readout">
+    <span>输出掩码</span>
+    <code id="maskBin">0b00000000</code>
+    <code id="maskHex">0x00</code>
+  </div>
+</div>
+
+<main class="console">
+
+  <!-- ===== 控制 ===== -->
+  <div class="tab-panel active" data-panel="control">
+
+    <section class="panel sec-car" id="secCar">
+      <div class="panel-head">
+        <h2>车辆灯位</h2>
+        <span class="hint">按 J_OUT1–8 映射</span>
+      </div>
+      <div class="car-stage">
+        <svg id="carSvg" viewBox="0 0 380 352" role="img" aria-label="车辆灯位示意：车头朝上">
+          <text x="190" y="16" class="svg-cap">车头</text>
+          <!-- 轮胎 -->
+          <rect x="72" y="66" width="22" height="50" rx="6" class="tire"/>
+          <rect x="286" y="66" width="22" height="50" rx="6" class="tire"/>
+          <rect x="72" y="194" width="22" height="50" rx="6" class="tire"/>
+          <rect x="286" y="194" width="22" height="50" rx="6" class="tire"/>
+          <!-- 车身 -->
+          <rect x="98" y="36" width="184" height="236" rx="36" class="body"/>
+          <rect x="120" y="68" width="140" height="30" rx="12" class="glass"/>
+          <rect x="124" y="106" width="132" height="84" rx="14" class="roof"/>
+          <rect x="124" y="198" width="132" height="22" rx="9" class="glass"/>
+          <!-- 大灯（J_OUT5 / bit4） -->
+          <circle cx="120" cy="52" r="11" class="lamp-shape ch-headlight" data-bit="4"><title>大灯 J_OUT5</title></circle>
+          <circle cx="260" cy="52" r="11" class="lamp-shape ch-headlight" data-bit="4"><title>大灯 J_OUT5</title></circle>
+          <!-- 转向灯（J_OUT3 左 / J_OUT4 右） -->
+          <circle cx="108" cy="80" r="6.5" class="lamp-shape ch-turn-l" data-bit="2"><title>左转向 J_OUT3</title></circle>
+          <circle cx="108" cy="228" r="6.5" class="lamp-shape ch-turn-l" data-bit="2"><title>左转向 J_OUT3</title></circle>
+          <circle cx="272" cy="80" r="6.5" class="lamp-shape ch-turn-r" data-bit="3"><title>右转向 J_OUT4</title></circle>
+          <circle cx="272" cy="228" r="6.5" class="lamp-shape ch-turn-r" data-bit="3"><title>右转向 J_OUT4</title></circle>
+          <!-- 刹车灯（J_OUT1 / bit0） -->
+          <rect x="112" y="242" width="44" height="11" rx="5.5" class="lamp-shape ch-brake" data-bit="0"><title>刹车灯 J_OUT1</title></rect>
+          <rect x="224" y="242" width="44" height="11" rx="5.5" class="lamp-shape ch-brake" data-bit="0"><title>刹车灯 J_OUT1</title></rect>
+          <!-- 倒车灯（J_OUT2 / bit1） -->
+          <rect x="169" y="242" width="42" height="11" rx="5.5" class="lamp-shape ch-reverse" data-bit="1"><title>倒车灯 J_OUT2</title></rect>
+          <text x="190" y="294" class="svg-cap">车尾</text>
+          <!-- DIY 场景（J_OUT6–8 / bit5–7） -->
+          <circle cx="140" cy="320" r="7" class="lamp-shape ch-diy1" data-bit="5"><title>DIY1 J_OUT6</title></circle>
+          <circle cx="190" cy="320" r="7" class="lamp-shape ch-diy2" data-bit="6"><title>DIY2 J_OUT7</title></circle>
+          <circle cx="240" cy="320" r="7" class="lamp-shape ch-diy3" data-bit="7"><title>DIY3 J_OUT8</title></circle>
+          <text x="140" y="342" class="svg-cap small">DIY1</text>
+          <text x="190" y="342" class="svg-cap small">DIY2</text>
+          <text x="240" y="342" class="svg-cap small">DIY3</text>
+        </svg>
+      </div>
+      <div class="lit-summary" id="litSummary"><i>当前点亮</i><span class="none">无 · 8 路全灭</span></div>
+    </section>
+
+    <section class="panel sec-inputs" id="secInputs">
+      <div class="panel-head">
+        <h2>输入台</h2>
+        <span class="hint">5 路 50Hz RC PWM · 1000–2000 µs</span>
+      </div>
+
+      <div class="input-block" data-in="thr">
+        <div class="row-top">
+          <div class="row-label"><span class="tag">CH2</span> 油门 <em>THR · GPIO0</em></div>
+          <div class="val-wrap">
+            <input id="thrNum" type="number" min="1000" max="2000" step="1" inputmode="numeric" enterkeyhint="done" aria-label="油门脉宽">
+            <span>µs</span>
+          </div>
+        </div>
+        <input id="thrRange" type="range" min="1000" max="2000" step="1" aria-label="油门脉宽滑块">
+        <div class="zones thr" id="thrZones"><span class="z z-low"></span><span class="z z-mid"></span><span class="z z-high"></span></div>
+        <div class="zone-cap" id="thrZoneCap"></div>
+        <div class="quick">
+          <button type="button" class="qbtn" data-quick="thr" data-mode="fwd">前进 <small data-qval="thr-fwd"></small></button>
+          <button type="button" class="qbtn" data-quick="thr" data-mode="neutral">中位 <small data-qval="thr-neutral"></small></button>
+          <button type="button" class="qbtn" data-quick="thr" data-mode="low">低油门 <small data-qval="thr-low"></small></button>
+        </div>
+      </div>
+
+      <div class="input-block" data-in="steer">
+        <div class="row-top">
+          <div class="row-label"><span class="tag">CH1</span> 转向 <em>STEER · GPIO1</em></div>
+          <div class="val-wrap">
+            <input id="steerNum" type="number" min="1000" max="2000" step="1" inputmode="numeric" enterkeyhint="done" aria-label="转向脉宽">
+            <span>µs</span>
+          </div>
+        </div>
+        <input id="steerRange" type="range" min="1000" max="2000" step="1" aria-label="转向脉宽滑块">
+        <div class="zones steer" id="steerZones"><span class="z z-low"></span><span class="z z-mid"></span><span class="z z-high"></span></div>
+        <div class="zone-cap" id="steerZoneCap"></div>
+        <div class="quick">
+          <button type="button" class="qbtn" data-quick="steer" data-mode="left">左转 <small data-qval="steer-left"></small></button>
+          <button type="button" class="qbtn" data-quick="steer" data-mode="neutral">中位 <small data-qval="steer-neutral"></small></button>
+          <button type="button" class="qbtn" data-quick="steer" data-mode="right">右转 <small data-qval="steer-right"></small></button>
+        </div>
+      </div>
+
+      <div id="auxRows"></div>
+
+      <div class="signal-box">
+        <div class="row-top" style="margin-bottom:9px;">
+          <div class="row-label">信号有效性 <em>模拟接收机掉线</em></div>
+        </div>
+        <div class="sig-toggles" id="sigToggles"></div>
+        <p class="note">油门或转向丢失满 <b id="fsTimeoutHint">300</b> ms 触发失效保护。AUX1/AUX2 丢失立即回落默认档（大灯自动、双闪关）；AUX3 按键丢失不计反转，DIY 档位保持。</p>
+      </div>
+    </section>
+
+    <section class="panel sec-scenarios" id="secScenarios">
+      <div class="panel-head">
+        <h2>场景脚本</h2>
+        <span class="hint">自动上电复位并接管输入</span>
+      </div>
+      <div class="scn-list" id="scnList"></div>
+      <div class="scn-foot">
+        <div class="scn-meta">
+          <span id="scnStatus">手动控制</span>
+          <div class="scn-progress"><i id="scnProgress"></i></div>
+        </div>
+        <button type="button" class="tbtn" id="btnStopScn" hidden>停止脚本</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 灯路 ===== -->
+  <div class="tab-panel" data-panel="output">
+    <section class="panel sec-outputs" id="secOutputs">
+      <div class="panel-head">
+        <h2>8 路输出</h2>
+        <span class="hint">GPIO 低有效 · 74HC14 反相 · AO3400A 低边</span>
+      </div>
+      <div class="out-grid" id="outGrid"></div>
+      <div class="state-strip" id="stateStrip"></div>
+    </section>
+
+    <section class="panel sec-rules" id="secRules">
+      <details class="rules-panel">
+        <summary>逻辑规则速查</summary>
+        <div class="rules-body">
+          <div class="rule">
+            <b>油门与刹车、倒车</b>
+            油门高于中位 + 死区判前进；低于中位 − 死区判低油门。前进后（或松油 3s 内）拉低先亮刹车灯，保持 1.2s 切倒车灯；静止拉低或超过 3s 记忆直接亮倒车灯。
+          </div>
+          <div class="rule">
+            <b>转向与双闪</b>
+            转向低于中位 − 死区判左转，高于中位 + 死区判右转，对应转向灯按 1.5Hz 闪烁；回中后继续闪 0.8s 再熄灭。AUX2 高档常开双闪，覆盖转向。
+          </div>
+          <div class="rule">
+            <b>大灯与 AUX 档位</b>
+            AUX1 低档关、中档自动（前进亮，离开前进 3s 后灭）、高档常亮。AUX1/AUX2 档位变化去抖 100ms 才提交。
+          </div>
+          <div class="rule">
+            <b>DIY 按键反转与模式直选</b>
+            AUX3 作为 DIY 按键：上电 DIY 全灭，首次稳定电平只作基线；之后按键每反转一次（稳定档位变化，去抖 100ms）切一档：1～5 次依次为模式1～模式5，6 次全灭，再反转循环回模式1。默认序列为模式1=DIY1、模式2=DIY2、模式3=DIY3、模式4=DIY1→DIY2→DIY3 每步 1s、模式5=DIY1+2→DIY2+3→DIY3+1 每步 1s；模式1～5 的亮灯组合与顺序可在“参数”页自由调整（每步可选 DIY1/DIY2/DIY3 任意非空组合，1～6 步，单步常亮、多步每步 1s 循环）。AUX3 信号丢失不计反转，模式保持。控制台 AUX3 行直接列出全灭与模式1～模式5，点击即切到该模式（设备模式经 /api/action diy_mode 下发，后续按键反转从所选模式继续累加）。
+          </div>
+          <div class="rule">
+            <b>失效保护</b>
+            油门或转向信号丢失满 300ms 进入失效保护：双闪 + 刹车灯，大灯锁存，倒车灯与 DIY 全灭；两路信号连续有效 500ms 后退出。AUX1/AUX2 丢失回落默认档，AUX3 丢失保持 DIY 档位。
+          </div>
+        </div>
+        <p class="rules-foot">以上文字对应默认参数，实际行为以“参数”页当前设置为准。状态机与固件 firmware/components/app/src/light_logic.c 逐 tick 对齐，默认值取自 s_default_config。GPIO 为低有效开漏输出：逻辑点亮时 GPIO 为低电平，界面同时显示反相后的电平与开关状态。</p>
+      </details>
+    </section>
+  </div>
+
+  <!-- ===== 参数 ===== -->
+  <div class="tab-panel" data-panel="config">
+    <section class="panel sec-config" id="secConfig">
+      <div class="panel-head">
+        <h2>逻辑参数</h2>
+        <button type="button" class="tbtn" id="btnResetCfg" title="恢复 s_default_config 默认值">恢复默认</button>
+      </div>
+      <p class="hint" style="margin:-4px 0 10px;">改动即时生效，同 light_logic_set_config，不重置当前状态。</p>
+      <p class="cfg-warn" id="cfgAuxWarn" hidden>低档阈值应小于高档阈值，否则中档区间为空。</p>
+      <form id="cfgForm" novalidate autocomplete="off">
+        <div id="cfgGroups"></div>
+        <button type="submit" class="cfg-submit-proxy" tabindex="-1" aria-hidden="true">提交</button>
+      </form>
+
+      <div class="diy-pattern-box">
+        <div class="diy-pattern-head">
+          <h3>DIY 模式亮灯顺序（AUX3）</h3>
+          <button type="button" class="tbtn" id="btnResetDiy" title="恢复默认的 DIY1/2/3 组合与顺序">恢复默认顺序</button>
+        </div>
+        <p class="hint" style="margin:0 0 4px;">模式 1～5 可自由调整每步点亮 DIY1、DIY2、DIY3 的哪种组合（至少一盏）以及步骤顺序；多步按顺序每步亮 1s 循环，单步则常亮。改动即时生效并同步到 C3。</p>
+        <div id="diyPatternList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 时序 ===== -->
+  <div class="tab-panel" data-panel="scope">
+    <section class="panel sec-scope" id="secScope">
+      <div class="panel-head">
+        <h2>逻辑时序</h2>
+        <span class="hint">最近 10 s · 20 ms 采样 · 逐 tick 对齐</span>
+      </div>
+      <div class="scope-legend">
+        <span><i style="background:#64748b"></i>中位 / 无</span>
+        <span><i style="background:#34d399"></i>前进</span>
+        <span><i style="background:#fb923c"></i>刹车</span>
+        <span><i style="background:#c084fc"></i>倒车</span>
+        <span><i style="background:#fbbf24"></i>转向 / 双闪</span>
+        <span><i style="background:#f87171"></i>失效保护</span>
+      </div>
+      <div class="scope-wrap" id="scopeWrap">
+        <canvas id="scope"></canvas>
+      </div>
+    </section>
+
+    <section class="panel sec-log" id="secLog">
+      <div class="panel-head">
+        <h2>事件日志</h2>
+        <button type="button" class="tbtn" id="btnClearLog">清空</button>
+      </div>
+      <div class="log-list" id="logList"></div>
+    </section>
+  </div>
+
+  <!-- ===== 接入 ===== -->
+  <div class="tab-panel" data-panel="access">
+    <section class="panel sec-access" id="secAccess">
+      <div class="panel-head">
+        <h2>C3 WiFi 接入</h2>
+        <span class="mode-pill" id="accessPill">仿真模式</span>
+      </div>
+      <div class="access-grid">
+        <div class="access-card">
+          <h3>手机连接灯控板</h3>
+          <ol class="access-steps">
+            <li>手机连接 ESP32-C3 热点 <code>LightCtrl-XXXX</code>（后缀是 MAC 尾号，默认密码 <code>lightctrl</code>，可在 menuconfig 修改）。</li>
+            <li>浏览器打开 <code>http://192.168.4.1</code>，页面由 C3 直接提供并自动进入设备模式。</li>
+            <li>在“控制”页操作任意输入即接管板载灯控输入，信号经 C3 状态机直接驱动 8 路灯控引脚；点“释放输入”回到接收机真实 PWM。</li>
+          </ol>
+          <div class="access-form">
+            <label for="deviceUrl">设备地址</label>
+            <div class="url-row">
+              <input id="deviceUrl" type="url" value="http://192.168.4.1" spellcheck="false" autocomplete="off" inputmode="url">
+              <button type="button" class="tbtn primary" id="btnConnect">连接</button>
+              <button type="button" class="tbtn" id="btnDisconnect" hidden>断开</button>
+              <button type="button" class="tbtn" id="btnReleaseInput" hidden title="停止网页覆盖，回到接收机真实 PWM 输入">释放输入</button>
+            </div>
+            <p class="access-msg" id="accessMsg">当前为本地仿真模式。设备未响应时页面照常离线仿真。</p>
+          </div>
+        </div>
+        <div class="access-card">
+          <h3>设备接口约定</h3>
+          <p class="hint" style="margin:0 0 4px;">固件按下面几个接口实现后，本页可直接接管真机（JSON，UTF-8；同源访问无需额外头，跨源调试需设备返回 CORS 允许头）。</p>
+          <div class="api-list">
+            <div class="api-row"><span class="method get">GET</span><code>/api/state</code><span>读取灯控状态，每 200 ms 轮询一次</span></div>
+            <div class="api-row"><span class="method post">POST</span><code>/api/input</code><span>覆盖 5 路输入脉宽与有效位（台架调试用）</span></div>
+            <div class="api-row"><span class="method post">POST</span><code>/api/config</code><span>下发 light_config_t 全部参数（含 5 个 DIY 模式的亮灯序列 <code>diy_patterns</code>）</span></div>
+            <div class="api-row"><span class="method post">POST</span><code>/api/action</code><span>动作：reset 上电复位、release_input 释放输入、<code>{"cmd":"diy_mode","mode":0..5}</code> 直接选 DIY 模式</span></div>
+            <div class="api-row"><span class="method get">GET</span><code>/api/logs?since=&lt;seq&gt;</code><span>增量读取设备日志，返回 <code>{"seq":42,"lines":[...]}</code></span></div>
+            <div class="api-row"><span class="method post">POST</span><code>/api/ota</code><span>上传原始 .bin 固件（application/octet-stream），成功后设备重启</span></div>
+          </div>
+          <pre class="api-sample">GET /api/state
+{
+  "fw": "0.6.0",
+  "uptime_ms": 123456,
+  "mask": 37,
+  "thr_state": 1,
+  "turn": 0,
+  "headlight": true,
+  "failsafe": false,
+  "aux_stable": [1, 0, 0],
+  "diy_mode": 0,
+  "inputs": {
+    "width": { "thr": 1800, "steer": 1500, "aux1": 1500, "aux2": 1000, "aux3": 1000 },
+    "valid": { "thr": true, "steer": true, "aux1": true, "aux2": true, "aux3": true }
+  },
+  "config": {
+    "thr_neutral_us": 1500, "failsafe_enable": true,
+    "diy_patterns": [[1], [2], [4], [1,2,4], [3,6,5]]
+  }
+}
+
+POST /api/action    { "cmd": "diy_mode", "mode": 4 }
+{ "ok": true }       立即切到 DIY 模式（0 全灭，1~5 模式1~5，默认依次 DIY1/DIY2/DIY3/交替/两两）
+
+POST /api/config    { "diy_patterns": [[1,4], [2], [4], [4,2,1], [3,6,5]], ... }
+{ "ok": true }       每个模式 1..6 步，每步 3-bit 组合 1..7（bit0=DIY1 bit1=DIY2 bit2=DIY3）
+
+GET /api/logs?since=41
+{ "seq": 42, "lines": ["I (1234) light_app: 灯控应用启动完成"] }
+
+POST /api/ota        body = firmware.bin（application/octet-stream）
+{ "ok": true }       升级后设备自动重启，/api/state 返回新 fw 版本</pre>
+          <p class="access-foot">mask 为 8 位逻辑输出掩码，bit0–bit7 依次是刹车、倒车、左转向、右转向、大灯、DIY1、DIY2、DIY3；config 除 failsafe_enable 外均为整数。/api/logs 按 seq 增量返回；/api/ota 写入成功后设备自动重启，页面会等待重新上线并刷新版本号。当前固件已启用 SoftAP 与 HTTP 服务，手机连热点后打开 http://192.168.4.1 即可使用。DIY 模式 1～5 的亮灯组合与顺序在“参数”页编辑，随 /api/config 同步并写入 NVS。控制台输入与接收机走同一条链路：/api/input 下发 5 路 RC PWM 脉宽，经 pwm_input 中值滤波与超时判定后进入同一状态机并由 light_output_apply 驱动 8 路引脚；接管期间页面每 100ms 持续下发，停止刷新满 300ms 与接收机丢信号一样进入失效保护，点“释放输入”或“上电复位”回到真实 PWM。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 维护：日志与固件 ===== -->
+  <div class="tab-panel" data-panel="maint">
+    <section class="panel sec-logs" id="secLogs">
+      <div class="panel-head">
+        <h2>日志查看</h2>
+        <span class="hint" id="maintLogSource">本地仿真事件日志</span>
+      </div>
+      <div class="maint-toolbar">
+        <button type="button" class="tbtn" id="btnLogRefresh">刷新</button>
+        <button type="button" class="tbtn" id="btnLogClear">清空</button>
+        <button type="button" class="tbtn primary" id="btnLogDownload">下载日志文件</button>
+        <label class="auto-scroll"><input type="checkbox" id="logAutoScroll" checked>自动滚动</label>
+        <span class="maint-meta" id="maintLogMeta"></span>
+      </div>
+      <div class="maint-log" id="maintLogList"></div>
+      <p class="note">设备模式下从 <code>GET /api/logs?since=seq</code> 每秒增量拉取设备运行日志；本地仿真时展示本次仿真事件日志。下载为 UTF-8 文本文件（.log）。</p>
+    </section>
+
+    <section class="panel sec-ota" id="secOta">
+      <div class="panel-head">
+        <h2>固件更新</h2>
+        <span class="hint">OTA · 设备模式可用</span>
+      </div>
+      <div class="ota-card">
+        <div class="ota-row"><span>当前固件版本</span><b id="otaCurrentFw">—</b></div>
+        <div class="ota-row"><span>升级通道</span><b id="otaChannel">未连接设备</b></div>
+        <label class="ota-file-btn" for="otaFile">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4"/><polyline points="7 9 12 4 17 9"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          选择固件文件（.bin）
+          <input id="otaFile" type="file" accept=".bin,application/octet-stream">
+        </label>
+        <p class="ota-file-info" id="otaFileInfo">未选择文件</p>
+        <div class="ota-progress" id="otaProgressWrap"><i id="otaProgressBar"></i></div>
+        <p class="ota-status" id="otaStatusText">选择固件后点击“开始升级”。</p>
+        <div class="ota-actions">
+          <button type="button" class="tbtn primary" id="btnOtaStart" disabled>开始升级</button>
+        </div>
+        <p class="note">升级通过 <code>POST /api/ota</code> 上传原始 .bin，设备写入 OTA 分区后自动重启；页面会轮询等待重新上线并刷新版本号。升级过程中请保持手机与 C3 的 WiFi 连接，不要断电。</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<nav class="bottom-nav" aria-label="主导航">
+  <button type="button" class="nav-item active" data-tab="control">
+    <svg viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.2"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.2"/></svg>
+    <span>控制</span>
+  </button>
+  <button type="button" class="nav-item" data-tab="output">
+    <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>
+    <span>灯路</span>
+  </button>
+  <button type="button" class="nav-item" data-tab="config">
+    <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="15" cy="6" r="2.1"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="9" cy="12" r="2.1"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="13" cy="18" r="2.1"/></svg>
+    <span>参数</span>
+  </button>
+  <button type="button" class="nav-item" data-tab="scope">
+    <svg viewBox="0 0 24 24"><polyline points="3 12 7 12 9 6 13 18 15 12 21 12"/></svg>
+    <span>时序</span>
+  </button>
+  <button type="button" class="nav-item" data-tab="access">
+    <svg viewBox="0 0 24 24"><path d="M4.5 12.2a10.5 10.5 0 0 1 15 0"/><path d="M8 15.4a5.6 5.6 0 0 1 8 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></svg>
+    <span>接入</span>
+  </button>
+  <button type="button" class="nav-item" data-tab="maint">
+    <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><polyline points="8 9.5 10.5 12 8 14.5"/><line x1="12.5" y1="14.5" x2="16" y2="14.5"/></svg>
+    <span>维护</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ======================================================================
+ * 1. 状态机移植核心：逐行对应 firmware/components/app/src/light_logic.c
+ *    （CORE:BEGIN 到 CORE:END 之间是纯逻辑，不依赖 DOM，可在 Node 中单独验证）
+ * ==================================================================== */
+/* ===== CORE:BEGIN ===== */
+const TICK_MS = 20;
+
+/* 输入通道，对应 light_input_ch_t */
+const IN_CH = { THR: 0, STEER: 1, AUX1: 2, AUX2: 3, AUX3: 4 };
+
+/* 输出位序，对应 light_output_ch_t */
+const OUT_BIT = { BRAKE: 0, REVERSE: 1, TURN_L: 2, TURN_R: 3, HEADLIGHT: 4, DIY1: 5, DIY2: 6, DIY3: 7 };
+
+/* 油门状态 light_thr_state_t */
+const THR = { NEUTRAL: 0, FORWARD: 1, BRAKE: 2, REVERSE: 3 };
+/* 转向方向 light_turn_dir_t */
+const TURN = { NONE: 0, LEFT: 1, RIGHT: 2 };
+/* AUX 档位 light_aux_pos_t */
+const AUX = { LOW: 0, MID: 1, HIGH: 2 };
+/* DIY 按键反转档位 light_diy_mode_t：0 全灭，1/2/3 单灯，4 三灯交替，5 两两依次，下一反转循环回 0 */
+const DIY = { OFF: 0, SINGLE1: 1, SINGLE2: 2, SINGLE3: 3, ALTERNATE: 4, PAIR: 5, COUNT: 6 };
+const DIY_STEP_MS = 1000;
+
+/* DIY 模式 1..5 的默认亮灯序列（每步 3-bit 组合掩码：bit0=DIY1 bit1=DIY2 bit2=DIY3） */
+const DIY_MAX_STEPS = 6;
+const DIY_DEFAULT_PATTERNS = [[1], [2], [4], [1, 2, 4], [3, 6, 5]];
+
+/* 默认配置，对应 light_logic.c 的 s_default_config */
+const DEFAULT_CONFIG = Object.freeze({
+  thr_neutral_us: 1500,
+  steer_neutral_us: 1500,
+  thr_deadband_us: 60,
+  steer_deadband_us: 80,
+  aux_low_threshold_us: 1300,
+  aux_high_threshold_us: 1700,
+  forward_hold_ms: 3000,
+  brake_to_reverse_ms: 1200,
+  turn_off_delay_ms: 800,
+  blink_period_ms: 667,
+  headlight_delay_ms: 3000,
+  aux_debounce_ms: 100,
+  failsafe_timeout_ms: 300,
+  failsafe_recover_ms: 500,
+  failsafe_enable: true,
+  diy_patterns: [[1], [2], [4], [1, 2, 4], [3, 6, 5]],
+});
+
+/* 全局闪烁相位：周期前半段亮，时间基用绝对毫秒 */
+function blinkPhaseOn(cfg, now) {
+  if (cfg.blink_period_ms === 0) return true;
+  return (now % cfg.blink_period_ms) < Math.floor(cfg.blink_period_ms / 2);
+}
+
+function logicInit(logic, cfg, now) {
+  logic.cfg = cfg;
+  logic.thr_state = THR.NEUTRAL;
+  logic.forward_seen = false;
+  logic.last_forward_ms = now;
+  logic.brake_start_ms = now;
+
+  logic.turn_dir = TURN.NONE;
+  logic.turn_off_pending = false;
+  logic.neutral_since_ms = now;
+
+  /* AUX 丢失默认档：AUX1=中，AUX2=低，AUX3=低 */
+  logic.aux_raw = [AUX.MID, AUX.LOW, AUX.LOW];
+  logic.aux_stable = [AUX.MID, AUX.LOW, AUX.LOW];
+  logic.aux_change_ms = [now, now, now];
+
+  /* 上电 DIY 全灭；AUX3 首次稳定档位只作基线 */
+  logic.diy_mode = DIY.OFF;
+  logic.diy_btn_seen = false;
+  logic.diy_btn_pos = AUX.LOW;
+  logic.diy_pattern_start_ms = now;
+
+  logic.headlight_on = false;
+  logic.auto_last_forward_ms = now;
+
+  logic.failsafe = false;
+  logic.failsafe_headlight_on = false;
+  logic.thr_last_valid_ms = now;
+  logic.steer_last_valid_ms = now;
+  logic.recover_timing = false;
+  logic.recover_start_ms = now;
+}
+
+/* 直接设置 DIY 档位（控制台模式按钮），mode 非法忽略；进入图案档位从第 1 步重新计时 */
+function diySetMode(logic, mode, now) {
+  if (!Number.isFinite(mode)) return;
+  mode = Math.trunc(mode);
+  if (mode < 0 || mode >= DIY.COUNT) return;
+  logic.diy_mode = mode;
+  logic.diy_pattern_start_ms = now;
+}
+
+/* AUX3 作为 DIY 按键：首次稳定位置仅作基线，之后每次稳定反转切一档（0..5 循环） */
+function diyNoteButtonStable(logic, pos, now) {
+  if (!logic.diy_btn_seen) {
+    logic.diy_btn_seen = true;
+    logic.diy_btn_pos = pos;
+    return;
+  }
+  if (pos === logic.diy_btn_pos) return;
+  logic.diy_btn_pos = pos;
+  logic.diy_mode = (logic.diy_mode + 1) % DIY.COUNT;
+  logic.diy_pattern_start_ms = now;
+}
+
+/* AUX 三档输入与去抖；输入丢失立即回落默认档，不走去抖 */
+function updateAux(logic, inSnap, now) {
+  const c = logic.cfg;
+  const aux3Idx = 2;
+  for (let i = 0; i < 3; i++) {
+    const ch = IN_CH.AUX1 + i;
+    if (inSnap && inSnap.valid[ch]) {
+      const w = inSnap.width[ch];
+      let raw;
+      if (w < c.aux_low_threshold_us) raw = AUX.LOW;
+      else if (w > c.aux_high_threshold_us) raw = AUX.HIGH;
+      else raw = AUX.MID;
+
+      if (raw !== logic.aux_raw[i]) {
+        logic.aux_raw[i] = raw;
+        logic.aux_change_ms[i] = now;
+      }
+      if (logic.aux_stable[i] !== logic.aux_raw[i] &&
+          (now - logic.aux_change_ms[i]) >= c.aux_debounce_ms) {
+        logic.aux_stable[i] = logic.aux_raw[i];
+        if (i === aux3Idx) {
+          diyNoteButtonStable(logic, logic.aux_stable[i], now);
+        }
+      } else if (i === aux3Idx && !logic.diy_btn_seen &&
+                 logic.aux_stable[i] === logic.aux_raw[i]) {
+        /* 上电首次收到就是稳定有效档位：记为基线，不当作反转 */
+        diyNoteButtonStable(logic, logic.aux_stable[i], now);
+      }
+    } else {
+      const def = i === 0 ? AUX.MID : AUX.LOW;
+      logic.aux_raw[i] = def;
+      logic.aux_stable[i] = def;
+      logic.aux_change_ms[i] = now;
+      if (i === aux3Idx) {
+        /* AUX3 丢失不算反转，档位保持不变；恢复后首个稳定位置重新作基线 */
+        logic.diy_btn_seen = false;
+      }
+    }
+  }
+}
+
+/* 油门状态机；仅当 THR 有效时更新 */
+function updateThrottle(logic, inSnap, now) {
+  if (!inSnap || !inSnap.valid[IN_CH.THR]) return;
+  const c = logic.cfg;
+  const w = inSnap.width[IN_CH.THR];
+  const hi = c.thr_neutral_us + c.thr_deadband_us;
+  const lo = c.thr_neutral_us - c.thr_deadband_us;
+
+  if (w > hi) {
+    logic.thr_state = THR.FORWARD;
+    logic.last_forward_ms = now;
+    logic.forward_seen = true;
+    return;
+  }
+  if (w >= lo) {
+    logic.thr_state = THR.NEUTRAL;
+    return;
+  }
+
+  switch (logic.thr_state) {
+    case THR.FORWARD:
+      logic.thr_state = THR.BRAKE;
+      logic.brake_start_ms = now;
+      logic.forward_seen = false;
+      break;
+    case THR.NEUTRAL:
+      if (logic.forward_seen && (now - logic.last_forward_ms) <= c.forward_hold_ms) {
+        logic.thr_state = THR.BRAKE;
+        logic.brake_start_ms = now;
+        logic.forward_seen = false;
+      } else {
+        logic.thr_state = THR.REVERSE;
+      }
+      break;
+    case THR.BRAKE:
+      if ((now - logic.brake_start_ms) >= c.brake_to_reverse_ms) {
+        logic.thr_state = THR.REVERSE;
+      }
+      break;
+    default:
+      break;
+  }
+}
+
+/* 转向灯状态；仅当 STEER 有效时更新 */
+function updateSteer(logic, inSnap, now) {
+  if (!inSnap || !inSnap.valid[IN_CH.STEER]) return;
+  const c = logic.cfg;
+  const w = inSnap.width[IN_CH.STEER];
+  const hi = c.steer_neutral_us + c.steer_deadband_us;
+  const lo = c.steer_neutral_us - c.steer_deadband_us;
+
+  let dir = TURN.NONE;
+  if (w < lo) dir = TURN.LEFT;
+  else if (w > hi) dir = TURN.RIGHT;
+
+  if (dir !== TURN.NONE) {
+    logic.turn_dir = dir;
+    logic.turn_off_pending = false;
+  } else if (logic.turn_dir !== TURN.NONE) {
+    if (!logic.turn_off_pending) {
+      logic.turn_off_pending = true;
+      logic.neutral_since_ms = now;
+    } else if ((now - logic.neutral_since_ms) >= c.turn_off_delay_ms) {
+      logic.turn_dir = TURN.NONE;
+      logic.turn_off_pending = false;
+    }
+  }
+}
+
+/* 大灯：AUX1 低=灭、高=常亮、中=自动（前进亮，离开前进延时灭） */
+function updateHeadlight(logic, now) {
+  const c = logic.cfg;
+  const aux1 = logic.aux_stable[0];
+  if (aux1 === AUX.LOW) {
+    logic.headlight_on = false;
+  } else if (aux1 === AUX.HIGH) {
+    logic.headlight_on = true;
+  } else if (logic.thr_state === THR.FORWARD) {
+    logic.headlight_on = true;
+    logic.auto_last_forward_ms = now;
+  } else if (logic.headlight_on &&
+             (now - logic.auto_last_forward_ms) >= c.headlight_delay_ms) {
+    logic.headlight_on = false;
+  }
+}
+
+/* 某档位当前生效的亮灯序列：优先取运行配置，非法时回落默认序列 */
+function diyStepsForMode(mode, cfg = null) {
+  const m = mode | 0;
+  if (m <= 0 || m >= DIY.COUNT) return [];
+  const source = cfg || (typeof config !== 'undefined' ? config : DEFAULT_CONFIG);
+  const pats = source && source.diy_patterns;
+  const raw = pats && Array.isArray(pats[m - 1]) ? pats[m - 1] : null;
+  if (raw && raw.length) return raw;
+  return DIY_DEFAULT_PATTERNS[m - 1];
+}
+
+function diyComboToMask(combo) {
+  let m = 0;
+  if (combo & 1) m |= 1 << OUT_BIT.DIY1;
+  if (combo & 2) m |= 1 << OUT_BIT.DIY2;
+  if (combo & 4) m |= 1 << OUT_BIT.DIY3;
+  return m;
+}
+
+/* DIY 输出：由 AUX3 档位与配置的组合序列决定；多步按 1s 步进循环，单步常亮 */
+function diyOutputs(logic, now) {
+  const mode = logic.diy_mode | 0;
+  const steps = diyStepsForMode(mode, logic.cfg);
+  if (!steps.length) return 0;
+  const stepIdx = Math.floor(Math.max(0, now - logic.diy_pattern_start_ms) / DIY_STEP_MS) % steps.length;
+  return diyComboToMask((steps[stepIdx] | 0) & 7);
+}
+
+function normalTick(logic, inSnap, now) {
+  const c = logic.cfg;
+  updateAux(logic, inSnap, now);
+  updateThrottle(logic, inSnap, now);
+  updateSteer(logic, inSnap, now);
+  updateHeadlight(logic, now);
+
+  let mask = 0;
+  const blinkOn = blinkPhaseOn(c, now);
+
+  if (logic.thr_state === THR.BRAKE) mask |= 1 << OUT_BIT.BRAKE;
+  if (logic.thr_state === THR.REVERSE) mask |= 1 << OUT_BIT.REVERSE;
+  if (logic.headlight_on) mask |= 1 << OUT_BIT.HEADLIGHT;
+
+  /* 双闪优先级高于转向 */
+  if (logic.aux_stable[1] === AUX.HIGH) {
+    if (blinkOn) mask |= (1 << OUT_BIT.TURN_L) | (1 << OUT_BIT.TURN_R);
+  } else if (blinkOn) {
+    if (logic.turn_dir === TURN.LEFT) mask |= 1 << OUT_BIT.TURN_L;
+    else if (logic.turn_dir === TURN.RIGHT) mask |= 1 << OUT_BIT.TURN_R;
+  }
+
+  /* DIY 场景：由 AUX3 按键反转次数决定 */
+  mask |= diyOutputs(logic, now);
+  return mask;
+}
+
+/* 失效保护输出：双闪 + 刹车 + 锁存大灯；倒车灭、DIY 全灭 */
+function failsafeOutputs(logic, now) {
+  let mask = 1 << OUT_BIT.BRAKE;
+  if (blinkPhaseOn(logic.cfg, now)) {
+    mask |= (1 << OUT_BIT.TURN_L) | (1 << OUT_BIT.TURN_R);
+  }
+  if (logic.failsafe_headlight_on) mask |= 1 << OUT_BIT.HEADLIGHT;
+  return mask;
+}
+
+function logicUpdate(logic, inSnap, now) {
+  const thrValid = !!(inSnap && inSnap.valid[IN_CH.THR]);
+  const steerValid = !!(inSnap && inSnap.valid[IN_CH.STEER]);
+  if (thrValid) logic.thr_last_valid_ms = now;
+  if (steerValid) logic.steer_last_valid_ms = now;
+
+  let mask = 0;
+
+  if (!logic.failsafe) {
+    mask = normalTick(logic, inSnap, now);
+    const c = logic.cfg;
+    if (c.failsafe_enable &&
+        ((now - logic.thr_last_valid_ms) >= c.failsafe_timeout_ms ||
+         (now - logic.steer_last_valid_ms) >= c.failsafe_timeout_ms)) {
+      logic.failsafe = true;
+      logic.failsafe_headlight_on = logic.headlight_on;
+      logic.thr_state = THR.NEUTRAL;
+      logic.forward_seen = false;
+      logic.turn_dir = TURN.NONE;
+      logic.turn_off_pending = false;
+      logic.recover_timing = false;
+      logic.recover_start_ms = now;
+    }
+  } else {
+    if (thrValid && steerValid) {
+      if (!logic.recover_timing) {
+        logic.recover_timing = true;
+        logic.recover_start_ms = now;
+      } else if ((now - logic.recover_start_ms) >= logic.cfg.failsafe_recover_ms) {
+        logic.failsafe = false;
+        logic.recover_timing = false;
+        mask = normalTick(logic, inSnap, now);
+      }
+    } else {
+      logic.recover_timing = false;
+    }
+  }
+
+  if (logic.failsafe) return failsafeOutputs(logic, now);
+  return mask;
+}
+/* ===== CORE:END ===== */
+
+/* ======================================================================
+ * 2. 元数据与文案
+ * ==================================================================== */
+const OUTPUTS = [
+  { key: 'brake', name: '刹车灯', short: '刹车', en: 'BRAKE', bit: 0, jout: 'J_OUT1', q: 'Q1', gpio: 6, color: '#ff4d5e', css: 'ch-brake' },
+  { key: 'reverse', name: '倒车灯', short: '倒车', en: 'REVERSE', bit: 1, jout: 'J_OUT2', q: 'Q2', gpio: 7, color: '#e2f1ff', css: 'ch-reverse' },
+  { key: 'turnL', name: '左转向灯', short: '左转', en: 'TURN_L', bit: 2, jout: 'J_OUT3', q: 'Q3', gpio: 10, color: '#ffb020', css: 'ch-turn-l' },
+  { key: 'turnR', name: '右转向灯', short: '右转', en: 'TURN_R', bit: 3, jout: 'J_OUT4', q: 'Q4', gpio: 20, color: '#ffb020', css: 'ch-turn-r' },
+  { key: 'headlight', name: '大灯', short: '大灯', en: 'HEADLIGHT', bit: 4, jout: 'J_OUT5', q: 'Q5', gpio: 21, color: '#ffe08a', css: 'ch-headlight' },
+  { key: 'diy1', name: 'DIY1', short: 'DIY1', en: 'DIY1', bit: 5, jout: 'J_OUT6', q: 'Q6', gpio: 2, color: '#5eead4', css: 'ch-diy1' },
+  { key: 'diy2', name: 'DIY2', short: 'DIY2', en: 'DIY2', bit: 6, jout: 'J_OUT7', q: 'Q7', gpio: 8, color: '#60a5fa', css: 'ch-diy2' },
+  { key: 'diy3', name: 'DIY3', short: 'DIY3', en: 'DIY3', bit: 7, jout: 'J_OUT8', q: 'Q8', gpio: 9, color: '#c084fc', css: 'ch-diy3' },
+];
+
+const INPUT_LABELS = { thr: '油门', steer: '转向', aux1: 'AUX1', aux2: 'AUX2', aux3: 'AUX3' };
+const AUX_KEYS = ['aux1', 'aux2', 'aux3'];
+const THR_NAMES = ['中位', '前进', '刹车', '倒车'];
+const TURN_NAMES = ['无', '左转', '右转'];
+const AUX_NAMES = ['低档', '中档', '高档'];
+/* DIY 档位：0 全灭，1..5 为模式1..5（默认序列见 DEFAULT_CONFIG.diy_patterns，可在参数页调整） */
+const DIY_NAMES = ['全灭', '模式1', '模式2', '模式3', '模式4', '模式5'];
+const DIY_COMBO_NAMES = ['全灭', 'DIY1', 'DIY2', 'DIY1+DIY2', 'DIY3', 'DIY1+DIY3', 'DIY2+DIY3', 'DIY1+DIY2+DIY3'];
+const DIY_COMBO_SHORT = ['-', '1', '2', '12', '3', '13', '23', '123'];
+
+const AUX_ROWS = [
+  { key: 'aux1', ch: 'CH3', gpio: 'GPIO3', name: 'AUX1 大灯', segs: [['低', '灭'], ['中', '自动'], ['高', '常亮']], modeNames: ['灭', '自动', '常亮'] },
+  { key: 'aux2', ch: 'CH4', gpio: 'GPIO4', name: 'AUX2 双闪', segs: [['低', '关'], ['中', '仅失效'], ['高', '常开']], modeNames: ['关', '仅失效时双闪', '常开双闪'] },
+  {
+    key: 'aux3', ch: 'CH5', gpio: 'GPIO5', name: 'AUX3 DIY 模式',
+    segs: [['全灭', '关'], ['模式1', ''], ['模式2', ''], ['模式3', ''], ['模式4', ''], ['模式5', '']],
+    modeNames: ['全灭', '模式1', '模式2', '模式3', '模式4', '模式5'], diyButtons: true,
+  },
+];
+
+const CONFIG_GROUPS = [
+  {
+    title: '中位与死区',
+    items: [
+      { key: 'thr_neutral_us', label: '油门中位', unit: 'µs', min: 1000, max: 2000, step: 1, hint: 'light_app 上电校准后写入的值' },
+      { key: 'steer_neutral_us', label: '转向中位', unit: 'µs', min: 1000, max: 2000, step: 1, hint: 'light_app 上电校准后写入的值' },
+      { key: 'thr_deadband_us', label: '油门死区', unit: 'µs', min: 0, max: 300, step: 1, hint: '中位 ± 死区内视为中位' },
+      { key: 'steer_deadband_us', label: '转向死区', unit: 'µs', min: 0, max: 300, step: 1, hint: '超出 ± 死区才判左转或右转' },
+    ],
+  },
+  {
+    title: 'AUX 三档',
+    items: [
+      { key: 'aux_low_threshold_us', label: '低档阈值', unit: 'µs', min: 1000, max: 2000, step: 1, hint: '脉宽小于此值判低档' },
+      { key: 'aux_high_threshold_us', label: '高档阈值', unit: 'µs', min: 1000, max: 2000, step: 1, hint: '脉宽大于此值判高档' },
+      { key: 'aux_debounce_ms', label: '档位去抖', unit: 'ms', min: 0, max: 1000, step: 10, hint: '新档位持续满该时长才提交' },
+    ],
+  },
+  {
+    title: '油门与转向时序',
+    items: [
+      { key: 'forward_hold_ms', label: '前进记忆', unit: 'ms', min: 0, max: 10000, step: 100, hint: '松油后 N ms 内拉低油门仍按刹车' },
+      { key: 'brake_to_reverse_ms', label: '刹车转倒车', unit: 'ms', min: 100, max: 5000, step: 100, hint: '低油门持续满 N ms 切倒车灯' },
+      { key: 'turn_off_delay_ms', label: '转向熄灭延时', unit: 'ms', min: 0, max: 3000, step: 100, hint: '转向回中后继续闪烁的时长' },
+    ],
+  },
+  {
+    title: '闪烁与大灯',
+    items: [
+      { key: 'blink_period_ms', label: '闪烁周期', unit: 'ms', min: 200, max: 2000, step: 1, hint: '前半亮后半灭；667ms 约 1.5Hz' },
+      { key: 'headlight_delay_ms', label: '大灯自动延时', unit: 'ms', min: 0, max: 10000, step: 100, hint: '自动档离开前进后保持亮灯的时长' },
+    ],
+  },
+  {
+    title: '失效保护',
+    items: [
+      { key: 'failsafe_timeout_ms', label: '超时判定', unit: 'ms', min: 100, max: 2000, step: 10, hint: '油门或转向无效超时进入保护' },
+      { key: 'failsafe_recover_ms', label: '恢复确认', unit: 'ms', min: 100, max: 3000, step: 100, hint: '两路连续有效满该时长后退出' },
+      { key: 'failsafe_enable', label: '启用失效保护', unit: '', toggle: true, hint: '关闭后信号丢失不点刹车、不双闪' },
+    ],
+  },
+];
+const CFG_SPEC = {};
+const CFG_LABELS = {};
+CONFIG_GROUPS.forEach(g => g.items.forEach(it => { CFG_SPEC[it.key] = it; CFG_LABELS[it.key] = it.label; }));
+
+const SIG_ITEMS = [
+  { key: 'thr', label: '油门' },
+  { key: 'steer', label: '转向' },
+  { key: 'aux1', label: 'AUX1' },
+  { key: 'aux2', label: 'AUX2' },
+  { key: 'aux3', label: 'AUX3' },
+];
+
+const SCENARIOS = [
+  {
+    id: 'fwd-brake-rev', name: '前进 → 刹车 → 倒车', duration: 4400,
+    events: [
+      { t: 200, in: { thr: 'fwd' } },
+      { t: 1000, in: { thr: 'low' } },
+    ],
+  },
+  {
+    id: 'neutral-brake', name: '松油后低油门（前进记忆内）', duration: 5200,
+    events: [
+      { t: 200, in: { thr: 'fwd' } },
+      { t: 600, in: { thr: 'neutral' } },
+      { t: 2600, in: { thr: 'low' } },
+    ],
+  },
+  {
+    id: 'neutral-reverse', name: '超过前进记忆后低油门', duration: 4800,
+    events: [
+      { t: 200, in: { thr: 'fwd' } },
+      { t: 600, in: { thr: 'neutral' } },
+      { t: 3800, in: { thr: 'low' } },
+    ],
+  },
+  {
+    id: 'turn-delay', name: '转向回正延时熄灭', duration: 3200,
+    events: [
+      { t: 200, in: { steer: 'left' } },
+      { t: 1200, in: { steer: 'neutral' } },
+    ],
+  },
+  {
+    id: 'hazard', name: '双闪覆盖转向 + AUX 去抖', duration: 3200,
+    events: [
+      { t: 200, in: { aux2: 'high' } },
+      { t: 500, in: { steer: 'left' } },
+      { t: 1400, in: { aux2: 'low' } },
+      { t: 1800, in: { steer: 'right' } },
+    ],
+  },
+  {
+    id: 'headlight', name: '大灯自动 3s 延时', duration: 5000,
+    events: [
+      { t: 200, in: { thr: 'fwd' } },
+      { t: 1000, in: { thr: 'neutral' } },
+    ],
+  },
+  {
+    id: 'diy', name: 'DIY 按键反转 6 次', duration: 9600,
+    events: [
+      { t: 200, in: { aux3: 'high' } },  /* 反转 1 → DIY1 */
+      { t: 900, in: { aux3: 'low' } },   /* 反转 2 → DIY2 */
+      { t: 1600, in: { aux3: 'high' } }, /* 反转 3 → DIY3 */
+      { t: 2500, in: { aux3: 'low' } },  /* 反转 4 → 三灯交替，看 3s */
+      { t: 5800, in: { aux3: 'high' } }, /* 反转 5 → 两两依次，看 3s */
+      { t: 9100, in: { aux3: 'low' } },  /* 反转 6 → 全灭 */
+    ],
+  },
+  {
+    id: 'failsafe', name: '信号丢失 → 失效保护 → 恢复', duration: 4400,
+    events: [
+      { t: 200, in: { thr: 'fwd' } },
+      { t: 1000, valid: { thr: false } },
+      { t: 2200, in: { thr: 'neutral' }, valid: { thr: true } },
+    ],
+  },
+  {
+    id: 'aux-loss', name: 'AUX3 丢失不计反转、档位保持', duration: 3800,
+    events: [
+      { t: 200, in: { aux3: 'high' } },                 /* 反转 1 → DIY1 */
+      { t: 800, in: { aux3: 'low' } },                  /* 反转 2 → DIY2 */
+      { t: 1600, valid: { aux3: false } },              /* 按键丢失：不计数，DIY2 保持 */
+      { t: 2300, in: { aux3: 'low' }, valid: { aux3: true } }, /* 恢复：首个稳定位置重新作基线 */
+      { t: 2900, in: { aux3: 'high' } },                /* 反转 3 → DIY3 */
+    ],
+  },
+];
+
+/* ======================================================================
+ * 3. 运行时状态
+ * ==================================================================== */
+const WINDOW_MS = 10000;
+function cloneDiyPatterns(src) {
+  return (src || DEFAULT_CONFIG.diy_patterns).map(steps => Array.isArray(steps) ? steps.slice() : []);
+}
+function normalizeDiyPatterns(src) {
+  const out = [];
+  for (let i = 0; i < DIY.COUNT - 1; i++) {
+    let steps = Array.isArray(src) && Array.isArray(src[i]) ? src[i] : null;
+    if (steps) {
+      steps = steps.map(v => Math.trunc(Number(v)))
+        .filter(v => Number.isFinite(v) && v >= 1 && v <= 7)
+        .slice(0, DIY_MAX_STEPS);
+    }
+    out.push(steps && steps.length ? steps : DEFAULT_CONFIG.diy_patterns[i].slice());
+  }
+  return out;
+}
+const config = { ...DEFAULT_CONFIG, diy_patterns: cloneDiyPatterns(DEFAULT_CONFIG.diy_patterns) };
+const logic = {};
+let inputs = {
+  width: { thr: 1500, steer: 1500, aux1: 1500, aux2: 1000, aux3: 1000 },
+  valid: { thr: true, steer: true, aux1: true, aux2: true, aux3: true },
+};
+let simTime = 0;
+let tickCount = 0;
+let running = true;
+let speed = 1;
+let acc = 0;
+let lastMask = 0;
+let samples = [];
+let logs = [];
+let scenario = null;
+let prevState = null;
+let mode = 'sim'; /* 'sim' | 'device' */
+let device = null;
+let activeTab = 'control';
+let lastLitSummaryHtml = '';
+let deviceLogs = [];
+let deviceLogSeq = 0;
+let logAutoScrollState = true;
+let otaFile = null;
+let otaState = { status: 'idle', progress: 0, msg: '' };
+const dom = {};
+
+/* ======================================================================
+ * 4. 小工具
+ * ==================================================================== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const pad2 = n => String(n).padStart(2, '0');
+
+function fmtClock(ms) {
+  const t = Math.max(0, Math.floor(ms));
+  const m = Math.floor(t / 60000);
+  const s = Math.floor((t % 60000) / 1000);
+  const r = t % 1000;
+  return `${pad2(m)}:${pad2(s)}.${String(r).padStart(3, '0')}`;
+}
+function hex2(n) { return (n & 0xFF).toString(16).toUpperCase().padStart(2, '0'); }
+function hexA(hex, a) {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+function normalizeBase(raw) {
+  let s = String(raw || '').trim();
+  if (!s) s = '192.168.4.1';
+  if (!/^https?:\/\//i.test(s)) s = 'http://' + s;
+  return s.replace(/\/+$/, '');
+}
+function resolveWidth(key, token) {
+  if (typeof token === 'number') return clamp(token, 1000, 2000);
+  if (key === 'thr') {
+    const n = config.thr_neutral_us;
+    if (token === 'neutral') return clamp(n, 1000, 2000);
+    if (token === 'fwd') return clamp(n + 300, 1000, 2000);
+    if (token === 'low') return clamp(n - 300, 1000, 2000);
+  } else if (key === 'steer') {
+    const n = config.steer_neutral_us;
+    if (token === 'neutral') return clamp(n, 1000, 2000);
+    if (token === 'left') return clamp(n - 300, 1000, 2000);
+    if (token === 'right') return clamp(n + 300, 1000, 2000);
+  } else {
+    const lo = config.aux_low_threshold_us;
+    const hi = config.aux_high_threshold_us;
+    if (token === 'low') return clamp(lo - 300, 1000, 2000);
+    if (token === 'mid') return clamp(Math.round((lo + hi) / 2), 1000, 2000);
+    if (token === 'high') return clamp(hi + 300, 1000, 2000);
+  }
+  return 1500;
+}
+function auxBand(width) {
+  if (width < config.aux_low_threshold_us) return AUX.LOW;
+  if (width > config.aux_high_threshold_us) return AUX.HIGH;
+  return AUX.MID;
+}
+function makeSnap() {
+  return {
+    width: [inputs.width.thr, inputs.width.steer, inputs.width.aux1, inputs.width.aux2, inputs.width.aux3],
+    valid: [inputs.valid.thr, inputs.valid.steer, inputs.valid.aux1, inputs.valid.aux2, inputs.valid.aux3],
+  };
+}
+
+/* ======================================================================
+ * 5. 日志
+ * ==================================================================== */
+function log(kind, text) {
+  const entry = { t: simTime, kind, text };
+  logs.push(entry);
+  if (logs.length > 300) logs.shift();
+  if (!dom.logList) return;
+  const list = dom.logList;
+  const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 48;
+  const el = document.createElement('div');
+  el.className = 'log-item k-' + kind;
+  const t = document.createElement('span');
+  t.className = 'log-t';
+  t.textContent = (entry.t / 1000).toFixed(2) + 's';
+  const m = document.createElement('span');
+  m.className = 'log-msg';
+  m.textContent = text;
+  el.append(t, m);
+  list.appendChild(el);
+  while (list.children.length > 300) list.removeChild(list.firstChild);
+  if (nearBottom) list.scrollTop = list.scrollHeight;
+  if (mode === 'sim' && dom.maintLogList) renderMaintLogs();
+}
+
+let toastTimer = null;
+function toast(msg) {
+  if (!dom.toast) return;
+  dom.toast.textContent = msg;
+  dom.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 2300);
+}
+
+/* ======================================================================
+ * 6. DOM 初始化
+ * ==================================================================== */
+function initDom() {
+  dom.btnPower = $('#btnPower');
+  dom.btnRun = $('#btnRun');
+  dom.btnStep = $('#btnStep');
+  dom.speedSel = $('#speedSel');
+  dom.modeBadge = $('#modeBadge');
+  dom.simTime = $('#simTime');
+  dom.tickCount = $('#tickCount');
+  dom.stThr = $('#stThr');
+  dom.stTurn = $('#stTurn');
+  dom.stTurnNote = $('#stTurnNote');
+  dom.stHl = $('#stHl');
+  dom.stHlMode = $('#stHlMode');
+  dom.stHaz = $('#stHaz');
+  dom.stDiy = $('#stDiy');
+  dom.stSrc = $('#stSrc');
+  dom.chipFs = $('#chipFs');
+  dom.stFs = $('#stFs');
+  dom.stFsNote = $('#stFsNote');
+  dom.stPhase = $('#stPhase');
+  dom.stPhaseTxt = $('#stPhaseTxt');
+  dom.maskBin = $('#maskBin');
+  dom.maskHex = $('#maskHex');
+  dom.litSummary = $('#litSummary');
+  dom.thrRange = $('#thrRange'); dom.thrNum = $('#thrNum');
+  dom.thrZones = $('#thrZones'); dom.thrZoneCap = $('#thrZoneCap');
+  dom.steerRange = $('#steerRange'); dom.steerNum = $('#steerNum');
+  dom.steerZones = $('#steerZones'); dom.steerZoneCap = $('#steerZoneCap');
+  dom.auxRows = $('#auxRows');
+  dom.sigToggles = $('#sigToggles');
+  dom.scnList = $('#scnList');
+  dom.scnStatus = $('#scnStatus');
+  dom.scnProgress = $('#scnProgress');
+  dom.btnStopScn = $('#btnStopScn');
+  dom.outGrid = $('#outGrid');
+  dom.stateStrip = $('#stateStrip');
+  dom.cfgForm = $('#cfgForm');
+  dom.cfgGroups = $('#cfgGroups');
+  dom.cfgAuxWarn = $('#cfgAuxWarn');
+  dom.btnResetCfg = $('#btnResetCfg');
+  dom.btnResetDiy = $('#btnResetDiy');
+  dom.diyPatternList = $('#diyPatternList');
+  dom.logList = $('#logList');
+  dom.btnClearLog = $('#btnClearLog');
+  dom.scopeCanvas = $('#scope');
+  dom.scopeCtx = dom.scopeCanvas.getContext('2d');
+  dom.scopeWrap = $('#scopeWrap');
+  dom.accessPill = $('#accessPill');
+  dom.deviceUrl = $('#deviceUrl');
+  dom.btnConnect = $('#btnConnect');
+  dom.btnDisconnect = $('#btnDisconnect');
+  dom.btnReleaseInput = $('#btnReleaseInput');
+  dom.accessMsg = $('#accessMsg');
+  dom.toast = $('#toast');
+  /* 维护页：日志与固件 */
+  dom.maintLogList = $('#maintLogList');
+  dom.maintLogMeta = $('#maintLogMeta');
+  dom.maintLogSource = $('#maintLogSource');
+  dom.btnLogRefresh = $('#btnLogRefresh');
+  dom.btnLogClear = $('#btnLogClear');
+  dom.btnLogDownload = $('#btnLogDownload');
+  dom.logAutoScroll = $('#logAutoScroll');
+  dom.otaCurrentFw = $('#otaCurrentFw');
+  dom.otaChannel = $('#otaChannel');
+  dom.otaFile = $('#otaFile');
+  dom.otaFileInfo = $('#otaFileInfo');
+  dom.otaProgressWrap = $('#otaProgressWrap');
+  dom.otaProgressBar = $('#otaProgressBar');
+  dom.otaStatusText = $('#otaStatusText');
+  dom.btnOtaStart = $('#btnOtaStart');
+  dom.qvals = {};
+  $$('[data-qval]').forEach(el => { dom.qvals[el.dataset.qval] = el; });
+}
+
+function buildLampCards() {
+  dom.outGrid.innerHTML = OUTPUTS.map(o => `
+    <div class="out-card" data-bit="${o.bit}" style="--c:${o.color}">
+      <div class="oc-top"><span>${o.jout}</span><span>GPIO${o.gpio}</span></div>
+      <div class="oc-mid">
+        <span class="led"></span>
+        <div class="oc-name">${o.name}<small>${o.en} · bit${o.bit}</small></div>
+        <span class="oc-state">灭</span>
+      </div>
+      <div class="oc-bot"><span>${o.q}</span><span class="oc-lvl">GPIO 1 · 截止</span></div>
+    </div>`).join('');
+  dom.cards = $$('#outGrid .out-card');
+  dom.svgShapes = $$('#carSvg .lamp-shape');
+}
+
+function buildAuxRows() {
+  dom.auxRows.innerHTML = AUX_ROWS.map(row => `
+    <div class="input-block aux-block" data-aux="${row.key}">
+      <div class="row-top">
+        <div class="row-label"><span class="tag">${row.ch}</span> ${row.name} <em>${row.gpio}</em></div>
+        <div class="val-wrap">
+          <input class="aux-num" type="number" min="1000" max="2000" step="1" inputmode="numeric" enterkeyhint="done" aria-label="${row.name} 脉宽">
+          <span>µs</span>
+        </div>
+      </div>
+      <div class="seg${row.diyButtons ? ' modes' : ''}">
+        ${row.segs.map((s, i) => `<button type="button" data-band="${i}"${row.diyButtons ? ` data-diy-mode="${i}" aria-label="DIY 模式 ${s[0]}"` : ''}>${s[0]}<small>${s[1]}</small></button>`).join('')}
+      </div>
+      <div class="aux-cap" data-auxcap="${row.key}">—</div>
+    </div>`).join('');
+  dom.auxBlocks = $$('#auxRows .aux-block');
+  dom.auxNums = dom.auxBlocks.map(b => b.querySelector('.aux-num'));
+  dom.auxSegs = dom.auxBlocks.map(b => $$('.seg button', b));
+  dom.auxCaps = dom.auxBlocks.map(b => b.querySelector('.aux-cap'));
+}
+
+function buildSignalToggles() {
+  dom.sigToggles.innerHTML = SIG_ITEMS.map(it =>
+    `<button type="button" class="sig-btn" data-sig="${it.key}" aria-pressed="false"><span class="dot"></span>${it.label}<span class="sig-txt">有效</span></button>`
+  ).join('');
+  dom.sigBtns = $$('#sigToggles .sig-btn');
+}
+
+function buildConfigPanel() {
+  const rowHtml = it => {
+    if (it.toggle) {
+      const defTxt = DEFAULT_CONFIG[it.key] ? '开' : '关';
+      return `<div class="cfg-row" data-key="${it.key}">
+        <div class="cfg-info">
+          <label for="cfg-${it.key}">${it.label}<code>${it.key}</code><i class="mod-dot" title="已改动"></i></label>
+          <p class="cfg-hint">${it.hint} <span class="cfg-def">默认 ${defTxt}</span></p>
+        </div>
+        <div class="cfg-input">
+          <label class="switch"><input id="cfg-${it.key}" type="checkbox" data-cfg="${it.key}"><span></span></label>
+        </div>
+      </div>`;
+    }
+    const def = DEFAULT_CONFIG[it.key];
+    return `<div class="cfg-row" data-key="${it.key}">
+      <div class="cfg-info">
+        <label for="cfg-${it.key}">${it.label}<code>${it.key}</code><i class="mod-dot" title="已改动"></i></label>
+        <p class="cfg-hint">${it.hint} <span class="cfg-def">默认 ${def}${it.unit}</span></p>
+      </div>
+      <div class="cfg-input">
+        <input id="cfg-${it.key}" type="number" data-cfg="${it.key}" min="${it.min}" max="${it.max}" step="${it.step}" inputmode="numeric" enterkeyhint="done">
+        <span>${it.unit}</span>
+      </div>
+    </div>`;
+  };
+  dom.cfgGroups.innerHTML = CONFIG_GROUPS.map(g => `
+    <div class="cfg-group">
+      <h3>${g.title}</h3>
+      ${g.items.map(rowHtml).join('')}
+    </div>`).join('');
+  dom.cfgInputs = {};
+  dom.cfgRows = {};
+  $$('[data-cfg]', dom.cfgGroups).forEach(el => { dom.cfgInputs[el.dataset.cfg] = el; });
+  $$('.cfg-row', dom.cfgGroups).forEach(row => { dom.cfgRows[row.dataset.key] = row; });
+}
+
+function buildScenarioButtons() {
+  dom.scnList.innerHTML = SCENARIOS.map(s => `<button type="button" class="scn-btn" data-scn="${s.id}">${s.name}</button>`).join('');
+  dom.scnBtns = $$('#scnList .scn-btn');
+}
+
+/* ======================================================================
+ * 7. 配置面板同步
+ * ==================================================================== */
+function syncConfigUI() {
+  for (const key of Object.keys(DEFAULT_CONFIG)) {
+    const el = dom.cfgInputs[key];
+    if (!el) continue;
+    if (el.type === 'checkbox') el.checked = !!config[key];
+    else el.value = config[key];
+  }
+  syncConfigModifiedUI();
+}
+
+function syncConfigModifiedUI() {
+  let anyMod = false;
+  for (const key of Object.keys(DEFAULT_CONFIG)) {
+    if (key === 'diy_patterns') continue;
+    const changed = config[key] !== DEFAULT_CONFIG[key];
+    if (changed) anyMod = true;
+    const row = dom.cfgRows[key];
+    if (row) row.classList.toggle('mod', changed);
+  }
+  const diyMod = JSON.stringify(config.diy_patterns) !== JSON.stringify(DEFAULT_CONFIG.diy_patterns);
+  if (diyMod) anyMod = true;
+  if (dom.btnResetDiy) dom.btnResetDiy.disabled = !diyMod;
+  dom.btnResetCfg.disabled = !anyMod;
+  dom.cfgAuxWarn.hidden = !(config.aux_low_threshold_us >= config.aux_high_threshold_us);
+}
+
+function renderZones() {
+  const setZones = (zonesEl, lo, hi) => {
+    const cLo = clamp(lo, 1000, 2000);
+    const cHi = clamp(hi, 1000, 2000);
+    const spans = zonesEl.children;
+    spans[0].style.width = Math.max(0, cLo - 1000) / 10 + '%';
+    spans[1].style.width = Math.max(0, cHi - cLo) / 10 + '%';
+    spans[2].style.width = Math.max(0, 2000 - cHi) / 10 + '%';
+  };
+  const tLo = config.thr_neutral_us - config.thr_deadband_us;
+  const tHi = config.thr_neutral_us + config.thr_deadband_us;
+  setZones(dom.thrZones, tLo, tHi);
+  dom.thrZoneCap.textContent = `低油门 < ${tLo} ｜ 中位 ${tLo}–${tHi} ｜ 前进 > ${tHi}`;
+
+  const sLo = config.steer_neutral_us - config.steer_deadband_us;
+  const sHi = config.steer_neutral_us + config.steer_deadband_us;
+  setZones(dom.steerZones, sLo, sHi);
+  dom.steerZoneCap.textContent = `左转 < ${sLo} ｜ 中位 ${sLo}–${sHi} ｜ 右转 > ${sHi}`;
+
+  dom.qvals['thr-fwd'].textContent = resolveWidth('thr', 'fwd');
+  dom.qvals['thr-neutral'].textContent = resolveWidth('thr', 'neutral');
+  dom.qvals['thr-low'].textContent = resolveWidth('thr', 'low');
+  dom.qvals['steer-left'].textContent = resolveWidth('steer', 'left');
+  dom.qvals['steer-neutral'].textContent = resolveWidth('steer', 'neutral');
+  dom.qvals['steer-right'].textContent = resolveWidth('steer', 'right');
+  const fsHint = $('#fsTimeoutHint');
+  if (fsHint) fsHint.textContent = config.failsafe_timeout_ms;
+}
+
+function onConfigChanged() {
+  syncConfigModifiedUI();
+  renderZones();
+  syncInputsUI();
+  renderLive();
+  pushDeviceConfig();
+}
+
+function resetConfig() {
+  Object.assign(config, DEFAULT_CONFIG, { diy_patterns: cloneDiyPatterns(DEFAULT_CONFIG.diy_patterns) });
+  syncConfigUI();
+  buildDiyPatternUI();
+  onConfigChanged();
+  log('sys', '参数已恢复默认值（s_default_config）');
+}
+
+/* ======================================================================
+ * 8. 输入台同步与渲染
+ * ==================================================================== */
+function syncInputsUI(opts = {}) {
+  const force = !!opts.force;
+  for (const ch of ['thr', 'steer']) {
+    const r = dom[ch + 'Range'];
+    const n = dom[ch + 'Num'];
+    r.value = inputs.width[ch];
+    if (force || document.activeElement !== n) n.value = inputs.width[ch];
+  }
+  AUX_ROWS.forEach((row, i) => {
+    const key = row.key;
+    const num = dom.auxNums[i];
+    if (force || document.activeElement !== num) num.value = inputs.width[key];
+    if (!row.diyButtons) {
+      const band = auxBand(inputs.width[key]);
+      dom.auxSegs[i].forEach((btn, b) => btn.classList.toggle('active', b === band));
+    }
+    /* DIY 模式按钮的选中态由 renderAuxCaptions 按 logic.diy_mode 同步 */
+  });
+  dom.sigBtns.forEach(btn => {
+    const key = btn.dataset.sig;
+    const ok = inputs.valid[key];
+    btn.classList.toggle('lost', !ok);
+    btn.querySelector('.sig-txt').textContent = ok ? '有效' : '丢失';
+    btn.setAttribute('aria-pressed', ok ? 'false' : 'true');
+  });
+  renderAuxCaptions();
+}
+
+/* DIY 模式展示辅助 */
+function diyComboName(mask) {
+  return DIY_COMBO_NAMES[(mask | 0) & 7] || '全灭';
+}
+function diyModeDesc(mode) {
+  const m = mode | 0;
+  if (m <= 0 || m >= DIY.COUNT) return '三盏全灭';
+  const steps = diyStepsForMode(m);
+  if (steps.length === 1) return `常亮：${diyComboName(steps[0])}`;
+  return `循环：${steps.map(x => diyComboName(x)).join(' → ')}，每步 1s`;
+}
+function diySeqShort(steps) {
+  if (!steps || !steps.length) return '—';
+  if (steps.length === 1) return diyComboName(steps[0]);
+  return steps.map(x => DIY_COMBO_SHORT[(x | 0) & 7] || '?').join('→');
+}
+
+function buildDiyPatternUI() {
+  const list = dom.diyPatternList;
+  if (!list) return;
+  const lightNames = ['DIY1', 'DIY2', 'DIY3'];
+  const lightColors = ['#5eead4', '#60a5fa', '#c084fc'];
+  const cards = [];
+  for (let mode = 1; mode < DIY.COUNT; mode++) {
+    const steps = diyStepsForMode(mode);
+    const def = DEFAULT_CONFIG.diy_patterns[mode - 1];
+    const mod = JSON.stringify(steps) !== JSON.stringify(def);
+    const rows = steps.map((mask, si) => `
+      <div class="diy-step" data-diy-step="${si}">
+        <div class="diy-step-top">
+          <span class="diy-step-no">步骤 ${si + 1} · 亮 1s</span>
+          <div class="diy-step-btns">
+            <button type="button" data-diy-act="up" data-mode="${mode}" data-step="${si}"${si === 0 ? ' disabled' : ''} aria-label="上移">↑</button>
+            <button type="button" data-diy-act="down" data-mode="${mode}" data-step="${si}"${si === steps.length - 1 ? ' disabled' : ''} aria-label="下移">↓</button>
+            <button type="button" data-diy-act="del" data-mode="${mode}" data-step="${si}"${steps.length <= 1 ? ' disabled' : ''} aria-label="删除步骤">✕</button>
+          </div>
+        </div>
+        <div class="diy-combo">
+          ${[0, 1, 2].map(li => `<button type="button" data-diy-act="light" data-mode="${mode}" data-step="${si}" data-light="${li}" class="${mask & (1 << li) ? 'on' : ''}" style="--c:${lightColors[li]}" aria-pressed="${mask & (1 << li) ? 'true' : 'false'}">${lightNames[li]}</button>`).join('')}
+        </div>
+      </div>`).join('');
+    cards.push(`<div class="diy-pat-card${mod ? ' mod' : ''}" data-diy-card="${mode}">
+      <div class="diy-pat-top">
+        <span class="diy-pat-title">${DIY_NAMES[mode]}<i class="mod-dot" title="已改动"></i><code>mode ${mode}</code></span>
+        <span class="diy-pat-seq">${diySeqShort(steps)}</span>
+      </div>
+      ${rows}
+      <button type="button" class="diy-add" data-diy-act="add" data-mode="${mode}"${steps.length >= DIY_MAX_STEPS ? ' disabled' : ''}>＋ 添加步骤（${steps.length}/${DIY_MAX_STEPS}）</button>
+    </div>`);
+  }
+  list.innerHTML = cards.join('');
+  refreshDiyModeButtons();
+}
+
+function refreshDiyModeButtons() {
+  const aux3Idx = AUX_ROWS.findIndex(r => r.diyButtons);
+  if (aux3Idx < 0 || !dom.auxSegs[aux3Idx]) return;
+  dom.auxSegs[aux3Idx].forEach((btn, mode) => {
+    const small = btn.querySelector('small');
+    if (!small) return;
+    if (mode === 0) { small.textContent = '关'; return; }
+    small.textContent = diySeqShort(diyStepsForMode(mode));
+  });
+}
+
+function applyDiyPatternEdit(mode, steps) {
+  if (mode < 1 || mode >= DIY.COUNT) return;
+  config.diy_patterns[mode - 1] = steps.slice(0, DIY_MAX_STEPS);
+  buildDiyPatternUI();
+  syncConfigModifiedUI();
+  onConfigChanged();
+  log('dim', `参数：${DIY_NAMES[mode]} 顺序 = ${diyModeDesc(mode)}`);
+}
+
+function resetDiyPatterns() {
+  config.diy_patterns = cloneDiyPatterns(DEFAULT_CONFIG.diy_patterns);
+  buildDiyPatternUI();
+  syncConfigModifiedUI();
+  onConfigChanged();
+  log('sys', 'DIY 模式亮灯顺序已恢复默认');
+  toast('已恢复默认顺序');
+}
+
+function renderAuxCaptions() {
+  AUX_ROWS.forEach((row, i) => {
+    const key = row.key;
+    const raw = logic.aux_raw ? logic.aux_raw[i] : AUX.LOW;
+    const stable = logic.aux_stable ? logic.aux_stable[i] : AUX.LOW;
+    let txt;
+    if (row.diyButtons) {
+      const dm = clamp(logic.diy_mode | 0, 0, DIY.COUNT - 1);
+      dom.auxSegs[i].forEach((btn, idx) => btn.classList.toggle('active', idx === dm));
+      if (dm === DIY.OFF) {
+        txt = 'DIY 模式：全灭';
+      } else {
+        const steps = diyStepsForMode(dm);
+        const multi = steps.length > 1;
+        txt = `DIY 模式：${DIY_NAMES[dm]} · ${multi ? '循环 ' + steps.map(x => diyComboName(x)).join(' → ') : '常亮 ' + diyComboName(steps[0])}`;
+        if (mode === 'device') {
+          if (multi) txt += ' · 图案由设备实际输出';
+        } else if (multi) {
+          const idx = Math.floor(Math.max(0, simTime - logic.diy_pattern_start_ms) / DIY_STEP_MS) % steps.length;
+          txt += ` · 当前 ${diyComboName(steps[idx])}（每步 1s）`;
+        }
+      }
+      if (!inputs.valid[key]) {
+        txt += ' · 按键信号丢失，档位保持';
+      } else if (raw !== stable) {
+        const elapsed = Math.max(0, simTime - (logic.aux_change_ms ? logic.aux_change_ms[i] : simTime));
+        const remain = Math.max(0, config.aux_debounce_ms - elapsed);
+        txt += ` ｜ 去抖中 → ${AUX_NAMES[raw]}（${remain}ms）`;
+      }
+    } else {
+      txt = `稳定档：${AUX_NAMES[stable]} · ${row.modeNames[stable]}`;
+      if (!inputs.valid[key]) {
+        txt += ' · 信号丢失，回落默认档';
+      } else if (raw !== stable) {
+        const elapsed = Math.max(0, simTime - (logic.aux_change_ms ? logic.aux_change_ms[i] : simTime));
+        const remain = Math.max(0, config.aux_debounce_ms - elapsed);
+        txt += ` ｜ 去抖中 → ${AUX_NAMES[raw]}（${remain}ms）`;
+      }
+    }
+    const el = dom.auxCaps[i];
+    if (el.textContent !== txt) el.textContent = txt;
+    el.classList.toggle('warn', raw !== stable || !inputs.valid[key]);
+  });
+}
+
+/* ======================================================================
+ * 9. 实时渲染（状态条 / 灯位 / 输出卡 / 内部状态 / 场景进度）
+ * ==================================================================== */
+function renderLive() {
+  const mask = lastMask;
+
+  /* 状态条 */
+  dom.stThr.textContent = THR_NAMES[logic.thr_state] || '—';
+  dom.stThr.className = 'v-' + ['neutral', 'forward', 'brake', 'reverse'][logic.thr_state];
+  dom.stTurn.textContent = TURN_NAMES[logic.turn_dir] || '—';
+  dom.stTurn.className = logic.turn_dir === TURN.NONE ? 'v-dim' : 'v-amber';
+  if (logic.turn_dir !== TURN.NONE && logic.turn_off_pending) {
+    const remain = Math.max(0, config.turn_off_delay_ms - (simTime - logic.neutral_since_ms));
+    dom.stTurnNote.textContent = `回正 ${Math.ceil(remain)}ms 后灭`;
+  } else {
+    dom.stTurnNote.textContent = '';
+  }
+
+  dom.stHl.textContent = logic.headlight_on ? '亮' : '灭';
+  dom.stHl.className = logic.headlight_on ? 'v-amber' : 'v-dim';
+  const hlModes = ['关', '自动', '常亮'];
+  let hlModeTxt = hlModes[logic.aux_stable[0]] || '—';
+  if (logic.failsafe) hlModeTxt += ' · 锁存';
+  dom.stHlMode.textContent = hlModeTxt;
+
+  let hazTxt = '关', hazCls = 'v-dim';
+  if (logic.failsafe) { hazTxt = '开 · 失效'; hazCls = 'v-red'; }
+  else if (logic.aux_stable[1] === AUX.HIGH) { hazTxt = '开 · 常开'; hazCls = 'v-amber'; }
+  else if (logic.aux_stable[1] === AUX.MID) { hazTxt = '待命 · 仅失效时'; }
+  dom.stHaz.textContent = hazTxt;
+  dom.stHaz.className = hazCls;
+
+  const diyMode = clamp(logic.diy_mode | 0, 0, DIY.COUNT - 1);
+  let diyTxt = DIY_NAMES[diyMode] || '—';
+  let diyCls = diyMode === DIY.OFF ? 'v-dim' : 'v-cyan';
+  if (logic.failsafe) { diyTxt = '关 · 失效'; diyCls = 'v-dim'; }
+  dom.stDiy.textContent = diyTxt;
+  dom.stDiy.className = diyCls;
+
+  if (dom.stSrc) {
+    if (mode === 'device' && device) {
+      const overridden = !!(device.overrideActive || device.inputOverride);
+      dom.stSrc.textContent = overridden ? '控制台接管' : '真实 PWM';
+      dom.stSrc.className = overridden ? 'v-cyan' : 'v-green';
+    } else {
+      dom.stSrc.textContent = '仿真';
+      dom.stSrc.className = 'v-dim';
+    }
+  }
+
+  if (logic.failsafe) {
+    dom.chipFs.classList.add('danger');
+    dom.stFs.textContent = '失效保护中';
+    dom.stFs.className = 'v-red';
+    if (logic.recover_timing) {
+      const el = clamp(simTime - logic.recover_start_ms, 0, config.failsafe_recover_ms);
+      dom.stFsNote.textContent = `恢复 ${el}/${config.failsafe_recover_ms}ms`;
+    } else {
+      dom.stFsNote.textContent = '等待信号恢复';
+    }
+  } else {
+    dom.chipFs.classList.remove('danger');
+    dom.stFs.textContent = '正常';
+    dom.stFs.className = 'v-green';
+    dom.stFsNote.textContent = '';
+  }
+
+  const phaseOn = blinkPhaseOn(config, simTime);
+  dom.stPhase.classList.toggle('on', phaseOn);
+  dom.stPhaseTxt.textContent = phaseOn ? '亮' : '灭';
+
+  let bin = '0b';
+  for (let b = 7; b >= 0; b--) bin += (mask >> b) & 1;
+  dom.maskBin.textContent = bin;
+  dom.maskHex.textContent = '0x' + hex2(mask);
+
+  /* 时钟 */
+  dom.simTime.textContent = fmtClock(simTime);
+  dom.tickCount.textContent = tickCount;
+
+  /* 8 路输出卡 + 车灯 SVG */
+  for (const card of dom.cards) {
+    const bit = +card.dataset.bit;
+    const lit = !!(mask & (1 << bit));
+    card.classList.toggle('lit', lit);
+    const st = card.querySelector('.oc-state');
+    if (st.textContent !== (lit ? '亮' : '灭')) st.textContent = lit ? '亮' : '灭';
+    const lvl = card.querySelector('.oc-lvl');
+    const lvlTxt = lit ? 'GPIO 0 · 导通' : 'GPIO 1 · 截止';
+    if (lvl.textContent !== lvlTxt) lvl.textContent = lvlTxt;
+  }
+  for (const el of dom.svgShapes) {
+    const bit = +el.dataset.bit;
+    el.classList.toggle('lit', !!(mask & (1 << bit)));
+  }
+
+  /* 当前点亮摘要 */
+  const litList = OUTPUTS.filter(o => mask & (1 << o.bit));
+  const summaryHtml = litList.length
+    ? '<i>当前点亮</i>' + litList.map(o => `<span class="lit-tag" style="--c:${o.color}">${o.name}</span>`).join('')
+    : '<i>当前点亮</i><span class="none">无 · 8 路全灭</span>';
+  if (summaryHtml !== lastLitSummaryHtml) {
+    dom.litSummary.innerHTML = summaryHtml;
+    lastLitSummaryHtml = summaryHtml;
+  }
+
+  renderAuxCaptions();
+  renderStateStrip();
+  updateScenarioUI();
+}
+
+function renderStateStrip() {
+  let items;
+  if (mode === 'device' && device) {
+    items = [
+      ['设备地址', device.base],
+      ['固件版本', device.fw || '—'],
+      ['状态刷新', '200ms 轮询 /api/state'],
+      ['输出掩码', `0x${hex2(lastMask)}`],
+      ['DIY 模式', `${logic.diy_mode | 0} · ${DIY_NAMES[logic.diy_mode | 0] || '—'}`],
+    ];
+  } else {
+    const ago = t => simTime >= t ? `${simTime - t}ms` : '—';
+    const thrEnums = ['NEUTRAL', 'FORWARD', 'BRAKE', 'REVERSE'];
+    items = [
+      ['油门枚举', thrEnums[logic.thr_state]],
+      ['forward_seen', logic.forward_seen ? `是 · 最后前进 ${ago(logic.last_forward_ms)} 前` : '否'],
+      ['刹车计时', logic.thr_state === THR.BRAKE ? `${simTime - logic.brake_start_ms} / ${config.brake_to_reverse_ms} ms` : '—'],
+      ['转向回正', (logic.turn_off_pending && logic.turn_dir !== TURN.NONE) ? `${simTime - logic.neutral_since_ms} / ${config.turn_off_delay_ms} ms` : '—'],
+      ['大灯自动', logic.auto_last_forward_ms > 0 ? `距最后前进 ${ago(logic.auto_last_forward_ms)}` : '未记录'],
+      ['AUX 原始档', logic.aux_raw.map(x => AUX_NAMES[x][0]).join(' / ')],
+      ['AUX 稳定档', logic.aux_stable.map(x => AUX_NAMES[x][0]).join(' / ')],
+      ['DIY 模式', `${logic.diy_mode | 0} · ${DIY_NAMES[logic.diy_mode | 0] || '—'}`],
+      ['DIY 图案步进', (() => {
+        const dm = logic.diy_mode | 0;
+        if (dm <= 0) return logic.diy_btn_seen ? `按键基线：${AUX_NAMES[logic.diy_btn_pos]}` : '等待按键基线';
+        const steps = diyStepsForMode(dm);
+        const elapsed = Math.max(0, simTime - logic.diy_pattern_start_ms);
+        if (steps.length <= 1) return `单步常亮 ${diyComboName(steps[0])}`;
+        return `${Math.floor(elapsed / DIY_STEP_MS) % steps.length + 1}/${steps.length} · ${elapsed}ms`;
+      })()],
+      ['失效恢复计时', logic.failsafe ? (logic.recover_timing ? `${simTime - logic.recover_start_ms} / ${config.failsafe_recover_ms} ms` : '未开始') : '—'],
+    ];
+  }
+  dom.stateStrip.innerHTML = items.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('');
+}
+
+function updateScenarioUI() {
+  if (!dom.scnBtns) return;
+  dom.scnBtns.forEach(b => b.classList.toggle('active', !!scenario && scenario.def.id === b.dataset.scn));
+  if (!scenario) {
+    dom.scnStatus.textContent = mode === 'device' ? '设备模式下仅支持手动控制' : '手动控制 · 输入台改动即时生效';
+    dom.scnProgress.style.width = '0%';
+    dom.btnStopScn.hidden = true;
+    return;
+  }
+  const d = scenario.def;
+  const t = Math.min(simTime, d.duration);
+  dom.scnProgress.style.width = clamp((t / d.duration) * 100, 0, 100).toFixed(1) + '%';
+  dom.scnStatus.textContent = scenario.finished
+    ? `已完成：${d.name} · 可手动接管或重新运行`
+    : `运行中：${d.name} · ${(t / 1000).toFixed(2)}s / ${(d.duration / 1000).toFixed(2)}s`;
+  dom.btnStopScn.hidden = false;
+  dom.btnStopScn.textContent = scenario.finished ? '退出脚本' : '停止脚本';
+}
+
+/* ======================================================================
+ * 10. 时间线（逻辑分析仪式波形）
+ * ==================================================================== */
+const LANES = [
+  { label: '油门', type: 'enum', colors: ['#64748b', '#34d399', '#fb923c', '#c084fc'], pick: s => s.thr },
+  { label: '转向', type: 'enum', colors: ['#64748b', '#fbbf24', '#fbbf24'], pick: s => s.turn },
+  { label: '失效保护', type: 'bool', color: '#f87171', pick: s => s.fs },
+  ...OUTPUTS.map(o => ({ label: o.short, type: 'bool', color: o.color, pick: s => (s.mask >> o.bit) & 1 })),
+];
+
+let scopeW = 0;
+let scopeH = 0;
+
+function resizeScope() {
+  if (!dom.scopeCanvas || !dom.scopeWrap) return;
+  const rect = dom.scopeWrap.getBoundingClientRect();
+  const w = Math.max(280, Math.floor(rect.width));
+  const h = w < 520 ? 286 : 322;
+  const dpr = window.devicePixelRatio || 1;
+  dom.scopeCanvas.style.width = w + 'px';
+  dom.scopeCanvas.style.height = h + 'px';
+  dom.scopeCanvas.width = Math.floor(w * dpr);
+  dom.scopeCanvas.height = Math.floor(h * dpr);
+  dom.scopeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  scopeW = w;
+  scopeH = h;
+}
+
+function pushSample(t) {
+  samples.push({ t, mask: lastMask, thr: logic.thr_state, turn: logic.turn_dir, fs: logic.failsafe ? 1 : 0 });
+  const cutoff = t - WINDOW_MS - 2000;
+  while (samples.length > 2 && samples[0].t < cutoff) samples.shift();
+}
+
+function drawScope() {
+  if (!scopeW || !dom.scopeCtx) return;
+  const ctx = dom.scopeCtx;
+  const W = scopeW, H = scopeH;
+  ctx.clearRect(0, 0, W, H);
+
+  const narrow = W < 520;
+  const gutter = narrow ? 64 : 84;
+  const padR = 12, padT = 8, axisH = 20;
+  const plotX0 = gutter;
+  const plotX1 = W - padR;
+  const plotW = plotX1 - plotX0;
+  const plotY0 = padT;
+  const plotY1 = H - axisH;
+  const laneH = (plotY1 - plotY0) / LANES.length;
+  const tRight = simTime;
+  const tLeft = tRight - WINDOW_MS;
+  const xOf = t => plotX0 + ((t - tLeft) / WINDOW_MS) * plotW;
+
+  /* 绘图区底 */
+  ctx.fillStyle = 'rgba(8,14,26,0.5)';
+  ctx.fillRect(plotX0, plotY0, plotW, plotY1 - plotY0);
+
+  /* 时间网格：相对现在的秒数 */
+  ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.textBaseline = 'top';
+  for (let k = WINDOW_MS / 1000; k >= 1; k--) {
+    const x = Math.round(xOf(tRight - k * 1000)) + 0.5;
+    if (x < plotX0 - 1) continue;
+    ctx.strokeStyle = 'rgba(58,82,120,0.32)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, plotY0); ctx.lineTo(x, plotY1); ctx.stroke();
+    ctx.fillStyle = '#5d7294';
+    ctx.textAlign = 'center';
+    ctx.fillText(`-${k}s`, x, plotY1 + 6);
+  }
+  /* 上电 T=0 标记 */
+  if (0 >= tLeft && 0 <= tRight) {
+    const x0 = Math.round(xOf(0)) + 0.5;
+    ctx.strokeStyle = 'rgba(125,211,252,0.35)';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(x0, plotY0); ctx.lineTo(x0, plotY1); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('上电', x0 + 4, plotY0 + 2);
+  }
+
+  /* 各通道 */
+  LANES.forEach((lane, li) => {
+    const yTop = plotY0 + li * laneH;
+    const yBot = yTop + laneH;
+    const lowY = yBot - laneH * 0.27;
+    const highY = yTop + laneH * 0.27;
+
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#8ea3c4';
+    ctx.font = (narrow ? '10px' : '11px') + ' -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(lane.label, gutter - 8, (yTop + yBot) / 2);
+
+    ctx.strokeStyle = 'rgba(27,43,70,0.6)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(plotX0, Math.round(yBot) + 0.5); ctx.lineTo(plotX1, Math.round(yBot) + 0.5); ctx.stroke();
+
+    if (!samples.length) return;
+    const nLevels = lane.type === 'enum' ? lane.colors.length : 2;
+    const yOf = lvl => {
+      if (lane.type === 'bool') return lvl ? highY : lowY;
+      return lowY - (lvl / (nLevels - 1)) * (lowY - highY);
+    };
+    /* 低电平 / 无状态用暗色，避免把“关闭”看成“点亮” */
+    const OFF_LINE = 'rgba(84,110,150,0.55)';
+    const colorOf = lvl => {
+      if (lane.type === 'bool') return lvl ? lane.color : OFF_LINE;
+      return lvl === 0 ? OFF_LINE : lane.colors[lvl];
+    };
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(plotX0, yTop + 1, plotW, laneH - 2);
+    ctx.clip();
+
+    let i = 0;
+    while (i < samples.length) {
+      const lvl = lane.pick(samples[i]);
+      let j = i + 1;
+      while (j < samples.length && lane.pick(samples[j]) === lvl) j++;
+      const t0 = samples[i].t;
+      const t1 = j < samples.length ? samples[j].t : (tRight + 1000);
+      const xa = xOf(t0);
+      const xb = xOf(t1);
+      const y = yOf(lvl);
+      const color = colorOf(lvl);
+      if (lane.type === 'bool' && lvl) {
+        ctx.fillStyle = hexA(lane.color, 0.14);
+        ctx.fillRect(xa, y, Math.max(1, xb - xa), lowY - y);
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lane.type === 'enum' ? 2.2 : 2;
+      ctx.beginPath();
+      ctx.moveTo(xa, y);
+      ctx.lineTo(xb, y);
+      ctx.stroke();
+      if (j < samples.length) {
+        const nextLvl = lane.pick(samples[j]);
+        ctx.strokeStyle = colorOf(nextLvl);
+        ctx.beginPath();
+        ctx.moveTo(xb, y);
+        ctx.lineTo(xb, yOf(nextLvl));
+        ctx.stroke();
+      }
+      i = j;
+    }
+    ctx.restore();
+  });
+
+  /* 右边“现在”线 + 外框 */
+  ctx.strokeStyle = 'rgba(56,189,248,0.4)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(plotX1 + 0.5, plotY0); ctx.lineTo(plotX1 + 0.5, plotY1); ctx.stroke();
+  ctx.strokeStyle = 'rgba(30,48,78,0.85)';
+  ctx.strokeRect(plotX0 + 0.5, plotY0 + 0.5, plotW - 1, plotY1 - plotY0 - 1);
+}
+
+/* ======================================================================
+ * 11. 状态机推进与变化检测
+ * ==================================================================== */
+function captureState() {
+  return {
+    thr: logic.thr_state,
+    turn: logic.turn_dir,
+    pending: logic.turn_off_pending,
+    fs: logic.failsafe,
+    recoverTiming: logic.recover_timing,
+    hl: logic.headlight_on,
+    auxRaw: logic.aux_raw.slice(),
+    auxStable: logic.aux_stable.slice(),
+    diy: logic.diy_mode,
+    mask: lastMask,
+  };
+}
+
+function detectChanges(prev, mask) {
+  const fsEntered = logic.failsafe && !prev.fs;
+  const fsExited = !logic.failsafe && prev.fs;
+
+  if (logic.thr_state !== prev.thr) {
+    log('state', `油门状态：${THR_NAMES[prev.thr]} → ${THR_NAMES[logic.thr_state]}${fsEntered ? '（失效保护清零）' : ''}`);
+  }
+  if (logic.turn_dir !== prev.turn) {
+    let note = '';
+    if (fsEntered && logic.turn_dir === TURN.NONE) note = '（失效保护清零）';
+    else if (logic.turn_dir === TURN.NONE) note = '（回正延时结束）';
+    log('state', `转向：${TURN_NAMES[prev.turn]} → ${TURN_NAMES[logic.turn_dir]}${note}`);
+  } else if (logic.turn_off_pending && !prev.pending) {
+    log('state', `转向回正：进入 ${config.turn_off_delay_ms}ms 熄灭延时`);
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const key = AUX_KEYS[i];
+    if (logic.aux_raw[i] !== prev.auxRaw[i] && inputs.valid[key]) {
+      log('dim', `AUX${i + 1} 原始档：${AUX_NAMES[prev.auxRaw[i]]} → ${AUX_NAMES[logic.aux_raw[i]]}（去抖 ${config.aux_debounce_ms}ms）`);
+    }
+    if (logic.aux_stable[i] !== prev.auxStable[i]) {
+      const lost = !inputs.valid[key];
+      const note = lost ? (i === 2 ? '（按键信号丢失，不计反转）' : '（信号丢失回落默认档）') : '';
+      log('state', `AUX${i + 1} 稳定档：${AUX_NAMES[prev.auxStable[i]]} → ${AUX_NAMES[logic.aux_stable[i]]}${note}`);
+    }
+  }
+  if (logic.diy_mode !== prev.diy) {
+    log('state', `DIY 模式：${DIY_NAMES[prev.diy]} → ${DIY_NAMES[logic.diy_mode]}（${diyModeDesc(logic.diy_mode)}）`);
+  }
+
+  if (logic.headlight_on !== prev.hl) {
+    let reason;
+    if (logic.failsafe) reason = '失效保护锁存';
+    else if (logic.aux_stable[0] === AUX.LOW) reason = 'AUX1 低档 · 关';
+    else if (logic.aux_stable[0] === AUX.HIGH) reason = 'AUX1 高档 · 常亮';
+    else if (logic.headlight_on) reason = '自动模式 · 前进点亮';
+    else reason = `自动模式 · ${config.headlight_delay_ms}ms 延时结束`;
+    log('state', `大灯：${prev.hl ? '亮' : '灭'} → ${logic.headlight_on ? '亮' : '灭'}（${reason}）`);
+  }
+
+  if (fsEntered) {
+    log('warn', `进入失效保护：油门/转向信号丢失 ≥ ${config.failsafe_timeout_ms}ms，输出双闪 + 刹车灯，大灯锁存为${logic.failsafe_headlight_on ? '亮' : '灭'}`);
+  } else if (fsExited) {
+    log('sys', `退出失效保护：信号连续有效满 ${config.failsafe_recover_ms}ms，恢复正常状态机`);
+  } else if (logic.failsafe) {
+    if (logic.recover_timing && !prev.recoverTiming) {
+      log('dim', `恢复计时开始：需连续有效 ${config.failsafe_recover_ms}ms`);
+    } else if (!logic.recover_timing && prev.recoverTiming) {
+      log('dim', '恢复计时重置：信号再次丢失');
+    }
+  }
+
+  if (mask !== prev.mask) {
+    const diff = mask ^ prev.mask;
+    const turnBits = (1 << OUT_BIT.TURN_L) | (1 << OUT_BIT.TURN_R);
+    /* 纯转向闪烁相位切换不记日志，转向/双闪状态变化已由状态日志覆盖 */
+    if (diff & ~turnBits) {
+      const added = OUTPUTS.filter(o => ((mask & ~prev.mask) & (1 << o.bit))).map(o => o.name);
+      const removed = OUTPUTS.filter(o => ((prev.mask & ~mask) & (1 << o.bit))).map(o => o.name);
+      const parts = [];
+      if (added.length) parts.push('+' + added.join('、'));
+      if (removed.length) parts.push('−' + removed.join('、'));
+      log('out', `输出变化：0x${hex2(prev.mask)} → 0x${hex2(mask)}（${parts.join(' ')}）`);
+    }
+  }
+}
+
+function stepTick() {
+  if (mode !== 'sim') return;
+  simTime += TICK_MS;
+  tickCount++;
+  applyDueScenarioEvents();
+  prevState = captureState();
+  const mask = logicUpdate(logic, makeSnap(), simTime);
+  lastMask = mask;
+  pushSample(simTime);
+  detectChanges(prevState, mask);
+  if (scenario && !scenario.finished && simTime >= scenario.def.duration) {
+    scenario.finished = true;
+    log('sys', `场景完成：${scenario.def.name}`);
+  }
+  renderLive();
+}
+
+/* ======================================================================
+ * 12. 场景脚本
+ * ==================================================================== */
+function interruptScenario() {
+  if (!scenario) return;
+  if (!scenario.finished) log('warn', '手动操作输入：脚本中断，切换为手动控制');
+  scenario = null;
+  updateScenarioUI();
+}
+
+function applyScenarioEvent(ev) {
+  const parts = [];
+  if (ev.in) {
+    for (const k of Object.keys(ev.in)) {
+      const v = resolveWidth(k, ev.in[k]);
+      inputs.width[k] = v;
+      parts.push(`${INPUT_LABELS[k]} → ${v}µs`);
+    }
+  }
+  if (ev.valid) {
+    for (const k of Object.keys(ev.valid)) {
+      inputs.valid[k] = !!ev.valid[k];
+      parts.push(`${INPUT_LABELS[k]}信号${ev.valid[k] ? '恢复' : '丢失'}`);
+    }
+  }
+  if (parts.length) {
+    log('dim', `脚本 t=${ev.t}ms：${parts.join('；')}`);
+    syncInputsUI({ force: true });
+    pushDeviceInputs();
+  }
+}
+
+function applyDueScenarioEvents() {
+  if (!scenario || scenario.finished) return;
+  const evs = scenario.def.events;
+  while (scenario.idx < evs.length && evs[scenario.idx].t <= simTime) {
+    applyScenarioEvent(evs[scenario.idx]);
+    scenario.idx++;
+  }
+}
+
+function startScenario(id) {
+  if (mode === 'device') {
+    toast('设备模式下场景脚本不可用，请先断开');
+    return;
+  }
+  const def = SCENARIOS.find(s => s.id === id);
+  if (!def) return;
+  powerReset();
+  scenario = { def, idx: 0, finished: false };
+  log('sys', `运行场景：${def.name}（${(def.duration / 1000).toFixed(1)}s）`);
+  updateScenarioUI();
+  if (!running) setRunning(true);
+  syncInputsUI({ force: true });
+}
+
+/* ======================================================================
+ * 13. 上电复位与运行控制
+ * ==================================================================== */
+function buildDefaultInputs() {
+  return {
+    width: {
+      thr: clamp(config.thr_neutral_us, 1000, 2000),
+      steer: clamp(config.steer_neutral_us, 1000, 2000),
+      aux1: resolveWidth('aux1', 'mid'),
+      aux2: resolveWidth('aux2', 'low'),
+      aux3: resolveWidth('aux3', 'low'),
+    },
+    valid: { thr: true, steer: true, aux1: true, aux2: true, aux3: true },
+  };
+}
+
+function powerReset() {
+  if (mode === 'device') return;
+  simTime = 0;
+  tickCount = 0;
+  acc = 0;
+  inputs = buildDefaultInputs();
+  logicInit(logic, config, 0);
+  lastMask = 0;
+  samples = [{ t: 0, mask: 0, thr: logic.thr_state, turn: logic.turn_dir, fs: 0 }];
+  logs = [];
+  if (dom.logList) dom.logList.innerHTML = '';
+  scenario = null;
+  lastLitSummaryHtml = '';
+  prevState = captureState();
+  log('sys', '上电复位：T=0，8 路输出默认全灭');
+  syncInputsUI({ force: true });
+  updateScenarioUI();
+  renderLive();
+}
+
+function setRunning(on) {
+  if (mode === 'device') {
+    running = false;
+    dom.btnRun.textContent = '设备模式';
+    dom.btnRun.classList.remove('paused');
+    dom.btnRun.disabled = true;
+    return;
+  }
+  running = !!on;
+  acc = 0;
+  dom.btnRun.disabled = false;
+  dom.btnRun.textContent = running ? '暂停' : '继续';
+  dom.btnRun.classList.toggle('paused', !running);
+}
+
+function setModeUI() {
+  const isDev = mode === 'device';
+  dom.modeBadge.textContent = isDev ? 'C3 设备' : '本地仿真';
+  dom.modeBadge.classList.toggle('device', isDev);
+  dom.accessPill.textContent = isDev ? '设备模式' : '仿真模式';
+  dom.accessPill.classList.toggle('device', isDev);
+  dom.btnStep.disabled = isDev;
+  dom.speedSel.disabled = isDev;
+  dom.btnDisconnect.hidden = !isDev;
+  dom.btnReleaseInput.hidden = !isDev;
+  dom.btnConnect.hidden = isDev;
+  dom.btnPower.disabled = false;
+  dom.scnBtns.forEach(b => { b.disabled = isDev; });
+  dom.btnStopScn.disabled = isDev;
+  if (isDev) setRunning(false);
+  else setRunning(running);
+  renderMaintLogs();
+  renderOtaUI();
+}
+
+/* ======================================================================
+ * 14. C3 WiFi 设备接入（/api/state、/api/input、/api/config、/api/action）
+ * ==================================================================== */
+function setAccessMsg(text, state) {
+  dom.accessMsg.textContent = text;
+  dom.accessMsg.className = 'access-msg' + (state ? ' ' + state : '');
+}
+
+async function fetchJson(url, opts = {}, timeout = 1800) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout);
+  const init = { method: opts.method || 'GET', signal: ctrl.signal };
+  if (opts.body) {
+    init.body = opts.body;
+    init.headers = { 'Content-Type': 'application/json' };
+  }
+  try {
+    const res = await fetch(url, init);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    return text ? JSON.parse(text) : {};
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function applyInitialDeviceConfig(cfg) {
+  if (!cfg || typeof cfg !== 'object') return;
+  for (const key of Object.keys(DEFAULT_CONFIG)) {
+    if (key === 'diy_patterns') continue;
+    if (typeof cfg[key] === typeof DEFAULT_CONFIG[key]) config[key] = cfg[key];
+  }
+  if (Array.isArray(cfg.diy_patterns)) {
+    config.diy_patterns = normalizeDiyPatterns(cfg.diy_patterns);
+  }
+  syncConfigUI();
+  buildDiyPatternUI();
+  renderZones();
+}
+
+function applyInitialDeviceInputs(inp) {
+  if (!inp || typeof inp !== 'object') return;
+  const w = inp.width || {};
+  const v = inp.valid || {};
+  for (const key of ['thr', 'steer', 'aux1', 'aux2', 'aux3']) {
+    if (typeof w[key] === 'number') inputs.width[key] = clamp(Math.round(w[key]), 1000, 2000);
+    if (typeof v[key] === 'boolean') inputs.valid[key] = v[key];
+  }
+  syncInputsUI({ force: true });
+}
+
+function applyDeviceState(st, initial = false) {
+  if (!st || typeof st.mask !== 'number') return;
+  if (!initial) {
+    simTime += 200;
+    tickCount++;
+  }
+  const prevMask = lastMask;
+  lastMask = st.mask & 0xFF;
+
+  if (typeof st.thr_state === 'number') logic.thr_state = clamp(st.thr_state | 0, 0, 3);
+  if (typeof st.turn === 'number') logic.turn_dir = clamp(st.turn | 0, 0, 2);
+  if (typeof st.failsafe === 'boolean') logic.failsafe = st.failsafe;
+  if (typeof st.headlight === 'boolean') logic.headlight_on = st.headlight;
+  if (Array.isArray(st.aux_stable) && st.aux_stable.length >= 3) {
+    logic.aux_stable = st.aux_stable.slice(0, 3).map(x => clamp(x | 0, 0, 2));
+    logic.aux_raw = logic.aux_stable.slice();
+    logic.aux_change_ms = [simTime, simTime, simTime];
+  }
+  if (typeof st.diy_mode === 'number') {
+    const prevDm = logic.diy_mode;
+    logic.diy_mode = clamp(st.diy_mode | 0, 0, DIY.COUNT - 1);
+    if (!initial && logic.diy_mode !== prevDm) {
+      log('state', `DIY 模式：${DIY_NAMES[prevDm] || '—'} → ${DIY_NAMES[logic.diy_mode]}（${diyModeDesc(logic.diy_mode)}）`);
+    }
+  }
+  if (device) {
+    device.inputOverride = st.input_override === true;
+    /* 页面已退出接管但设备仍报告接管（释放/复位时在途心跳晚到等）：自动补发一次释放 */
+    if (!initial && !device.overrideActive && device.inputOverride && !device.staleReleaseBusy) {
+      device.staleReleaseBusy = true;
+      fetchJson(device.base + '/api/action', { method: 'POST', body: JSON.stringify({ cmd: 'release_input' }) }, 1200)
+        .then(() => { if (device) { device.inputOverride = false; device.staleReleaseBusy = false; } })
+        .catch(() => { if (device) device.staleReleaseBusy = false; });
+    }
+  }
+  /* 设备未处于控制台接管且本页也未接管时，把真实 PWM 快照同步到界面（只读镜像，不回写） */
+  if (!initial && device && st.inputs && st.input_override === false && !device.overrideActive) {
+    const w = st.inputs.width || {};
+    const v = st.inputs.valid || {};
+    let changed = false;
+    for (const key of ['thr', 'steer', 'aux1', 'aux2', 'aux3']) {
+      const ok = typeof v[key] === 'boolean' ? v[key] : inputs.valid[key];
+      if (inputs.valid[key] !== ok) { inputs.valid[key] = ok; changed = true; }
+      if (ok && typeof w[key] === 'number') {
+        const val = clamp(Math.round(w[key]), 1000, 2000);
+        if (inputs.width[key] !== val) { inputs.width[key] = val; changed = true; }
+      }
+    }
+    if (changed) syncInputsUI();
+  }
+  if (st.fw && device) device.fw = String(st.fw);
+  /* OTA 上传成功后设备重启，重新拿到 /api/state 即视为升级完成 */
+  if (!initial && device && device.rebooting) {
+    device.rebooting = false;
+    device.rebootFails = 0;
+    otaState = { status: 'success', progress: 100, msg: `升级完成，设备已重启（当前固件 ${device.fw || '未知'}）` };
+    log('sys', `设备重启完成，当前固件 ${device.fw || '未知'}`);
+    toast('固件升级完成');
+    renderOtaUI();
+  }
+
+  pushSample(simTime);
+  if (!initial) {
+    const cutoff = simTime - WINDOW_MS - 2000;
+    while (samples.length > 2 && samples[0].t < cutoff) samples.shift();
+  }
+
+  if (!initial && lastMask !== prevMask) {
+    const diff = lastMask ^ prevMask;
+    const turnBits = (1 << OUT_BIT.TURN_L) | (1 << OUT_BIT.TURN_R);
+    if (diff & ~turnBits) {
+      const added = OUTPUTS.filter(o => ((lastMask & ~prevMask) & (1 << o.bit))).map(o => o.name);
+      const removed = OUTPUTS.filter(o => ((prevMask & ~lastMask) & (1 << o.bit))).map(o => o.name);
+      const parts = [];
+      if (added.length) parts.push('+' + added.join('、'));
+      if (removed.length) parts.push('−' + removed.join('、'));
+      log('out', `设备输出变化：0x${hex2(prevMask)} → 0x${hex2(lastMask)}（${parts.join(' ')}）`);
+    }
+  }
+  renderLive();
+  renderOtaUI();
+}
+
+function stopPolling() {
+  if (device && device.pollTimer) {
+    clearInterval(device.pollTimer);
+    device.pollTimer = null;
+  }
+  if (device && device.logTimer) {
+    clearInterval(device.logTimer);
+    device.logTimer = null;
+  }
+  if (device && device.inputTimer) clearTimeout(device.inputTimer);
+  if (device && device.cfgTimer) clearTimeout(device.cfgTimer);
+  if (device && device.streamTimer) {
+    clearInterval(device.streamTimer);
+    device.streamTimer = null;
+  }
+}
+
+function startPolling() {
+  stopPolling();
+  device.pollTimer = setInterval(async () => {
+    if (mode !== 'device' || !device || device.polling) return;
+    /* OTA 后留一小段重启静默期，避免旧进程还在响应时误判升级完成 */
+    if (device.rebooting && Date.now() < (device.rebootGraceUntil || 0)) return;
+    device.polling = true;
+    try {
+      const st = await fetchJson(device.base + '/api/state', { method: 'GET' }, 1500);
+      if (mode !== 'device' || !device) return;
+      device.failCount = 0;
+      applyDeviceState(st);
+    } catch (err) {
+      if (mode !== 'device' || !device) return;
+      if (device.rebooting) {
+        device.rebootFails = (device.rebootFails || 0) + 1;
+        if (device.rebootFails >= 80) {
+          disconnectDevice('设备重启后长时间无响应，已回到本地仿真');
+        }
+        return;
+      }
+      device.failCount = (device.failCount || 0) + 1;
+      if (device.failCount >= 3) {
+        disconnectDevice('设备连续无响应，已回到本地仿真');
+      }
+    } finally {
+      if (device) device.polling = false;
+    }
+  }, 200);
+}
+
+async function connectDevice() {
+  const base = normalizeBase(dom.deviceUrl.value);
+  dom.deviceUrl.value = base;
+  setAccessMsg('正在连接 ' + base + ' …', 'pending');
+  dom.btnConnect.disabled = true;
+  try {
+    let st = await fetchJson(base + '/api/state', { method: 'GET' }, 2200);
+    if (!st || typeof st.mask !== 'number') throw new Error('返回内容不是灯控状态');
+    let releasedStaleOverride = false;
+    /* 上一次手机会话遗留的控制台接管：先释放，新会话默认镜像真实 PWM，操作输入时再接管 */
+    if (st.input_override === true) {
+      try {
+        await fetchJson(base + '/api/action', { method: 'POST', body: JSON.stringify({ cmd: 'release_input' }) }, 1200);
+        const fresh = await fetchJson(base + '/api/state', { method: 'GET' }, 2200);
+        if (fresh && typeof fresh.mask === 'number') {
+          st = fresh;
+          releasedStaleOverride = true;
+        }
+      } catch (e) {}
+    }
+    device = {
+      base, fw: st.fw ? String(st.fw) : '', polling: false, failCount: 0,
+      logsAvailable: null, logsFetched: false, logsFetching: false, logTimer: null,
+      rebooting: false, rebootFails: 0, rebootGraceUntil: 0, otaXhr: null,
+      overrideActive: false, inputOverride: false, streamTimer: null, streamBusy: false, staleReleaseBusy: false,
+    };
+    deviceLogs = [];
+    deviceLogSeq = 0;
+    otaState = { status: 'idle', progress: 0, msg: '' };
+    mode = 'device';
+    simTime = 0;
+    tickCount = 0;
+    acc = 0;
+    running = false;
+    samples = [];
+    logs = [];
+    if (dom.logList) dom.logList.innerHTML = '';
+    scenario = null;
+    lastMask = 0;
+    lastLitSummaryHtml = '';
+    logicInit(logic, config, 0);
+    applyInitialDeviceConfig(st.config);
+    applyInitialDeviceInputs(st.inputs);
+    applyDeviceState(st, true);
+    startPolling();
+    startLogPolling();
+    setModeUI();
+    updateScenarioUI();
+    renderLive();
+    renderMaintLogs();
+    renderOtaUI();
+    log('sys', `已连接设备 ${base}${device.fw ? ' · 固件 ' + device.fw : ''}`);
+    if (releasedStaleOverride) log('sys', '已释放上次会话的控制台输入接管，当前镜像真实 PWM');
+    setAccessMsg(`已连接 ${base} · 每 200ms 轮询 /api/state`, 'ok');
+    toast('已连接 C3，切换为设备模式');
+  } catch (err) {
+    const reason = err && err.name === 'AbortError' ? '连接超时' : (err && err.message ? err.message : '未知错误');
+    setAccessMsg(`连接失败：${reason}。页面保持本地仿真。`, 'error');
+    toast('未连接到设备，继续本地仿真');
+  } finally {
+    dom.btnConnect.disabled = false;
+  }
+}
+
+function disconnectDevice(msg) {
+  const wasDevice = mode === 'device';
+  if (device && device.otaXhr) {
+    const x = device.otaXhr;
+    device.otaXhr = null;
+    try { x.abort(); } catch (e) {}
+  }
+  stopPolling();
+  mode = 'sim';
+  device = null;
+  deviceLogs = [];
+  deviceLogSeq = 0;
+  if (otaState.status === 'uploading' || otaState.status === 'success') {
+    otaState = { status: 'idle', progress: 0, msg: '' };
+  }
+  setModeUI();
+  powerReset();
+  setRunning(true);
+  updateScenarioUI();
+  if (wasDevice) {
+    log('sys', msg || '已断开设备，回到本地仿真');
+    if (msg) toast(msg);
+    else toast('已断开设备');
+  }
+  setAccessMsg('已断开，当前为本地仿真模式。', '');
+  renderMaintLogs();
+  renderOtaUI();
+}
+
+function postDeviceInputs() {
+  if (mode !== 'device' || !device) return;
+  if (device.streamBusy) return;
+  device.streamBusy = true;
+  fetchJson(device.base + '/api/input', { method: 'POST', body: JSON.stringify(inputs) }, 1200)
+    .then(() => { if (device) device.inputOverride = true; })
+    .catch(() => {})
+    .finally(() => { if (device) device.streamBusy = false; });
+}
+
+function pushDeviceInputs() {
+  if (mode !== 'device' || !device) return;
+  if (device.inputTimer) clearTimeout(device.inputTimer);
+  device.inputTimer = setTimeout(() => {
+    if (mode !== 'device' || !device) return;
+    postDeviceInputs();
+  }, 60);
+}
+
+/* 控制台接管：首次操作输入时接管 5 路（默认全部有效），并按 100ms 心跳持续下发，
+   与接收机连续 50Hz PWM 等效；设备端 300ms 收不到新样本即按信号丢失处理 */
+function ensureDeviceOverride() {
+  if (mode !== 'device' || !device) return;
+  if (!device.overrideActive) {
+    for (const k of ['thr', 'steer', 'aux1', 'aux2', 'aux3']) inputs.valid[k] = true;
+    device.overrideActive = true;
+    device.inputOverride = true;
+    syncInputsUI();
+    log('sys', '控制台接管输入：按 RC PWM 语义持续下发（100ms 心跳，300ms 无刷新按信号丢失）');
+  }
+  if (!device.streamTimer) {
+    device.streamTimer = setInterval(() => { postDeviceInputs(); }, 100);
+  }
+}
+
+/* 控制台直接选中 DIY 模式：仿真直接写入状态机档位；设备模式经 /api/action diy_mode 下发，
+   不改变遥控 AUX3 按键反转逻辑，后续按键反转仍从所选模式继续累加 */
+function triggerDiyMode(target) {
+  target = clamp(target | 0, 0, DIY.COUNT - 1);
+  if (mode === 'device' && device) {
+    ensureDeviceOverride();
+    pushDeviceInputs();
+    fetchJson(device.base + '/api/action', { method: 'POST', body: JSON.stringify({ cmd: 'diy_mode', mode: target }) }, 1200)
+      .then(() => {
+        if (!device) return;
+        diySetMode(logic, target, simTime);
+        log('state', `DIY 模式：${DIY_NAMES[target]}（已下发到设备）`);
+        renderLive();
+      })
+      .catch(() => toast('设备拒绝了 DIY 模式切换'));
+    return;
+  }
+  diySetMode(logic, target, simTime);
+  log('state', `DIY 模式：${DIY_NAMES[target]}（${diyModeDesc(target)}）`);
+  renderLive();
+}
+
+function stopDeviceOverrideStream() {
+  if (!device) return;
+  if (device.streamTimer) {
+    clearInterval(device.streamTimer);
+    device.streamTimer = null;
+  }
+  if (device.inputTimer) {
+    clearTimeout(device.inputTimer);
+    device.inputTimer = null;
+  }
+  device.overrideActive = false;
+  device.streamBusy = false;
+}
+
+function pushDeviceConfig() {
+  if (mode !== 'device' || !device) return;
+  if (device.cfgTimer) clearTimeout(device.cfgTimer);
+  device.cfgTimer = setTimeout(() => {
+    if (mode !== 'device' || !device) return;
+    fetchJson(device.base + '/api/config', { method: 'POST', body: JSON.stringify({ ...config }) }, 1200)
+      .catch(() => { toast('设备拒绝了参数修改，请检查参数范围'); });
+  }, 120);
+}
+
+/* ======================================================================
+ * 14b. 维护：日志查看、日志下载与固件升级（/api/logs、/api/ota）
+ * ==================================================================== */
+/* 设备模式下网页操作任意输入即接管输入链路（无接收机时也可直接看板载灯效） */
+function markChannelOverrideValid(ch) {
+  if (mode !== 'device') return;
+  ensureDeviceOverride();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+function fmtBytes(n) {
+  n = Number(n) || 0;
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+}
+function deviceLineClass(line) {
+  if (/^\s*E\s*\(/.test(line)) return 'lv-err';
+  if (/^\s*W\s*\(/.test(line)) return 'lv-warn';
+  return '';
+}
+
+function renderMaintLogs() {
+  const list = dom.maintLogList;
+  if (!list) return;
+  const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+  if (mode === 'device') {
+    if (dom.maintLogSource) dom.maintLogSource.textContent = 'C3 设备日志';
+    if (device && device.logsAvailable === false) {
+      list.innerHTML = '<div class="maint-empty">设备未提供 <code>/api/logs</code> 接口，暂无设备日志。接口约定见“接入”页，点“刷新”可重试。</div>';
+      dom.maintLogMeta.textContent = '设备未实现 /api/logs';
+    } else if (!deviceLogs.length) {
+      list.innerHTML = `<div class="maint-empty">${device && !device.logsFetched ? '正在获取设备日志…' : '暂无设备日志'}</div>`;
+      dom.maintLogMeta.textContent = device ? `设备日志 · 0 行 · seq ${deviceLogSeq}` : '';
+    } else {
+      list.innerHTML = deviceLogs.map(line => `<div class="maint-line ${deviceLineClass(line)}">${escapeHtml(line)}</div>`).join('');
+      dom.maintLogMeta.textContent = `设备日志 · ${deviceLogs.length} 行 · seq ${deviceLogSeq}`;
+    }
+  } else {
+    if (dom.maintLogSource) dom.maintLogSource.textContent = '本地仿真事件日志';
+    if (!logs.length) {
+      list.innerHTML = '<div class="maint-empty">暂无本地仿真日志</div>';
+    } else {
+      list.innerHTML = logs.map(e =>
+        `<div class="maint-line k-${e.kind}"><span class="maint-t">${(e.t / 1000).toFixed(2).padStart(6, '0')}s</span>${escapeHtml('[' + e.kind + '] ' + e.text)}</div>`
+      ).join('');
+    }
+    dom.maintLogMeta.textContent = `本地仿真事件日志 · ${logs.length} 行`;
+  }
+  if (logAutoScrollState || nearBottom) list.scrollTop = list.scrollHeight;
+}
+
+async function fetchDeviceLogs(force = false) {
+  if (mode !== 'device' || !device) return;
+  if (device.logsAvailable === false && !force) return;
+  if (device.logsFetching) return;
+  device.logsFetching = true;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 1500);
+    let res;
+    try {
+      res = await fetch(device.base + '/api/logs?since=' + encodeURIComponent(deviceLogSeq), { signal: ctrl.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (mode !== 'device' || !device) return;
+    if (res.status === 404) {
+      device.logsAvailable = false;
+      if (device.logTimer) { clearInterval(device.logTimer); device.logTimer = null; }
+      renderMaintLogs();
+      return;
+    }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    if (mode !== 'device' || !device) return;
+    let data = null;
+    try { data = JSON.parse(text); } catch (e) {}
+    let lines = [];
+    if (data && Array.isArray(data.lines)) {
+      lines = data.lines.map(x => String(x));
+      if (typeof data.seq === 'number') deviceLogSeq = data.seq;
+    } else if (typeof text === 'string') {
+      lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+    }
+    device.logsAvailable = true;
+    device.logsFetched = true;
+    if (lines.length) {
+      for (const l of lines) deviceLogs.push(l);
+      if (deviceLogs.length > 1200) deviceLogs.splice(0, deviceLogs.length - 1200);
+    }
+    renderMaintLogs();
+  } catch (err) {
+    /* 日志拉取失败不打断控制，下一轮继续 */
+  } finally {
+    if (device) device.logsFetching = false;
+  }
+}
+
+function startLogPolling() {
+  if (!device) return;
+  if (device.logTimer) { clearInterval(device.logTimer); device.logTimer = null; }
+  fetchDeviceLogs();
+  device.logTimer = setInterval(() => { fetchDeviceLogs(); }, 1000);
+}
+
+function buildLogExport() {
+  const now = new Date();
+  const stamp = `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}-${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
+  if (mode === 'device') {
+    if (!deviceLogs.length) return null;
+    const header = `# light-control device log | ${device ? device.base : ''} | fw ${device && device.fw ? device.fw : 'unknown'} | ${now.toISOString()}\n`;
+    return { name: `light-control-device-${stamp}.log`, text: header + deviceLogs.join('\n') + '\n' };
+  }
+  if (!logs.length) return null;
+  const header = `# light-control simulator event log | ${now.toISOString()}\n`;
+  const body = logs.map(e => `[${(e.t / 1000).toFixed(2).padStart(8, '0')}s] [${e.kind.toUpperCase().padEnd(5)}] ${e.text}`).join('\n');
+  return { name: `light-control-sim-${stamp}.log`, text: header + body + '\n' };
+}
+
+function downloadLogs() {
+  const out = buildLogExport();
+  if (!out) {
+    toast(mode === 'device' ? '暂无可下载的设备日志' : '暂无可下载的仿真日志');
+    return;
+  }
+  const blob = new Blob([out.text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = out.name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast(`已开始下载 ${out.name}`);
+}
+
+function renderOtaUI() {
+  if (!dom.otaCurrentFw) return;
+  const isDev = mode === 'device' && !!device;
+  dom.otaCurrentFw.textContent = isDev ? (device.fw || '未知') : '本地仿真（未连接）';
+  dom.otaChannel.textContent = isDev ? (device.base + ' · /api/ota') : '未连接设备';
+  const uploading = otaState.status === 'uploading';
+  const rebooting = isDev && !!device.rebooting;
+
+  if (!otaFile) {
+    dom.otaFileInfo.textContent = '未选择文件';
+    dom.otaFileInfo.classList.remove('warn');
+  } else {
+    const notBin = !/\.bin$/i.test(otaFile.name);
+    const tooBig = otaFile.size > 1920 * 1024;
+    const tags = [];
+    if (notBin) tags.push('不是 .bin 文件');
+    if (otaFile.size === 0) tags.push('文件为空');
+    if (tooBig) tags.push('超过 1920KB OTA 分区');
+    dom.otaFileInfo.textContent = `${otaFile.name} · ${fmtBytes(otaFile.size)}（${otaFile.size} 字节）${tags.length ? ' · ' + tags.join('，') : ''}`;
+    dom.otaFileInfo.classList.toggle('warn', notBin || tooBig || otaFile.size === 0);
+  }
+
+  dom.otaProgressWrap.className = 'ota-progress' + (otaState.status === 'success' ? ' ok' : otaState.status === 'error' ? ' err' : '');
+  dom.otaProgressBar.style.width = clamp(otaState.progress, 0, 100) + '%';
+  dom.otaStatusText.textContent = otaState.msg || (
+    !isDev ? '固件升级需先在“接入”页连接 C3 设备；当前为本地仿真。'
+      : (otaFile ? '已选择文件，点击“开始升级”。' : '请选择 .bin 固件文件。')
+  );
+  dom.otaStatusText.className = 'ota-status' + (
+    otaState.status === 'success' ? ' ok' : otaState.status === 'error' ? ' error' : otaState.status === 'uploading' ? ' pending' : ''
+  );
+  dom.btnOtaStart.disabled = !isDev || !otaFile || uploading || rebooting;
+  dom.btnOtaStart.textContent = uploading ? '上传中…' : rebooting ? '等待重启…' : '开始升级';
+  dom.otaFile.disabled = uploading || rebooting;
+}
+
+function failOta(msg) {
+  otaState = { status: 'error', progress: 0, msg };
+  log('warn', msg);
+  renderOtaUI();
+  toast('固件升级失败');
+}
+
+function startOta() {
+  if (mode !== 'device' || !device) {
+    toast('请先在“接入”页连接 C3 设备');
+    return;
+  }
+  if (!otaFile) {
+    toast('请先选择固件 .bin 文件');
+    return;
+  }
+  if (otaState.status === 'uploading' || device.rebooting) return;
+  if (!/\.bin$/i.test(otaFile.name)) {
+    otaState = { status: 'error', progress: 0, msg: '请选择 .bin 固件文件。' };
+    renderOtaUI();
+    toast('请选择 .bin 固件文件');
+    return;
+  }
+  if (otaFile.size === 0) {
+    otaState = { status: 'error', progress: 0, msg: '固件文件为空，无法升级。' };
+    renderOtaUI();
+    return;
+  }
+  const ok = window.confirm(`确认升级固件？\n\n文件：${otaFile.name}（${fmtBytes(otaFile.size)}）\n设备：${device.base}\n\n升级过程中请保持 WiFi 连接，不要断电。`);
+  if (!ok) return;
+
+  const xhr = new XMLHttpRequest();
+  device.otaXhr = xhr;
+  otaState = { status: 'uploading', progress: 0, msg: `正在上传固件 0% · 0 B / ${fmtBytes(otaFile.size)}` };
+  renderOtaUI();
+  xhr.open('POST', device.base + '/api/ota', true);
+  xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+  xhr.setRequestHeader('X-Firmware-Name', encodeURIComponent(otaFile.name));
+  xhr.upload.onprogress = e => {
+    if (mode !== 'device' || !device || device.otaXhr !== xhr) return;
+    if (!e.lengthComputable) return;
+    otaState.progress = Math.round((e.loaded / e.total) * 100);
+    otaState.msg = `正在上传固件 ${otaState.progress}% · ${fmtBytes(e.loaded)} / ${fmtBytes(e.total)}`;
+    renderOtaUI();
+  };
+  xhr.onload = () => {
+    if (mode !== 'device' || !device || device.otaXhr !== xhr) return;
+    device.otaXhr = null;
+    if (xhr.status < 200 || xhr.status >= 300) {
+      let detail = '';
+      try { detail = JSON.parse(xhr.responseText || '{}').error || ''; } catch (e) {}
+      failOta(`升级失败：HTTP ${xhr.status}${detail ? ' · ' + detail : ''}`);
+      return;
+    }
+    let resp = {};
+    try { resp = JSON.parse(xhr.responseText || '{}'); } catch (e) {}
+    if (resp && resp.ok === false) {
+      failOta(`设备拒绝升级：${resp.error || resp.msg || '未知原因'}`);
+      return;
+    }
+    if (resp && resp.fw) device.fw = String(resp.fw);
+    device.rebooting = true;
+    device.rebootFails = 0;
+    device.rebootGraceUntil = Date.now() + 1200;
+    otaState = { status: 'success', progress: 100, msg: '固件上传完成，设备正在重启…' };
+    log('sys', `固件升级：${otaFile.name} 已上传，等待设备重启`);
+    renderOtaUI();
+    toast('固件上传完成，等待设备重启');
+  };
+  xhr.onerror = () => {
+    if (mode !== 'device' || !device || device.otaXhr !== xhr) return;
+    device.otaXhr = null;
+    failOta('升级失败：网络中断或设备未提供 /api/ota 接口');
+  };
+  xhr.onabort = () => {
+    if (mode !== 'device' || !device || device.otaXhr !== xhr) return;
+    device.otaXhr = null;
+    failOta('升级已取消');
+  };
+  xhr.send(otaFile);
+}
+
+/* ======================================================================
+ * 15. 事件绑定
+ * ==================================================================== */
+function bindEvents() {
+  /* 顶栏 */
+  dom.btnPower.addEventListener('click', () => {
+    if (mode === 'device') {
+      stopDeviceOverrideStream();
+      if (device) device.inputOverride = false;
+      fetchJson(device.base + '/api/action', { method: 'POST', body: JSON.stringify({ cmd: 'reset' }) }, 1200)
+        .then(() => {
+          log('sys', '已向设备发送上电复位指令，输入接管已清除');
+          toast('已发送复位指令');
+        })
+        .catch(() => toast('复位指令发送失败'));
+      return;
+    }
+    powerReset();
+  });
+  dom.btnRun.addEventListener('click', () => {
+    if (mode === 'device') return;
+    setRunning(!running);
+  });
+  dom.btnStep.addEventListener('click', () => {
+    if (mode === 'device') return;
+    if (running) setRunning(false);
+    acc = 0;
+    stepTick();
+    drawScope();
+  });
+  dom.speedSel.addEventListener('change', e => {
+    speed = parseFloat(e.target.value) || 1;
+    acc = 0;
+  });
+
+  /* 油门 / 转向：滑块 + 数字框 */
+  for (const ch of ['thr', 'steer']) {
+    const range = dom[ch + 'Range'];
+    const num = dom[ch + 'Num'];
+    range.addEventListener('input', () => {
+      interruptScenario();
+      markChannelOverrideValid(ch);
+      inputs.width[ch] = clamp(parseInt(range.value, 10) || 1500, 1000, 2000);
+      syncInputsUI();
+      pushDeviceInputs();
+    });
+    range.addEventListener('change', () => {
+      log('dim', `输入：${INPUT_LABELS[ch]} = ${inputs.width[ch]}µs`);
+    });
+    num.addEventListener('input', () => {
+      const v = parseInt(num.value, 10);
+      if (!Number.isFinite(v)) return;
+      interruptScenario();
+      markChannelOverrideValid(ch);
+      inputs.width[ch] = clamp(v, 1000, 2000);
+      syncInputsUI();
+      pushDeviceInputs();
+    });
+    num.addEventListener('change', () => {
+      const v = clamp(parseInt(num.value, 10) || 0, 1000, 2000);
+      const before = inputs.width[ch];
+      interruptScenario();
+      markChannelOverrideValid(ch);
+      inputs.width[ch] = v;
+      syncInputsUI({ force: true });
+      if (v !== before || num.dataset.start !== String(v)) log('dim', `输入：${INPUT_LABELS[ch]} = ${v}µs`);
+      pushDeviceInputs();
+    });
+    num.addEventListener('focus', () => { num.dataset.start = String(inputs.width[ch]); });
+  }
+
+  /* 快捷档位按钮 */
+  $$('.qbtn').forEach(btn => btn.addEventListener('click', () => {
+    const ch = btn.dataset.quick;
+    const modeKey = btn.dataset.mode;
+    interruptScenario();
+    markChannelOverrideValid(ch);
+    const v = resolveWidth(ch, modeKey);
+    inputs.width[ch] = v;
+    syncInputsUI({ force: true });
+    const label = modeKey === 'fwd' ? '前进' : modeKey === 'low' ? '低油门' : modeKey === 'left' ? '左转' : modeKey === 'right' ? '右转' : '中位';
+    log('dim', `输入：${INPUT_LABELS[ch]} = ${v}µs（${label}）`);
+    pushDeviceInputs();
+  }));
+
+  /* AUX 三档 / DIY 模式直选 */
+  AUX_ROWS.forEach((row, i) => {
+    const block = dom.auxBlocks[i];
+    const num = dom.auxNums[i];
+    if (row.diyButtons) {
+      dom.auxSegs[i].forEach((btn, modeIdx) => btn.addEventListener('click', () => {
+        interruptScenario();
+        triggerDiyMode(modeIdx);
+      }));
+    } else {
+      dom.auxSegs[i].forEach((btn, band) => btn.addEventListener('click', () => {
+        const v = [1000, 1500, 2000][band];
+        interruptScenario();
+        markChannelOverrideValid(row.key);
+        inputs.width[row.key] = v;
+        syncInputsUI({ force: true });
+        log('dim', `输入：${row.name} = ${v}µs（${AUX_NAMES[band]}）`);
+        pushDeviceInputs();
+      }));
+    }
+    num.addEventListener('input', () => {
+      const v = parseInt(num.value, 10);
+      if (!Number.isFinite(v)) return;
+      interruptScenario();
+      markChannelOverrideValid(row.key);
+      inputs.width[row.key] = clamp(v, 1000, 2000);
+      syncInputsUI();
+      pushDeviceInputs();
+    });
+    num.addEventListener('change', () => {
+      const v = clamp(parseInt(num.value, 10) || 0, 1000, 2000);
+      const before = inputs.width[row.key];
+      interruptScenario();
+      markChannelOverrideValid(row.key);
+      inputs.width[row.key] = v;
+      syncInputsUI({ force: true });
+      if (v !== before || num.dataset.start !== String(v)) log('dim', `输入：${row.name} = ${v}µs`);
+      pushDeviceInputs();
+    });
+    num.addEventListener('focus', () => { num.dataset.start = String(inputs.width[row.key]); });
+    block.addEventListener('click', e => e.stopPropagation());
+  });
+
+  /* 信号有效性 */
+  dom.sigBtns.forEach(btn => btn.addEventListener('click', () => {
+    const key = btn.dataset.sig;
+    interruptScenario();
+    const wasValid = inputs.valid[key];
+    if (mode === 'device') {
+      if (!device || !device.overrideActive) {
+        /* 首次接管默认 5 路有效：点击原本有效的通道表示模拟丢失，点击原本无效的通道表示恢复 */
+        ensureDeviceOverride();
+        if (wasValid) inputs.valid[key] = false;
+      } else {
+        inputs.valid[key] = !wasValid;
+      }
+    } else {
+      inputs.valid[key] = !wasValid;
+    }
+    syncInputsUI();
+    if (inputs.valid[key]) log('sys', `信号恢复：${INPUT_LABELS[key]}`);
+    else log('warn', `信号丢失：${INPUT_LABELS[key]}`);
+    pushDeviceInputs();
+  }));
+
+  /* 场景脚本 */
+  dom.scnBtns.forEach(btn => btn.addEventListener('click', () => {
+    if (mode === 'device') { toast('设备模式下场景脚本不可用'); return; }
+    startScenario(btn.dataset.scn);
+  }));
+  dom.btnStopScn.addEventListener('click', () => {
+    if (!scenario) return;
+    scenario = null;
+    log('sys', '脚本已停止，切换为手动控制');
+    updateScenarioUI();
+  });
+
+  /* 参数面板 */
+  /* 提交参数输入框：夹紧到允许范围、同步界面并记录日志（change 与键盘确认共用） */
+  function commitCfgInput(el) {
+    if (!el || !el.matches || !el.matches('input[data-cfg]')) return;
+    const key = el.dataset.cfg;
+    const spec = CFG_SPEC[key];
+    if (el.type === 'checkbox') {
+      const start = el.dataset.start === '1';
+      config[key] = el.checked;
+      el.dataset.start = el.checked ? '1' : '0';
+      onConfigChanged();
+      if (el.checked !== start) log('dim', `参数：${CFG_LABELS[key]} = ${el.checked ? '开' : '关'}`);
+      return;
+    }
+    let v = parseInt(el.value, 10);
+    if (!Number.isFinite(v)) v = DEFAULT_CONFIG[key];
+    v = clamp(v, spec.min, spec.max);
+    el.value = v;
+    config[key] = v;
+    syncConfigUI();
+    onConfigChanged();
+    if (String(v) !== el.dataset.start) log('dim', `参数：${CFG_LABELS[key]} = ${v}${spec.unit}`);
+    el.dataset.start = String(v);
+  }
+  /* 手机数字键盘的“确认/完成”键：部分输入法只触发 submit 或回车键，
+     这里统一收键盘并显式提交一次，保证越界值也能被夹紧保存 */
+  dom.cfgForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const ae = document.activeElement;
+    if (ae && ae.matches && ae.matches('input[data-cfg]')) {
+      ae.blur();
+      commitCfgInput(ae);
+    }
+  });
+  dom.cfgGroups.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    const el = e.target;
+    if (!el.matches || !el.matches('input[data-cfg]')) return;
+    e.preventDefault();
+    el.blur();
+    commitCfgInput(el);
+  });
+  /* 控制页等其它数值输入框同样支持键盘“确认/完成”键收键盘并提交 */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing || e.defaultPrevented) return;
+    const el = e.target;
+    if (el && el.matches && el.matches('input[type="number"]')) {
+      e.preventDefault();
+      el.blur();
+    }
+  });
+  dom.cfgGroups.addEventListener('focusin', e => {
+    const el = e.target;
+    if (!el.matches('input[data-cfg]')) return;
+    el.dataset.start = el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value;
+  });
+  dom.cfgGroups.addEventListener('input', e => {
+    const el = e.target;
+    if (!el.matches('input[data-cfg]')) return;
+    const key = el.dataset.cfg;
+    if (el.type === 'checkbox') {
+      config[key] = el.checked;
+      onConfigChanged();
+      return;
+    }
+    const spec = CFG_SPEC[key];
+    const v = parseInt(el.value, 10);
+    if (!Number.isFinite(v) || v < spec.min || v > spec.max) return;
+    config[key] = v;
+    onConfigChanged();
+  });
+  dom.cfgGroups.addEventListener('change', e => {
+    commitCfgInput(e.target);
+  });
+  dom.btnResetCfg.addEventListener('click', resetConfig);
+
+  /* DIY 模式亮灯顺序编辑（事件委托） */
+  dom.diyPatternList.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-diy-act]');
+    if (!btn || btn.disabled) return;
+    const act = btn.dataset.diyAct;
+    const mode = parseInt(btn.dataset.mode, 10);
+    if (mode < 1 || mode >= DIY.COUNT) return;
+    if (act === 'add') {
+      const steps = diyStepsForMode(mode).slice();
+      if (steps.length >= DIY_MAX_STEPS) return;
+      steps.push(1); /* 新步骤默认点亮 DIY1 */
+      applyDiyPatternEdit(mode, steps);
+      return;
+    }
+    const steps = diyStepsForMode(mode).slice();
+    const si = parseInt(btn.dataset.step, 10);
+    if (act === 'up' && si > 0) {
+      [steps[si - 1], steps[si]] = [steps[si], steps[si - 1]];
+    } else if (act === 'down' && si < steps.length - 1) {
+      [steps[si], steps[si + 1]] = [steps[si + 1], steps[si]];
+    } else if (act === 'del' && steps.length > 1) {
+      steps.splice(si, 1);
+    } else if (act === 'light') {
+      const li = parseInt(btn.dataset.light, 10);
+      const next = steps[si] ^ (1 << li);
+      if (!next) {
+        toast('每步至少亮一盏灯；全灭请用“全灭”模式');
+        return;
+      }
+      steps[si] = next;
+    } else {
+      return;
+    }
+    applyDiyPatternEdit(mode, steps);
+  });
+  dom.btnResetDiy.addEventListener('click', resetDiyPatterns);
+
+  /* 日志清空 */
+  dom.btnClearLog.addEventListener('click', () => {
+    logs = [];
+    dom.logList.innerHTML = '';
+    renderMaintLogs();
+  });
+
+  /* 维护：日志与固件 */
+  dom.logAutoScroll.addEventListener('change', () => {
+    logAutoScrollState = dom.logAutoScroll.checked;
+    if (logAutoScrollState) dom.maintLogList.scrollTop = dom.maintLogList.scrollHeight;
+  });
+  dom.btnLogRefresh.addEventListener('click', () => {
+    if (mode === 'device' && device) {
+      if (device.logsAvailable === false) {
+        device.logsAvailable = null;
+        device.logsFetched = false;
+        startLogPolling();
+      } else {
+        fetchDeviceLogs(true);
+      }
+      renderMaintLogs();
+    } else {
+      renderMaintLogs();
+    }
+  });
+  dom.btnLogClear.addEventListener('click', () => {
+    if (mode === 'device') {
+      deviceLogs = [];
+      renderMaintLogs();
+    } else {
+      logs = [];
+      if (dom.logList) dom.logList.innerHTML = '';
+      renderMaintLogs();
+    }
+  });
+  dom.btnLogDownload.addEventListener('click', downloadLogs);
+  dom.otaFile.addEventListener('change', () => {
+    if (otaState.status === 'uploading') return;
+    const f = dom.otaFile.files && dom.otaFile.files[0];
+    otaFile = f || null;
+    otaState = { status: 'idle', progress: 0, msg: '' };
+    renderOtaUI();
+  });
+  dom.btnOtaStart.addEventListener('click', startOta);
+
+  /* 接入 */
+  dom.btnConnect.addEventListener('click', connectDevice);
+  dom.btnDisconnect.addEventListener('click', () => disconnectDevice());
+  dom.btnReleaseInput.addEventListener('click', () => {
+    if (mode !== 'device' || !device) return;
+    stopDeviceOverrideStream();
+    fetchJson(device.base + '/api/action', { method: 'POST', body: JSON.stringify({ cmd: 'release_input' }) }, 1200)
+      .then(() => {
+        if (device) device.inputOverride = false;
+        log('sys', '已释放控制台输入接管，恢复真实 PWM 输入');
+        toast('已释放输入接管');
+      })
+      .catch(() => toast('释放输入失败'));
+  });
+  dom.deviceUrl.addEventListener('keydown', e => { if (e.key === 'Enter') connectDevice(); });
+  dom.modeBadge.addEventListener('click', () => switchTab('access'));
+
+  /* 底部导航 */
+  $$('.nav-item').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  $$('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === tab));
+  $$('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  resizeScope();
+  drawScope();
+}
+
+/* ======================================================================
+ * 16. 主循环与启动
+ * ==================================================================== */
+let lastFrame = performance.now();
+function frame(now) {
+  const dt = Math.min(now - lastFrame, 120);
+  lastFrame = now;
+  if (mode === 'sim' && running) {
+    acc += dt * speed;
+    let guard = 0;
+    while (acc >= TICK_MS && guard < 2000) {
+      acc -= TICK_MS;
+      guard++;
+      stepTick();
+    }
+    if (guard >= 2000) acc = 0;
+  }
+  drawScope();
+  requestAnimationFrame(frame);
+}
+
+function boot() {
+  initDom();
+  buildLampCards();
+  buildAuxRows();
+  buildSignalToggles();
+  buildConfigPanel();
+  buildDiyPatternUI();
+  buildScenarioButtons();
+  bindEvents();
+  syncConfigUI();
+  renderZones();
+  powerReset();
+  setModeUI();
+  setRunning(true);
+
+  resizeScope();
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => { resizeScope(); drawScope(); }).observe(dom.scopeWrap);
+  } else {
+    window.addEventListener('resize', () => { resizeScope(); drawScope(); });
+  }
+  window.addEventListener('orientationchange', () => setTimeout(() => { resizeScope(); drawScope(); }, 200));
+
+  /* 页面由 C3 AP 提供（软热点默认 192.168.4.1）时自动尝试进入设备模式 */
+  if (location.protocol === 'http:' && location.hostname === '192.168.4.1') {
+    dom.deviceUrl.value = location.origin;
+    connectDevice();
+  }
+
+  lastFrame = performance.now();
+  requestAnimationFrame(frame);
+}
+
+boot();
+})();
+</script>
+</body>
+</html>

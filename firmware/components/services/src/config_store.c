@@ -14,7 +14,7 @@
 #define CONFIG_STORE_KEY       "cfg"
 
 #define CONFIG_STORE_MAGIC   0x4C434647u /* "LCFG" */
-#define CONFIG_STORE_VERSION 1
+#define CONFIG_STORE_VERSION 2 /* v2：新增 DIY 各模式亮灯序列 */
 
 /* 带 magic/version 的持久化结构，用于识别格式变化和脏数据 */
 typedef struct {
@@ -24,7 +24,7 @@ typedef struct {
 } config_store_blob_t;
 
 /* 字段范围校验：任一字段越界都视为配置不可用 */
-static bool config_is_valid(const light_config_t *cfg)
+bool config_store_validate(const light_config_t *cfg)
 {
     if (cfg->thr_neutral_us < 1000 || cfg->thr_neutral_us > 2000) {
         return false;
@@ -63,6 +63,17 @@ static bool config_is_valid(const light_config_t *cfg)
     }
     if (cfg->failsafe_recover_ms < 100 || cfg->failsafe_recover_ms > 5000) {
         return false;
+    }
+    for (int i = 0; i < LIGHT_DIY_PATTERN_COUNT; i++) {
+        const light_diy_pattern_t *pat = &cfg->diy_patterns[i];
+        if (pat->step_count < 1 || pat->step_count > LIGHT_DIY_MAX_STEPS) {
+            return false;
+        }
+        for (int s = 0; s < (int)pat->step_count; s++) {
+            if (pat->steps[s] < 0x01u || pat->steps[s] > 0x07u) {
+                return false;
+            }
+        }
     }
     return true;
 }
@@ -103,7 +114,7 @@ void config_store_load(light_config_t *cfg, const light_config_t *fallback)
                  (unsigned long)blob.magic, (unsigned)blob.version);
         return;
     }
-    if (!config_is_valid(&blob.cfg)) {
+    if (!config_store_validate(&blob.cfg)) {
         ESP_LOGW(TAG, "配置字段校验失败，使用默认配置");
         return;
     }
@@ -117,7 +128,7 @@ esp_err_t config_store_save(const light_config_t *cfg)
     if (!cfg) {
         return ESP_ERR_INVALID_ARG;
     }
-    if (!config_is_valid(cfg)) {
+    if (!config_store_validate(cfg)) {
         ESP_LOGW(TAG, "配置字段越界，拒绝保存");
         return ESP_ERR_INVALID_ARG;
     }

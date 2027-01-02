@@ -43,6 +43,16 @@ typedef enum {
     LIGHT_AUX_HIGH
 } light_aux_pos_t;
 
+/* DIY 模式 1..5 的亮灯序列：每步一个 3-bit 组合掩码（bit0=DIY1 bit1=DIY2 bit2=DIY3，取值 1..7），
+ * 多步按顺序每步 1s 循环，单步则常亮；对应 AUX3 反转档位 1..5 */
+#define LIGHT_DIY_PATTERN_COUNT 5
+#define LIGHT_DIY_MAX_STEPS 6
+
+typedef struct {
+    uint8_t step_count;                    /* 1..LIGHT_DIY_MAX_STEPS */
+    uint8_t steps[LIGHT_DIY_MAX_STEPS];    /* 每步亮灯组合 1..7 */
+} light_diy_pattern_t;
+
 /* 运行期配置，字段含义见灯控方案 */
 typedef struct {
     uint16_t thr_neutral_us, steer_neutral_us;
@@ -52,6 +62,7 @@ typedef struct {
     uint32_t blink_period_ms, headlight_delay_ms, aux_debounce_ms;
     uint32_t failsafe_timeout_ms, failsafe_recover_ms;
     bool failsafe_enable;
+    light_diy_pattern_t diy_patterns[LIGHT_DIY_PATTERN_COUNT];
 } light_config_t;
 
 #endif /* COMMON_LIGHT_TYPES_H */

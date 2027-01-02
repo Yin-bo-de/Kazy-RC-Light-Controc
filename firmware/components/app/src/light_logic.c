@@ -19,6 +19,23 @@ static const light_config_t s_default_config = {
     .failsafe_timeout_ms = 300,
     .failsafe_recover_ms = 500,
     .failsafe_enable = true,
+    /* DIY 模式 1..5 默认序列：DIY1 / DIY2 / DIY3 / 三灯交替 / 两两依次 */
+    .diy_patterns = {
+        {.step_count = 1, .steps = {0x01}},
+        {.step_count = 1, .steps = {0x02}},
+        {.step_count = 1, .steps = {0x04}},
+        {.step_count = 3, .steps = {0x01, 0x02, 0x04}},
+        {.step_count = 3, .steps = {0x03, 0x06, 0x05}},
+    },
+};
+
+/* 配置非法时的 DIY 序列兜底（与 s_default_config 保持一致） */
+static const light_diy_pattern_t s_diy_pattern_fallback[LIGHT_DIY_PATTERN_COUNT] = {
+    {.step_count = 1, .steps = {0x01}},
+    {.step_count = 1, .steps = {0x02}},
+    {.step_count = 1, .steps = {0x04}},
+    {.step_count = 3, .steps = {0x01, 0x02, 0x04}},
+    {.step_count = 3, .steps = {0x03, 0x06, 0x05}},
 };
 
 const light_config_t *light_config_defaults(void)
@@ -37,6 +54,9 @@ static light_aux_pos_t aux_default_pos(int idx)
 {
     return (idx == 0) ? LIGHT_AUX_MID : LIGHT_AUX_LOW;
 }
+
+/* DIY 交替/两两档位每步点亮时长：固定 1s */
+#define LIGHT_DIY_STEP_MS 1000u
 
 /* 全局闪烁相位：周期前半段为亮，时间基用绝对毫秒，避免任务抖动累积漂移 */
 static bool blink_phase_on(const light_config_t *cfg, uint32_t now_ms)
@@ -70,6 +90,12 @@ void light_logic_init(light_logic_t *logic, const light_config_t *cfg, uint32_t 
         logic->aux_change_ms[i] = now_ms;
     }
 
+    /* 上电 DIY 全灭；AUX3 首次稳定档位只作基线 */
+    logic->diy_mode = LIGHT_DIY_OFF;
+    logic->diy_btn_seen = false;
+    logic->diy_btn_pos = LIGHT_AUX_LOW;
+    logic->diy_pattern_start_ms = now_ms;
+
     logic->headlight_on = false;
     logic->auto_last_forward_ms = now_ms;
 
@@ -89,10 +115,39 @@ void light_logic_set_config(light_logic_t *logic, const light_config_t *cfg)
     logic->cfg = cfg ? *cfg : s_default_config;
 }
 
+void light_logic_set_diy_mode(light_logic_t *logic, light_diy_mode_t mode, uint32_t now_ms)
+{
+    if (!logic) {
+        return;
+    }
+    if ((int)mode < 0 || (int)mode >= (int)LIGHT_DIY_MODE_COUNT) {
+        return;
+    }
+    logic->diy_mode = mode;
+    logic->diy_pattern_start_ms = now_ms;
+}
+
+/* AUX3 作为 DIY 按键：首次稳定位置仅作基线，之后每次稳定反转切一档（0..5 循环） */
+static void diy_note_button_stable(light_logic_t *logic, light_aux_pos_t pos, uint32_t now_ms)
+{
+    if (!logic->diy_btn_seen) {
+        logic->diy_btn_seen = true;
+        logic->diy_btn_pos = pos;
+        return;
+    }
+    if (pos == logic->diy_btn_pos) {
+        return;
+    }
+    logic->diy_btn_pos = pos;
+    logic->diy_mode = (light_diy_mode_t)(((int)logic->diy_mode + 1) % (int)LIGHT_DIY_MODE_COUNT);
+    logic->diy_pattern_start_ms = now_ms;
+}
+
 /* AUX 三档输入与 100ms 去抖；输入丢失立即回落默认档，不走去抖 */
 static void update_aux(light_logic_t *logic, const light_input_snapshot_t *in, uint32_t now_ms)
 {
     const light_config_t *c = &logic->cfg;
+    const int aux3_idx = LIGHT_IN_AUX3 - LIGHT_IN_AUX1;
 
     for (int i = 0; i < LIGHT_AUX_COUNT; i++) {
         int ch = LIGHT_IN_AUX1 + i;
@@ -118,12 +173,23 @@ static void update_aux(light_logic_t *logic, const light_input_snapshot_t *in, u
             if (logic->aux_stable[i] != logic->aux_raw[i] &&
                 (uint32_t)(now_ms - logic->aux_change_ms[i]) >= c->aux_debounce_ms) {
                 logic->aux_stable[i] = logic->aux_raw[i];
+                if (i == aux3_idx) {
+                    diy_note_button_stable(logic, logic->aux_stable[i], now_ms);
+                }
+            } else if (i == aux3_idx && !logic->diy_btn_seen &&
+                       logic->aux_stable[i] == logic->aux_raw[i]) {
+                /* 上电首次收到就是稳定有效档位：记为基线，不当作反转 */
+                diy_note_button_stable(logic, logic->aux_stable[i], now_ms);
             }
         } else {
             light_aux_pos_t def = aux_default_pos(i);
             logic->aux_raw[i] = def;
             logic->aux_stable[i] = def;
             logic->aux_change_ms[i] = now_ms;
+            if (i == aux3_idx) {
+                /* AUX3 丢失不算反转，档位保持不变；恢复后首个稳定位置重新作基线 */
+                logic->diy_btn_seen = false;
+            }
         }
     }
 }
@@ -241,6 +307,34 @@ static void update_headlight(light_logic_t *logic, uint32_t now_ms)
     }
 }
 
+/* DIY 输出：由 AUX3 档位与配置的组合序列决定；多步按 1s 步进循环，单步常亮 */
+static light_output_mask_t diy_outputs(const light_logic_t *logic, uint32_t now_ms)
+{
+    int mode = (int)logic->diy_mode;
+    if (mode <= (int)LIGHT_DIY_OFF || mode >= (int)LIGHT_DIY_MODE_COUNT) {
+        return 0;
+    }
+    int pidx = mode - 1;
+    const light_diy_pattern_t *pat = &logic->cfg.diy_patterns[pidx];
+    if (pat->step_count < 1 || pat->step_count > LIGHT_DIY_MAX_STEPS) {
+        pat = &s_diy_pattern_fallback[pidx];
+    }
+    uint32_t step = (uint32_t)(now_ms - logic->diy_pattern_start_ms) / LIGHT_DIY_STEP_MS % pat->step_count;
+    uint8_t combo = pat->steps[step] & 0x07u;
+
+    light_output_mask_t mask = 0;
+    if (combo & 0x01u) {
+        mask |= out_bit(LIGHT_OUT_DIY1);
+    }
+    if (combo & 0x02u) {
+        mask |= out_bit(LIGHT_OUT_DIY2);
+    }
+    if (combo & 0x04u) {
+        mask |= out_bit(LIGHT_OUT_DIY3);
+    }
+    return mask;
+}
+
 /* 正常状态机 tick：更新内部状态并生成本 tick 输出 */
 static light_output_mask_t normal_tick(light_logic_t *logic, const light_input_snapshot_t *in,
                                        uint32_t now_ms)
@@ -278,18 +372,8 @@ static light_output_mask_t normal_tick(light_logic_t *logic, const light_input_s
         }
     }
 
-    /* DIY 场景：低=全灭、中=DIY1、高=DIY1+DIY2+DIY3 */
-    switch (logic->aux_stable[LIGHT_IN_AUX3 - LIGHT_IN_AUX1]) {
-    case LIGHT_AUX_MID:
-        mask |= out_bit(LIGHT_OUT_DIY1);
-        break;
-    case LIGHT_AUX_HIGH:
-        mask |= out_bit(LIGHT_OUT_DIY1) | out_bit(LIGHT_OUT_DIY2) | out_bit(LIGHT_OUT_DIY3);
-        break;
-    case LIGHT_AUX_LOW:
-    default:
-        break;
-    }
+    /* DIY 场景：由 AUX3 按键反转次数决定 */
+    mask |= diy_outputs(logic, now_ms);
 
     return mask;
 }
