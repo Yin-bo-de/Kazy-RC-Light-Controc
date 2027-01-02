@@ -709,10 +709,83 @@
   }
   .access-foot { margin: 10px 0 0; font-size: 10.5px; color: var(--dim); line-height: 1.65; }
 
+  /* ---------- 维护：日志与固件 ---------- */
+  .maint-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 10px; }
+  .maint-meta { margin-left: auto; font-size: 11px; color: var(--dim); font-family: var(--mono); white-space: nowrap; }
+  .auto-scroll {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; color: var(--muted); cursor: pointer; user-select: none;
+    margin-left: 2px;
+  }
+  .auto-scroll input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+  .maint-log {
+    height: 350px; overflow-y: auto;
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    background: #081120;
+    padding: 8px 10px;
+    font-family: var(--mono);
+    font-size: 11px; line-height: 1.65;
+    color: #a9bcd8;
+    white-space: pre-wrap; word-break: break-word;
+    scrollbar-width: thin; scrollbar-color: #243a5e transparent;
+  }
+  .maint-line { padding: 1px 0; }
+  .maint-line.k-sys { color: #93c5fd; }
+  .maint-line.k-state { color: #a5f3fc; }
+  .maint-line.k-out { color: #86efac; }
+  .maint-line.k-warn, .maint-line.lv-warn { color: #fcd34d; }
+  .maint-line.k-dim { color: var(--dim); }
+  .maint-line.lv-err { color: #fca5a5; }
+  .maint-t { display: inline-block; width: 56px; color: var(--dim); }
+  .maint-empty { color: var(--dim); font-family: inherit; font-size: 11.5px; padding: 8px 2px; line-height: 1.7; }
+  .maint-empty code { font-family: var(--mono); color: #bae6fd; }
+
+  .ota-card {
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 4px 13px 13px;
+    background: rgba(9,17,31,.6);
+  }
+  .ota-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line-soft);
+    font-size: 12px; color: var(--muted);
+  }
+  .ota-row b { color: var(--ink); font-family: var(--mono); font-size: 11.5px; font-weight: 600; text-align: right; word-break: break-all; }
+  .ota-file-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 46px;
+    margin-top: 12px; padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px dashed var(--line);
+    background: #0a1424;
+    color: #cfe0f7;
+    font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-align: center;
+    transition: border-color .15s, background .15s;
+  }
+  .ota-file-btn:hover { border-color: #2d466f; background: #0d1930; }
+  .ota-file-btn input { display: none; }
+  .ota-file-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ota-file-info { margin: 8px 0 0; font-size: 11px; color: var(--dim); font-family: var(--mono); word-break: break-all; line-height: 1.55; }
+  .ota-file-info.warn { color: var(--amber); }
+  .ota-progress { height: 8px; border-radius: 99px; background: #13213a; overflow: hidden; margin: 12px 0 7px; }
+  .ota-progress i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #818cf8); transition: width .12s linear; }
+  .ota-progress.ok i { background: linear-gradient(90deg, #10b981, #34d399); }
+  .ota-progress.err i { background: linear-gradient(90deg, #ef4444, #f87171); }
+  .ota-status { margin: 0 0 11px; font-size: 11.5px; color: var(--dim); min-height: 17px; line-height: 1.55; }
+  .ota-status.ok { color: #6ee7b7; }
+  .ota-status.error { color: #fca5a5; }
+  .ota-status.pending { color: #fcd34d; }
+  .ota-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ota-card .note { margin-top: 12px; }
+
   /* ---------- 底部导航（移动端） ---------- */
   .bottom-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-    display: grid; grid-template-columns: repeat(5, 1fr);
+    display: grid; grid-template-columns: repeat(6, 1fr);
     background: rgba(8,14,26,.92);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -783,6 +856,8 @@
     .out-grid { gap: 8px; }
     .cfg-input input[type=number] { height: 40px; }
     .log-list { height: 46vh; min-height: 240px; max-height: 420px; }
+    .maint-log { height: 300px; }
+    .maint-meta { margin-left: 0; width: 100%; white-space: normal; }
     .toast { bottom: calc(72px + env(safe-area-inset-bottom)); }
   }
   @media (max-width: 380px) {
@@ -810,6 +885,7 @@
         "inputs outputs config"
         "inputs scenarios config"
         "scope scope log"
+        "logs logs ota"
         "access access access"
         "rules rules rules";
       gap: 16px;
@@ -824,6 +900,8 @@
     #secScenarios { grid-area: scenarios; }
     #secScope { grid-area: scope; }
     #secLog { grid-area: log; }
+    #secLogs { grid-area: logs; }
+    #secOta { grid-area: ota; }
     #secAccess { grid-area: access; }
     #secRules { grid-area: rules; }
     .bottom-nav { display: none; }
@@ -1120,6 +1198,8 @@
             <div class="api-row"><span class="method post">POST</span><code>/api/input</code><span>覆盖 5 路输入脉宽与有效位（台架调试用）</span></div>
             <div class="api-row"><span class="method post">POST</span><code>/api/config</code><span>下发 light_config_t 全部参数</span></div>
             <div class="api-row"><span class="method post">POST</span><code>/api/action</code><span>执行动作：<code>{"cmd":"reset"}</code> 上电复位</span></div>
+            <div class="api-row"><span class="method get">GET</span><code>/api/logs?since=&lt;seq&gt;</code><span>增量读取设备日志，返回 <code>{"seq":42,"lines":[...]}</code></span></div>
+            <div class="api-row"><span class="method post">POST</span><code>/api/ota</code><span>上传原始 .bin 固件（application/octet-stream），成功后设备重启</span></div>
           </div>
           <pre class="api-sample">GET /api/state
 {
@@ -1136,9 +1216,57 @@
     "valid": { "thr": true, "steer": true, "aux1": true, "aux2": true, "aux3": true }
   },
   "config": { "thr_neutral_us": 1500, "failsafe_enable": true }
-}</pre>
-          <p class="access-foot">mask 为 8 位逻辑输出掩码，bit0–bit7 依次是刹车、倒车、左转向、右转向、大灯、DIY1、DIY2、DIY3；config 除 failsafe_enable 外均为整数。当前固件 v0.2.0 尚未启用 WiFi 与 HTTP 服务，页面先以仿真模式运行；接口按此约定预留，固件补齐后手机连 C3 热点即可直接控制和调参。</p>
+}
+
+GET /api/logs?since=41
+{ "seq": 42, "lines": ["I (1234) light_app: 灯控应用启动完成"] }
+
+POST /api/ota        body = firmware.bin（application/octet-stream）
+{ "ok": true, "fw": "0.3.1" }</pre>
+          <p class="access-foot">mask 为 8 位逻辑输出掩码，bit0–bit7 依次是刹车、倒车、左转向、右转向、大灯、DIY1、DIY2、DIY3；config 除 failsafe_enable 外均为整数。/api/logs 按 seq 增量返回；/api/ota 写入成功后设备自行重启，页面会自动等待重新上线并刷新固件版本。当前固件 v0.2.0 尚未启用 WiFi 与 HTTP 服务，页面先以仿真模式运行；接口按此约定预留，固件补齐后手机连 C3 热点即可直接控制、调参、看日志与升级固件。</p>
         </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 维护：日志与固件 ===== -->
+  <div class="tab-panel" data-panel="maint">
+    <section class="panel sec-logs" id="secLogs">
+      <div class="panel-head">
+        <h2>日志查看</h2>
+        <span class="hint" id="maintLogSource">本地仿真事件日志</span>
+      </div>
+      <div class="maint-toolbar">
+        <button type="button" class="tbtn" id="btnLogRefresh">刷新</button>
+        <button type="button" class="tbtn" id="btnLogClear">清空</button>
+        <button type="button" class="tbtn primary" id="btnLogDownload">下载日志文件</button>
+        <label class="auto-scroll"><input type="checkbox" id="logAutoScroll" checked>自动滚动</label>
+        <span class="maint-meta" id="maintLogMeta"></span>
+      </div>
+      <div class="maint-log" id="maintLogList"></div>
+      <p class="note">设备模式下从 <code>GET /api/logs?since=seq</code> 每秒增量拉取设备运行日志；本地仿真时展示本次仿真事件日志。下载为 UTF-8 文本文件（.log）。</p>
+    </section>
+
+    <section class="panel sec-ota" id="secOta">
+      <div class="panel-head">
+        <h2>固件更新</h2>
+        <span class="hint">OTA · 设备模式可用</span>
+      </div>
+      <div class="ota-card">
+        <div class="ota-row"><span>当前固件版本</span><b id="otaCurrentFw">—</b></div>
+        <div class="ota-row"><span>升级通道</span><b id="otaChannel">未连接设备</b></div>
+        <label class="ota-file-btn" for="otaFile">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4"/><polyline points="7 9 12 4 17 9"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          选择固件文件（.bin）
+          <input id="otaFile" type="file" accept=".bin,application/octet-stream">
+        </label>
+        <p class="ota-file-info" id="otaFileInfo">未选择文件</p>
+        <div class="ota-progress" id="otaProgressWrap"><i id="otaProgressBar"></i></div>
+        <p class="ota-status" id="otaStatusText">选择固件后点击“开始升级”。</p>
+        <div class="ota-actions">
+          <button type="button" class="tbtn primary" id="btnOtaStart" disabled>开始升级</button>
+        </div>
+        <p class="note">升级通过 <code>POST /api/ota</code> 上传原始 .bin，设备写入 OTA 分区后自动重启；页面会轮询等待重新上线并刷新版本号。升级过程中请保持手机与 C3 的 WiFi 连接，不要断电。</p>
       </div>
     </section>
   </div>
@@ -1165,6 +1293,10 @@
   <button type="button" class="nav-item" data-tab="access">
     <svg viewBox="0 0 24 24"><path d="M4.5 12.2a10.5 10.5 0 0 1 15 0"/><path d="M8 15.4a5.6 5.6 0 0 1 8 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></svg>
     <span>接入</span>
+  </button>
+  <button type="button" class="nav-item" data-tab="maint">
+    <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><polyline points="8 9.5 10.5 12 8 14.5"/><line x1="12.5" y1="14.5" x2="16" y2="14.5"/></svg>
+    <span>维护</span>
   </button>
 </nav>
 
@@ -1629,6 +1761,11 @@ let mode = 'sim'; /* 'sim' | 'device' */
 let device = null;
 let activeTab = 'control';
 let lastLitSummaryHtml = '';
+let deviceLogs = [];
+let deviceLogSeq = 0;
+let logAutoScrollState = true;
+let otaFile = null;
+let otaState = { status: 'idle', progress: 0, msg: '' };
 const dom = {};
 
 /* ======================================================================
@@ -1715,6 +1852,7 @@ function log(kind, text) {
   list.appendChild(el);
   while (list.children.length > 300) list.removeChild(list.firstChild);
   if (nearBottom) list.scrollTop = list.scrollHeight;
+  if (mode === 'sim' && dom.maintLogList) renderMaintLogs();
 }
 
 let toastTimer = null;
@@ -1778,6 +1916,22 @@ function initDom() {
   dom.btnDisconnect = $('#btnDisconnect');
   dom.accessMsg = $('#accessMsg');
   dom.toast = $('#toast');
+  /* 维护页：日志与固件 */
+  dom.maintLogList = $('#maintLogList');
+  dom.maintLogMeta = $('#maintLogMeta');
+  dom.maintLogSource = $('#maintLogSource');
+  dom.btnLogRefresh = $('#btnLogRefresh');
+  dom.btnLogClear = $('#btnLogClear');
+  dom.btnLogDownload = $('#btnLogDownload');
+  dom.logAutoScroll = $('#logAutoScroll');
+  dom.otaCurrentFw = $('#otaCurrentFw');
+  dom.otaChannel = $('#otaChannel');
+  dom.otaFile = $('#otaFile');
+  dom.otaFileInfo = $('#otaFileInfo');
+  dom.otaProgressWrap = $('#otaProgressWrap');
+  dom.otaProgressBar = $('#otaProgressBar');
+  dom.otaStatusText = $('#otaStatusText');
+  dom.btnOtaStart = $('#btnOtaStart');
   dom.qvals = {};
   $$('[data-qval]').forEach(el => { dom.qvals[el.dataset.qval] = el; });
 }
@@ -2507,6 +2661,8 @@ function setModeUI() {
   dom.btnStopScn.disabled = isDev;
   if (isDev) setRunning(false);
   else setRunning(running);
+  renderMaintLogs();
+  renderOtaUI();
 }
 
 /* ======================================================================
@@ -2574,6 +2730,15 @@ function applyDeviceState(st, initial = false) {
     logic.aux_change_ms = [simTime, simTime, simTime];
   }
   if (st.fw && device) device.fw = String(st.fw);
+  /* OTA 上传成功后设备重启，重新拿到 /api/state 即视为升级完成 */
+  if (!initial && device && device.rebooting) {
+    device.rebooting = false;
+    device.rebootFails = 0;
+    otaState = { status: 'success', progress: 100, msg: `升级完成，设备已重启（当前固件 ${device.fw || '未知'}）` };
+    log('sys', `设备重启完成，当前固件 ${device.fw || '未知'}`);
+    toast('固件升级完成');
+    renderOtaUI();
+  }
 
   pushSample(simTime);
   if (!initial) {
@@ -2594,12 +2759,17 @@ function applyDeviceState(st, initial = false) {
     }
   }
   renderLive();
+  renderOtaUI();
 }
 
 function stopPolling() {
   if (device && device.pollTimer) {
     clearInterval(device.pollTimer);
     device.pollTimer = null;
+  }
+  if (device && device.logTimer) {
+    clearInterval(device.logTimer);
+    device.logTimer = null;
   }
   if (device && device.inputTimer) clearTimeout(device.inputTimer);
   if (device && device.cfgTimer) clearTimeout(device.cfgTimer);
@@ -2609,14 +2779,23 @@ function startPolling() {
   stopPolling();
   device.pollTimer = setInterval(async () => {
     if (mode !== 'device' || !device || device.polling) return;
+    /* OTA 后留一小段重启静默期，避免旧进程还在响应时误判升级完成 */
+    if (device.rebooting && Date.now() < (device.rebootGraceUntil || 0)) return;
     device.polling = true;
     try {
       const st = await fetchJson(device.base + '/api/state', { method: 'GET' }, 1500);
-      if (mode !== 'device') return;
+      if (mode !== 'device' || !device) return;
       device.failCount = 0;
       applyDeviceState(st);
     } catch (err) {
       if (mode !== 'device' || !device) return;
+      if (device.rebooting) {
+        device.rebootFails = (device.rebootFails || 0) + 1;
+        if (device.rebootFails >= 80) {
+          disconnectDevice('设备重启后长时间无响应，已回到本地仿真');
+        }
+        return;
+      }
       device.failCount = (device.failCount || 0) + 1;
       if (device.failCount >= 3) {
         disconnectDevice('设备连续无响应，已回到本地仿真');
@@ -2635,7 +2814,14 @@ async function connectDevice() {
   try {
     const st = await fetchJson(base + '/api/state', { method: 'GET' }, 2200);
     if (!st || typeof st.mask !== 'number') throw new Error('返回内容不是灯控状态');
-    device = { base, fw: st.fw ? String(st.fw) : '', polling: false, failCount: 0 };
+    device = {
+      base, fw: st.fw ? String(st.fw) : '', polling: false, failCount: 0,
+      logsAvailable: null, logsFetched: false, logsFetching: false, logTimer: null,
+      rebooting: false, rebootFails: 0, rebootGraceUntil: 0, otaXhr: null,
+    };
+    deviceLogs = [];
+    deviceLogSeq = 0;
+    otaState = { status: 'idle', progress: 0, msg: '' };
     mode = 'device';
     simTime = 0;
     tickCount = 0;
@@ -2652,9 +2838,12 @@ async function connectDevice() {
     applyInitialDeviceInputs(st.inputs);
     applyDeviceState(st, true);
     startPolling();
+    startLogPolling();
     setModeUI();
     updateScenarioUI();
     renderLive();
+    renderMaintLogs();
+    renderOtaUI();
     log('sys', `已连接设备 ${base}${device.fw ? ' · 固件 ' + device.fw : ''}`);
     setAccessMsg(`已连接 ${base} · 每 200ms 轮询 /api/state`, 'ok');
     toast('已连接 C3，切换为设备模式');
@@ -2669,9 +2858,19 @@ async function connectDevice() {
 
 function disconnectDevice(msg) {
   const wasDevice = mode === 'device';
+  if (device && device.otaXhr) {
+    const x = device.otaXhr;
+    device.otaXhr = null;
+    try { x.abort(); } catch (e) {}
+  }
   stopPolling();
   mode = 'sim';
   device = null;
+  deviceLogs = [];
+  deviceLogSeq = 0;
+  if (otaState.status === 'uploading' || otaState.status === 'success') {
+    otaState = { status: 'idle', progress: 0, msg: '' };
+  }
   setModeUI();
   powerReset();
   setRunning(true);
@@ -2682,6 +2881,8 @@ function disconnectDevice(msg) {
     else toast('已断开设备');
   }
   setAccessMsg('已断开，当前为本地仿真模式。', '');
+  renderMaintLogs();
+  renderOtaUI();
 }
 
 function pushDeviceInputs() {
@@ -2700,6 +2901,258 @@ function pushDeviceConfig() {
     if (mode !== 'device' || !device) return;
     fetchJson(device.base + '/api/config', { method: 'POST', body: JSON.stringify({ ...config }) }, 1200).catch(() => {});
   }, 120);
+}
+
+/* ======================================================================
+ * 14b. 维护：日志查看、日志下载与固件升级（/api/logs、/api/ota）
+ * ==================================================================== */
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+function fmtBytes(n) {
+  n = Number(n) || 0;
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+}
+function deviceLineClass(line) {
+  if (/^\s*E\s*\(/.test(line)) return 'lv-err';
+  if (/^\s*W\s*\(/.test(line)) return 'lv-warn';
+  return '';
+}
+
+function renderMaintLogs() {
+  const list = dom.maintLogList;
+  if (!list) return;
+  const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+  if (mode === 'device') {
+    if (dom.maintLogSource) dom.maintLogSource.textContent = 'C3 设备日志';
+    if (device && device.logsAvailable === false) {
+      list.innerHTML = '<div class="maint-empty">设备未提供 <code>/api/logs</code> 接口，暂无设备日志。接口约定见“接入”页，点“刷新”可重试。</div>';
+      dom.maintLogMeta.textContent = '设备未实现 /api/logs';
+    } else if (!deviceLogs.length) {
+      list.innerHTML = `<div class="maint-empty">${device && !device.logsFetched ? '正在获取设备日志…' : '暂无设备日志'}</div>`;
+      dom.maintLogMeta.textContent = device ? `设备日志 · 0 行 · seq ${deviceLogSeq}` : '';
+    } else {
+      list.innerHTML = deviceLogs.map(line => `<div class="maint-line ${deviceLineClass(line)}">${escapeHtml(line)}</div>`).join('');
+      dom.maintLogMeta.textContent = `设备日志 · ${deviceLogs.length} 行 · seq ${deviceLogSeq}`;
+    }
+  } else {
+    if (dom.maintLogSource) dom.maintLogSource.textContent = '本地仿真事件日志';
+    if (!logs.length) {
+      list.innerHTML = '<div class="maint-empty">暂无本地仿真日志</div>';
+    } else {
+      list.innerHTML = logs.map(e =>
+        `<div class="maint-line k-${e.kind}"><span class="maint-t">${(e.t / 1000).toFixed(2).padStart(6, '0')}s</span>${escapeHtml('[' + e.kind + '] ' + e.text)}</div>`
+      ).join('');
+    }
+    dom.maintLogMeta.textContent = `本地仿真事件日志 · ${logs.length} 行`;
+  }
+  if (logAutoScrollState || nearBottom) list.scrollTop = list.scrollHeight;
+}
+
+async function fetchDeviceLogs(force = false) {
+  if (mode !== 'device' || !device) return;
+  if (device.logsAvailable === false && !force) return;
+  if (device.logsFetching) return;
+  device.logsFetching = true;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 1500);
+    let res;
+    try {
+      res = await fetch(device.base + '/api/logs?since=' + encodeURIComponent(deviceLogSeq), { signal: ctrl.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (mode !== 'device' || !device) return;
+    if (res.status === 404) {
+      device.logsAvailable = false;
+      if (device.logTimer) { clearInterval(device.logTimer); device.logTimer = null; }
+      renderMaintLogs();
+      return;
+    }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    if (mode !== 'device' || !device) return;
+    let data = null;
+    try { data = JSON.parse(text); } catch (e) {}
+    let lines = [];
+    if (data && Array.isArray(data.lines)) {
+      lines = data.lines.map(x => String(x));
+      if (typeof data.seq === 'number') deviceLogSeq = data.seq;
+    } else if (typeof text === 'string') {
+      lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+    }
+    device.logsAvailable = true;
+    device.logsFetched = true;
+    if (lines.length) {
+      for (const l of lines) deviceLogs.push(l);
+      if (deviceLogs.length > 1200) deviceLogs.splice(0, deviceLogs.length - 1200);
+    }
+    renderMaintLogs();
+  } catch (err) {
+    /* 日志拉取失败不打断控制，下一轮继续 */
+  } finally {
+    if (device) device.logsFetching = false;
+  }
+}
+
+function startLogPolling() {
+  if (!device) return;
+  if (device.logTimer) { clearInterval(device.logTimer); device.logTimer = null; }
+  fetchDeviceLogs();
+  device.logTimer = setInterval(() => { fetchDeviceLogs(); }, 1000);
+}
+
+function buildLogExport() {
+  const now = new Date();
+  const stamp = `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}-${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
+  if (mode === 'device') {
+    if (!deviceLogs.length) return null;
+    const header = `# light-control device log | ${device ? device.base : ''} | fw ${device && device.fw ? device.fw : 'unknown'} | ${now.toISOString()}\n`;
+    return { name: `light-control-device-${stamp}.log`, text: header + deviceLogs.join('\n') + '\n' };
+  }
+  if (!logs.length) return null;
+  const header = `# light-control simulator event log | ${now.toISOString()}\n`;
+  const body = logs.map(e => `[${(e.t / 1000).toFixed(2).padStart(8, '0')}s] [${e.kind.toUpperCase().padEnd(5)}] ${e.text}`).join('\n');
+  return { name: `light-control-sim-${stamp}.log`, text: header + body + '\n' };
+}
+
+function downloadLogs() {
+  const out = buildLogExport();
+  if (!out) {
+    toast(mode === 'device' ? '暂无可下载的设备日志' : '暂无可下载的仿真日志');
+    return;
+  }
+  const blob = new Blob([out.text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = out.name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast(`已开始下载 ${out.name}`);
+}
+
+function renderOtaUI() {
+  if (!dom.otaCurrentFw) return;
+  const isDev = mode === 'device' && !!device;
+  dom.otaCurrentFw.textContent = isDev ? (device.fw || '未知') : '本地仿真（未连接）';
+  dom.otaChannel.textContent = isDev ? (device.base + ' · /api/ota') : '未连接设备';
+  const uploading = otaState.status === 'uploading';
+  const rebooting = isDev && !!device.rebooting;
+
+  if (!otaFile) {
+    dom.otaFileInfo.textContent = '未选择文件';
+    dom.otaFileInfo.classList.remove('warn');
+  } else {
+    const notBin = !/\.bin$/i.test(otaFile.name);
+    const tooBig = otaFile.size > 1920 * 1024;
+    const tags = [];
+    if (notBin) tags.push('不是 .bin 文件');
+    if (otaFile.size === 0) tags.push('文件为空');
+    if (tooBig) tags.push('超过 1920KB OTA 分区');
+    dom.otaFileInfo.textContent = `${otaFile.name} · ${fmtBytes(otaFile.size)}（${otaFile.size} 字节）${tags.length ? ' · ' + tags.join('，') : ''}`;
+    dom.otaFileInfo.classList.toggle('warn', notBin || tooBig || otaFile.size === 0);
+  }
+
+  dom.otaProgressWrap.className = 'ota-progress' + (otaState.status === 'success' ? ' ok' : otaState.status === 'error' ? ' err' : '');
+  dom.otaProgressBar.style.width = clamp(otaState.progress, 0, 100) + '%';
+  dom.otaStatusText.textContent = otaState.msg || (
+    !isDev ? '固件升级需先在“接入”页连接 C3 设备；当前为本地仿真。'
+      : (otaFile ? '已选择文件，点击“开始升级”。' : '请选择 .bin 固件文件。')
+  );
+  dom.otaStatusText.className = 'ota-status' + (
+    otaState.status === 'success' ? ' ok' : otaState.status === 'error' ? ' error' : otaState.status === 'uploading' ? ' pending' : ''
+  );
+  dom.btnOtaStart.disabled = !isDev || !otaFile || uploading || rebooting;
+  dom.btnOtaStart.textContent = uploading ? '上传中…' : rebooting ? '等待重启…' : '开始升级';
+  dom.otaFile.disabled = uploading || rebooting;
+}
+
+function failOta(msg) {
+  otaState = { status: 'error', progress: 0, msg };
+  log('warn', msg);
+  renderOtaUI();
+  toast('固件升级失败');
+}
+
+function startOta() {
+  if (mode !== 'device' || !device) {
+    toast('请先在“接入”页连接 C3 设备');
+    return;
+  }
+  if (!otaFile) {
+    toast('请先选择固件 .bin 文件');
+    return;
+  }
+  if (otaState.status === 'uploading' || device.rebooting) return;
+  if (!/\.bin$/i.test(otaFile.name)) {
+    otaState = { status: 'error', progress: 0, msg: '请选择 .bin 固件文件。' };
+    renderOtaUI();
+    toast('请选择 .bin 固件文件');
+    return;
+  }
+  if (otaFile.size === 0) {
+    otaState = { status: 'error', progress: 0, msg: '固件文件为空，无法升级。' };
+    renderOtaUI();
+    return;
+  }
+  const ok = window.confirm(`确认升级固件？\n\n文件：${otaFile.name}（${fmtBytes(otaFile.size)}）\n设备：${device.base}\n\n升级过程中请保持 WiFi 连接，不要断电。`);
+  if (!ok) return;
+
+  const xhr = new XMLHttpRequest();
+  device.otaXhr = xhr;
+  otaState = { status: 'uploading', progress: 0, msg: `正在上传固件 0% · 0 B / ${fmtBytes(otaFile.size)}` };
+  renderOtaUI();
+  xhr.open('POST', device.base + '/api/ota', true);
+  xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+  xhr.setRequestHeader('X-Firmware-Name', encodeURIComponent(otaFile.name));
+  xhr.upload.onprogress = e => {
+    if (mode !== 'device' || !device || device.otaXhr !== xhr) return;
+    if (!e.lengthComputable) return;
+    otaState.progress = Math.round((e.loaded / e.total) * 100);
+    otaState.msg = `正在上传固件 ${otaState.progress}% · ${fmtBytes(e.loaded)} / ${fmtBytes(e.total)}`;
+    renderOtaUI();
+  };
+  xhr.onload = () => {
+    if (mode !== 'device' || !device || device.otaXhr !== xhr) return;
+    device.otaXhr = null;
+    if (xhr.status < 200 || xhr.status >= 300) {
+      let detail = '';
+      try { detail = JSON.parse(xhr.responseText || '{}').error || ''; } catch (e) {}
+      failOta(`升级失败：HTTP ${xhr.status}${detail ? ' · ' + detail : ''}`);
+      return;
+    }
+    let resp = {};
+    try { resp = JSON.parse(xhr.responseText || '{}'); } catch (e) {}
+    if (resp && resp.ok === false) {
+      failOta(`设备拒绝升级：${resp.error || resp.msg || '未知原因'}`);
+      return;
+    }
+    if (resp && resp.fw) device.fw = String(resp.fw);
+    device.rebooting = true;
+    device.rebootFails = 0;
+    device.rebootGraceUntil = Date.now() + 1200;
+    otaState = { status: 'success', progress: 100, msg: '固件上传完成，设备正在重启…' };
+    log('sys', `固件升级：${otaFile.name} 已上传，等待设备重启`);
+    renderOtaUI();
+    toast('固件上传完成，等待设备重启');
+  };
+  xhr.onerror = () => {
+    if (mode !== 'device' || !device || device.otaXhr !== xhr) return;
+    device.otaXhr = null;
+    failOta('升级失败：网络中断或设备未提供 /api/ota 接口');
+  };
+  xhr.onabort = () => {
+    if (mode !== 'device' || !device || device.otaXhr !== xhr) return;
+    device.otaXhr = null;
+    failOta('升级已取消');
+  };
+  xhr.send(otaFile);
 }
 
 /* ======================================================================
@@ -2882,7 +3335,47 @@ function bindEvents() {
   dom.btnClearLog.addEventListener('click', () => {
     logs = [];
     dom.logList.innerHTML = '';
+    renderMaintLogs();
   });
+
+  /* 维护：日志与固件 */
+  dom.logAutoScroll.addEventListener('change', () => {
+    logAutoScrollState = dom.logAutoScroll.checked;
+    if (logAutoScrollState) dom.maintLogList.scrollTop = dom.maintLogList.scrollHeight;
+  });
+  dom.btnLogRefresh.addEventListener('click', () => {
+    if (mode === 'device' && device) {
+      if (device.logsAvailable === false) {
+        device.logsAvailable = null;
+        device.logsFetched = false;
+        startLogPolling();
+      } else {
+        fetchDeviceLogs(true);
+      }
+      renderMaintLogs();
+    } else {
+      renderMaintLogs();
+    }
+  });
+  dom.btnLogClear.addEventListener('click', () => {
+    if (mode === 'device') {
+      deviceLogs = [];
+      renderMaintLogs();
+    } else {
+      logs = [];
+      if (dom.logList) dom.logList.innerHTML = '';
+      renderMaintLogs();
+    }
+  });
+  dom.btnLogDownload.addEventListener('click', downloadLogs);
+  dom.otaFile.addEventListener('change', () => {
+    if (otaState.status === 'uploading') return;
+    const f = dom.otaFile.files && dom.otaFile.files[0];
+    otaFile = f || null;
+    otaState = { status: 'idle', progress: 0, msg: '' };
+    renderOtaUI();
+  });
+  dom.btnOtaStart.addEventListener('click', startOta);
 
   /* 接入 */
   dom.btnConnect.addEventListener('click', connectDevice);
